@@ -332,11 +332,15 @@
  },
  "corinth_capital": {
   "asset": "capital_corinth",
-  "turn": 0,
+  "turn": 90,
+  "eighth": 1,
+  "stout": 0.008,
+  "grain": 0.0036,
+  "ball": 0.03,
   "quads": [
-   2800,
-   800,
-   180
+   3000,
+   820,
+   170
   ]
  },
  "lion_shield": {
@@ -1153,5 +1157,39 @@
   "long": true,
   "grain": 0.006,
   "ball": 0.03
+ },
+ "romanesque_capital": {
+  "asset": "cap_corinth_krakow",
+  "turn": 0,
+  "cut": [
+   0.215,
+   2
+  ],
+  "alone": true,
+  "stout": 0.01,
+  "ball": 0.03,
+  "floor": 0.03,
+  "quads": [
+   2400,
+   680,
+   150
+  ]
+ },
+ "pilaster_capital": {
+  "asset": "capital_terracotta",
+  "turn": 0,
+  "cut": [
+   0.0,
+   0.955
+  ],
+  "alone": true,
+  "stout": 0.01,
+  "back": true,
+  "ball": 0.06,
+  "quads": [
+   2100,
+   560,
+   90
+  ]
  }
 }

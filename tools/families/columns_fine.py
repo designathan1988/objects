@@ -5,6 +5,7 @@ from lib import *
 from facade import M, METAL, STONE, on
 from kit_facade import coil
 from carving import D, through, acanthus, band, c_, num, plaque, ribbon, rolled, s_, strap, volutes, wrap
+from sculpted import measured, source_of
 
 BODY = lambda d="limestone", pt="Pedra", en="Stone", id="body": stuff(id, pt, en, d, "stone wall rock wood clay concrete")
 rows = rows_ = lambda q: [[D(a), D(b)] for a, b in q]
@@ -90,17 +91,8 @@ def plate(y, half, high, bow, m, lv=ALL, cut=0.09):
 
 
 def corinth(y, m, r=0.42, lean=False):
-    """Two rings of eight acanthus leaves round a bell, stalks between them whose scrolls carry the corners and meet in the middle of each side, a slab with hollow sides. `lean`: one of many in a row."""
-    fine = dict(rows=5, cols=2) if lean else {}
-    first = [(0.440, 0.05), (0.446, 0.17), (0.462, 0.29), (0.505, 0.375), (0.568, 0.405), (0.618, 0.372), (0.620, 0.315)]
-    second = [(0.440, 0.05), (0.450, 0.26), (0.470, 0.45), (0.522, 0.595), (0.600, 0.648), (0.665, 0.612), (0.668, 0.540)]
-    third = [(0.452, 0.42), (0.466, 0.58), (0.500, 0.70), (0.560, 0.762), (0.612, 0.745), (0.618, 0.705)]
-    corner, inner = rolled((0.455, 0.56), [(0.475, 0.66), (0.545, 0.785)], (0.705, 0.845), 0.10, 1.35), rolled((0.455, 0.60), [(0.468, 0.70), (0.488, 0.79)], (0.545, 0.858), 0.062, 1.2)
-    return [turned([*roll(r, 0.0, 0.055, seg=4), (r - 0.008, 0.06), (r, 0.5), (r + 0.03, 0.78), (r + 0.11, 0.915), (r + 0.13, 0.93), (r + 0.13, 0.955)], y, m, MID),
-            *acanthus(first, 0.180, y, m, 8, foot=0.30, **fine), *acanthus(second, 0.182, y, m, 8, 22.5, **fine), *acanthus(third, 0.120, y, m, 8, 0, foot=0.32, **(fine or dict(rows=6))),
-            strap(corner[::2] + corner[-1:] if lean else corner, 0.062, y, m, 4, 45), strap(corner[::3] + corner[-1:], 0.062, y, m, 4, 45, lv=[1, 1]), strap(inner[::2] + inner[-1:] if lean else inner, 0.042, y, m, 8, 0, thick=0.022, pair=13),
-            plate(f"{y} + {D(0.955)}", 0.695, 0.055, 0.115, m), plate(f"{y} + {D(1.01)}", 0.735, 0.09, 0.125, m),
-            plaque(D(0.21), D(0.21), [f"{D(0.632)} * sin(i * 90)", f"{y} + {D(1.03)}", f"{D(0.632)} * cos(i * 90)"], m, "rosette", [0, "i * 90", 0], MID, 4)]
+    """The Corinthian capital, measured on a carved one: two rings of acanthus whose tips roll over, scrolls under the corners of a hollow-sided slab. `lean`: one of many in a row."""
+    return [turned([*roll(r + 0.012, -0.02, 0.05, seg=4)], y, m, NEAR), *measured("corinth_capital", D(1.10), [0, y, 0], m, use=(1, 2, 2) if lean else (0, 1, 2))]
 
 
 def ionic(y, m, r=0.42):
@@ -131,7 +123,7 @@ def doric(y, m, r=0.42, greek=True):
 H = lambda d, lo, hi: length("h", "Altura", "Height", d, lo, hi, "y")
 W = lambda d, lo, hi: length("w", "Diâmetro", "Diameter", d, lo, hi, "r")
 SEEN = dict(place="structure", loose=True, facts=[fact("ratio", "Altura em diâmetros", "Height in diameters", "h / dm")], anchors=[anchor("under", "hand", [0, 1.1, "dm * 0.75 + 0.1"], 180)])
-classic = recipe("classical_column", "Classical column", M + "7 diameters tall for the Tuscan, 5.5 to 8 for the Doric, 9 for the Ionic, 10 for the Corinthian; base half a diameter, 20 or 24 flutes, the shaft a sixth thinner at the top", ["dm * 1.54", "h", "dm * 1.4"],
+classic = recipe("classical_column", "Classical column", M + "7 diameters tall for the Tuscan, 5.5 to 8 for the Doric, 9 for the Ionic, 10 for the Corinthian; base half a diameter, 20 or 24 flutes, the shaft a sixth thinner at the top. The Corinthian capital is measured on: " + source_of("corinth_capital"), ["dm * 1.54", "h", "dm * 1.64"],
     [W(0.42, 0.14, 2.4), H(3.6, 1, 20), choice("order", "Ordem", "Order", "ionic", ("tuscan", "Toscana", "Tuscan"), ("doric", "Dórica", "Doric"), ("ionic", "Jônica", "Ionic"), ("corinthian", "Coríntia", "Corinthian")), switch("flutes", "Caneluras", "Flutes", True), BODY("marble_aged")],
     [on("order != 1", base_("body", fine=5)), *[q for k, (foot, top, n_, dp, fl) in enumerate(((0.63, 0.52, 0, 0, 0), (0, 0.52, 20, 0.040, 0.04), (0.63, 0.445, 24, 0.045, 0.24), (0.63, 1.10, 24, 0.045, 0.24)))
         for q in ([*shaft("body", D(foot), f"h - {D(top)}", flutes=n_, deep=dp, fillet=fl, when=f"order == {k} && flutes"), *shaft("body", D(foot), f"h - {D(top)}", when=f"order == {k} && !flutes")] if n_ else shaft("body", D(foot), f"h - {D(top)}", when=f"order == {k}"))],
@@ -139,8 +131,7 @@ classic = recipe("classical_column", "Classical column", M + "7 diameters tall f
     dict(dm="clamp(w, h / 14, h / 4)"), over="dm * 0.06", **SEEN)
 
 # ------------------------------------------------------------------ round arches: a short stout shaft, a capital cut from a cube, a base with spurs
-LEAFY = lambda y, m: [turned([*roll(0.5, 0, 0.07, seg=4), (0.49, 0.075), (0.505, 0.40), (0.60, 0.72), (0.66, 0.80)], y, m, MID), *acanthus([(0.512, 0.07), (0.522, 0.20), (0.548, 0.34), (0.602, 0.435), (0.680, 0.462), (0.735, 0.430), (0.738, 0.375)], 0.205, y, m, 8, foot=0.28),
-    *acanthus([(0.512, 0.07), (0.530, 0.30), (0.570, 0.52), (0.650, 0.690), (0.760, 0.755), (0.840, 0.715), (0.842, 0.640)], 0.215, y, m, 8, 22.5), *acanthus([(0.545, 0.40), (0.575, 0.58), (0.640, 0.715), (0.740, 0.765), (0.800, 0.735), (0.800, 0.690)], 0.13, y, m, 4, 45, foot=0.3, rows=6)]
+LEAFY = lambda y, m: [turned([*roll(0.5, -0.03, 0.045, seg=4)], y, m, NEAR), *measured("romanesque_capital", D(1.15), [0, y, 0], m)]
 ABACUS = lambda y, m: [box(D(1.34), D(0.07), D(1.34), [0, f"{y} + {D(0.80)}", 0], m, MID, round=0.004), box(D(1.36), D(0.19), D(1.36), [0, f"{y} + {D(0.80)}", 0], m, FAR), part("tube", m, MID, [0, f"{y} + {D(0.935)}", 0], points=rows([(-0.1, -0.065), (0.0, -0.065), *[(0.09 * s_(90 * k / 5), -0.065 + 0.075 * (1 - c_(90 * k / 5))) for k in range(1, 6)], (0.105, 0.015), (0.105, 0.065), (-0.1, 0.065)]), path=[[D(a), 0, D(b)] for a, b in ((-0.66, 0.66), (0.66, 0.66), (0.66, -0.66), (-0.66, -0.66), (-0.66, 0.66))]), box(D(1.34), D(0.13), D(1.34), [0, f"{y} + {D(0.87)}", 0], m, MID)]
 
 
@@ -184,13 +175,13 @@ def interlace(y, m):
 
 
 SPIRAL = lambda y0, y1: [skin([[0, f"{y0} + ({y1} - ({y0})) * {num(j / 7)}", 0] for j in range(8)], [[D(0.515), D(0.515), D(0.515), 0.16 if 0 < j < 7 else 0.05] for j in range(8)], [0, 0, 0], "body", MID, folds=8, twist="tw_", steps=8, around=32)]
-romanesque = recipe("column_romanesque", "Romanesque column", M + "shafts of 5 to 9 diameters, capital about one diameter high under a slab of 15 to 20 cm, base of two rings with a leaf at each corner", ["dm * 1.6", "h", "dm * 1.6"],
+romanesque = recipe("column_romanesque", "Romanesque column", M + "shafts of 5 to 9 diameters, capital about one diameter high under a slab of 15 to 20 cm, base of two rings with a leaf at each corner. The leafy capital is measured on: " + source_of("romanesque_capital"), ["dm * 1.6", "h", "dm * 1.6"],
     [W(0.36, 0.14, 2), H(2.4, 1, 10), choice("cap", "Capitel", "Capital", "leaves", ("cushion", "Cúbico", "Cushion"), ("scallop", "Em leques", "Scalloped"), ("leaves", "Folhas", "Leaves"), ("interlace", "Laçaria", "Interlace")), choice("shaft", "Fuste", "Shaft", "plain", ("plain", "Liso", "Plain"), ("spiral", "Espiral", "Spiral"), ("zigzag", "Ziguezague", "Zigzag")), BODY("limestone"), stuff("cap_", "Capitel e base", "Capital and base", "limestone", "stone wall rock wood")],
     [base_("cap_", spurs=True), shaft("body", D(0.63), "yc", r1=0.5, when="shaft != 1"), on("shaft == 1", [SPIRAL(D(0.63), "yc"), cyl(D(0.5), f"yc - {D(0.63)}", [0, D(0.63), 0], "body", FAR)]),
      # zigzags: bands of chevrons cut round the shaft, one over the other
      on("shaft == 2", [part("tube", "body", NEAR, [0, f"{D(0.63)} + zs * (i + 0.5)", 0], points=rows([(-0.02, -0.035), (0.018, -0.018), (0.024, 0.0), (0.018, 0.018), (-0.02, 0.035)]), path=[[D(0.5 * s_(360 * j / 24)), f"zs * {num(0.30 if j % 2 else -0.30)}", D(0.5 * c_(360 * j / 24))] for j in range(25)], count="zn")]),
-     on("cap == 0", cushion("yc", "cap_")), on("cap == 1", scalloped("yc", "cap_")), on("cap == 2", LEAFY("yc", "cap_")), on("cap == 3", interlace("yc", "cap_")), ABACUS("yc", "cap_")],
-    dict(dm="clamp(w, h / 13, h / 4)", yc="h - dm", zn="max(1, min(36, round((yc - dm * 0.63) / (dm * 0.24))))", zs="(yc - dm * 0.63) / zn", tw_="360 * (yc - dm * 0.63) / (dm * 3.4)"), over="dm * 0.2", **SEEN)
+     on("cap == 0", cushion("yc", "cap_")), on("cap == 1", scalloped("yc", "cap_")), on("cap == 2", LEAFY("yc", "cap_")), on("cap == 3", interlace("yc", "cap_")), on("cap != 2", ABACUS("yc", "cap_"))],
+    dict(dm="clamp(w, h / 13, h / 4)", yc="h - dm * (cap == 2 ? 1.15 : 1)", zn="max(1, min(36, round((yc - dm * 0.63) / (dm * 0.24))))", zs="(yc - dm * 0.63) / zn", tw_="360 * (yc - dm * 0.63) / (dm * 3.4)"), over="dm * 0.2", **SEEN)
 
 # ------------------------------------------------------------------ the Gothic pier: shafts about a core, each with its own base, rings and capital
 GO = dict(sh_="form == 0 ? 4 : form == 1 ? 8 : 16", a_="360 / sh_ * i", big="form == 0 ? 1 : i % (sh_ / 4) == 0 ? 1 : form == 1 ? 0.74 : i % 2 == 0 ? 0.74 : 0.56", rg="dm * (form == 2 ? 0.105 : 0.128) * big", ax="dm * 0.40 * sin(a_)", az="dm * 0.40 * cos(a_)")

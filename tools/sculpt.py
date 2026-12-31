@@ -11,6 +11,7 @@ One piece of tools/sculpt.json:
   "side"     size of the relief picture
   "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
   "floor"    a shell that stands open below: how high its foot is looked at, to close it with a floor of that shape
+  "eighth"   1 or -1: a capital made whole from the right or the left half of the face that looks along +z
   "sorts"    [[bodies of the first material], [of the second] ...]: all measured as one, each mesh then of the material of what lies nearest
   "shade"    how much of the darkness in the hollows is kept (1: all)
   "grow"     what is worn over the body: the same body so much stouter (shares of the height)
@@ -58,12 +59,14 @@ def pieces(m):
 
 
 def within(m, plan):
-    """Only what is to be measured: between two heights, not what the boxes in "without" hold (a base, a pole, a second figure), and not the bodies in "drop", or none but those in "only", counted from the largest. "alone": true measures what is left by itself, one high and standing in the middle; "long": true, as long as one, its middle at nought: fish."""
+    """Only what is to be measured: between two heights, not what the boxes in "without" hold (a base, a pole, a second figure) nor what reaches into those in "not_in", and not the bodies in "drop", or none but those in "only", counted from the largest. "alone": true measures what is left by itself, one high and standing in the middle; "long": true, as long as one, its middle at nought: fish."""
     low, high = plan.get("cut", [-9, 9])
     c = m.triangles_center
     keep = (c[:, 1] > low) & (c[:, 1] < high)
     for x0, y0, z0, x1, y1, z1 in plan.get("without", []):
         keep &= ~((c > [x0, y0, z0]) & (c < [x1, y1, z1])).all(1)
+    for x0, y0, z0, x1, y1, z1 in plan.get("not_in", []):  # nor any triangle with a corner in one of these
+        keep &= ~((m.vertices > [x0, y0, z0]) & (m.vertices < [x1, y1, z1])).all(1)[m.faces].any(1)
     if "drop" in plan:
         all_ = pieces(m)
         for k in plan["drop"]:
@@ -81,6 +84,33 @@ def within(m, plan):
         if plan.get("long"):  # as long as one, its middle at nought
             m = trimesh.Trimesh(m.vertices - [0, (hi[1] - lo[1]) / 2 / max(hi - lo), 0], m.faces, process=False)
     return m
+
+
+def eightfold(m, side):
+    """A capital is the same eight times over: the best half of its best face (the one at +z; `side` 1: the half towards +x) is cut out, mirrored and set round, and what time broke elsewhere is whole again."""
+    import trimesh
+    m = trimesh.Trimesh(m.vertices, m.faces, process=False)
+    for n in ((side, 0, 0), (-side, 0, 1)):  # what lies on the far side of a plane through the axis goes, a triangle that crosses it is cut
+        v, f = np.asarray(m.vertices), np.asarray(m.faces)
+        off = v @ np.array(n, float); near = off[f] >= 0
+        more, faces = [], [f[near.all(1)]]
+        for c in f[near.any(1) & ~near.all(1)]:
+            line = []
+            for a, b in zip(c, np.roll(c, -1)):
+                if off[a] >= 0:
+                    line.append(a)
+                if (off[a] >= 0) != (off[b] >= 0):
+                    t = off[a] / (off[a] - off[b]); line.append(len(v) + len(more)); more.append(v[a] * (1 - t) + v[b] * t)
+            faces.append(np.array([[line[0], line[k], line[k + 1]] for k in range(1, len(line) - 1)]))
+        m = trimesh.Trimesh(np.concatenate([v, more]), np.concatenate(faces), process=False)
+        m.remove_unreferenced_vertices()
+    v, f, out, faces = m.vertices, m.faces, [], []
+    for q in range(4):
+        a = math.pi / 2 * q
+        turn_ = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
+        for k in (1, -1):
+            faces.append(f[:, ::k] + sum(map(len, out))); out.append((v * [k, 1, 1]) @ turn_)
+    return trimesh.Trimesh(np.concatenate(out), np.concatenate(faces), process=False)
 
 
 def outward(m, start, way):
@@ -797,6 +827,8 @@ def measure(name):
         plan["_sorts"] = [lighter(within(m, {**{k: v for k, v in plan.items() if k in ("alone", "cut", "without")}, "only": group}), 24000) for group in plan["sorts"]]
         plan["only"] = sum(plan["sorts"], [])
     m = within(m, plan)
+    if plan.get("eighth"):
+        m, uv, own = eightfold(m, plan["eighth"]), None, None
     if "quads" in plan or "rings" in plan:
         levels, dots = nets_of(m, uv, own, plan, name)
         os.makedirs(OUT, exist_ok=True)
