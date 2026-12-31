@@ -1,0 +1,56 @@
+{
+ "id": "paper_lantern",
+ "name": {"pt": "Lanterna de papel", "en": "Paper lantern"},
+ "group": "interior.period",
+ "place": "ceiling",
+ "source": "Usual sizes: red silk lanterns of 25 to 80 cm, slightly flattened, with 20 to 30 ribs and a tassel; paper cylinders of 20 to 35 cm by 40 to 90 cm on rings; strings of many",
+ "box": ["(lamps - 1) * gap_ + w", "ht", "w"],
+ "mount": 2.1,
+ "rest": "ceiling",
+ "fixed": "z",
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.0, "step": 0.001, "default": 0.44, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total drop"}, "type": "length", "unit": "m", "min": 0.45, "max": 3, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda, com varetas", "en": "Round, ribbed"}}, {"id": "long", "name": {"pt": "Comprida, com aros", "en": "Long, on rings"}}]},
+  {"id": "lamps", "name": {"pt": "Lanternas no cordão", "en": "Lanterns on the string"}, "type": "count", "unit": "count", "min": 1, "max": 8, "step": 1, "default": 1},
+  {"id": "mixed", "name": {"pt": "Cores variadas", "en": "Mixed colours"}, "type": "switch", "default": false, "when": "lamps > 1"},
+  {"id": "lit", "name": {"pt": "Aceso", "en": "Lit"}, "type": "switch", "default": true},
+  {"id": "skin_", "name": {"pt": "Pele", "en": "Skin"}, "type": "material", "kinds": ["lampskin"], "default": "silk_red_lit"},
+  {"id": "trim", "name": {"pt": "Dourado", "en": "Gilding"}, "type": "material", "kinds": ["metal", "paint"], "default": "gold"}
+ ],
+ "let": [
+  {"id": "ht", "is": "form == 0 ? max(h, 0.30 + w * 0.84) : h"},
+  {"id": "gap_", "is": "w * 1.25"},
+  {"id": "rl", "is": "w / 2 * 0.985"},
+  {"id": "hl", "is": "min(w * 2.2, ht - 0.14)"},
+  {"id": "rh", "is": "form == 0 ? w * 0.40 : hl / 2"},
+  {"id": "yc", "is": "form == 0 ? 0.18 + rh * 1.02 : hl / 2 + 0.03"},
+  {"id": "yb_", "is": "yc - rh * 0.955 - 0.026"},
+  {"id": "yt_", "is": "form == 0 ? yc + rh * 0.955 + 0.02 : yc + hl / 2"}
+ ],
+ "parts": [
+  {"shape": "skin", "let": [{"id": "xl_", "is": "(i - (lamps - 1) / 2) * gap_"}], "points": [["rl * 0.2419", "rl * 0.2419"], ["rl * 0.4488", "rl * 0.4488"], ["rl * 0.6338", "rl * 0.6338"], ["rl * 0.788", "rl * 0.788"], ["rl * 0.9038", "rl * 0.9038"], ["rl * 0.9757", "rl * 0.9757"], ["rl * 1", "rl * 1"], ["rl * 0.9757", "rl * 0.9757"], ["rl * 0.9038", "rl * 0.9038"], ["rl * 0.788", "rl * 0.788"], ["rl * 0.6338", "rl * 0.6338"], ["rl * 0.4488", "rl * 0.4488"], ["rl * 0.2419", "rl * 0.2419"]], "path": [[0, "yc + rh * -0.9703", 0], [0, "yc + rh * -0.8936", 0], [0, "yc + rh * -0.7735", 0], [0, "yc + rh * -0.6157", 0], [0, "yc + rh * -0.4279", 0], [0, "yc + rh * -0.2193", 0], [0, "yc + rh * 0", 0], [0, "yc + rh * 0.2193", 0], [0, "yc + rh * 0.4279", 0], [0, "yc + rh * 0.6157", 0], [0, "yc + rh * 0.7735", 0], [0, "yc + rh * 0.8936", 0], [0, "yc + rh * 0.9703", 0]], "at": ["xl_", 0, 0], "pick": "mixed ? i % 4 : 0", "count": "lamps", "folds": 24, "steps": 1, "around": 48, "hide": ["bottom", "top"], "material": ["skin_", "silk_yellow_lit", "silk_green_lit", "silk_blue_lit"], "levels": [0, 1], "when": "form == 0"},
+  {"shape": "skin", "let": [{"id": "xl_", "is": "(i - (lamps - 1) / 2) * gap_"}], "points": [["rl * 0.2419", "rl * 0.2419"], ["rl * 0.6997", "rl * 0.6997"], ["rl * 0.965", "rl * 0.965"], ["rl * 0.965", "rl * 0.965"], ["rl * 0.6997", "rl * 0.6997"], ["rl * 0.2419", "rl * 0.2419"]], "path": [[0, "yc + rh * -0.9703", 0], [0, "yc + rh * -0.7145", 0], [0, "yc + rh * -0.2622", 0], [0, "yc + rh * 0.2622", 0], [0, "yc + rh * 0.7145", 0], [0, "yc + rh * 0.9703", 0]], "at": ["xl_", 0, 0], "pick": "mixed ? i % 4 : 0", "count": "lamps", "steps": 1, "around": 12, "hide": ["bottom", "top"], "material": ["skin_", "silk_yellow_lit", "silk_green_lit", "silk_blue_lit"], "levels": [2, 2], "when": "form == 0"},
+  {"shape": "skin", "points": [[0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022], [0.0016, 0.0022]], "path": [["(rl + 0.001) * 0.2419", "yc + rh * -0.9703", 0], ["(rl + 0.001) * 0.4879", "yc + rh * -0.8729", 0], ["(rl + 0.001) * 0.6997", "yc + rh * -0.7145", 0], ["(rl + 0.001) * 0.8625", "yc + rh * -0.506", 0], ["(rl + 0.001) * 0.965", "yc + rh * -0.2622", 0], ["(rl + 0.001) * 1", "yc + rh * 0", 0], ["(rl + 0.001) * 0.965", "yc + rh * 0.2622", 0], ["(rl + 0.001) * 0.8625", "yc + rh * 0.506", 0], ["(rl + 0.001) * 0.6997", "yc + rh * 0.7145", 0], ["(rl + 0.001) * 0.4879", "yc + rh * 0.8729", 0], ["(rl + 0.001) * 0.2419", "yc + rh * 0.9703", 0]], "at": ["(floor(i / 24) - (lamps - 1) / 2) * gap_", 0, 0], "count": "24 * min(lamps, 8)", "turn": [0, "(i % 24) * 15", 0], "steps": 1, "around": 4, "material": "trim", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, 0], ["rl * 0.30", 0], ["rl * 0.31", 0.006], ["rl * 0.27", 0.02], ["rl * 0.22", 0.026], [0, 0.026]], "at": ["(i - (lamps - 1) / 2) * gap_", "yc + rh * 0.955", 0], "count": "lamps", "material": "trim", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, 0], ["rl * 0.30", 0], ["rl * 0.31", 0.006], ["rl * 0.27", 0.02], ["rl * 0.22", 0.026], [0, 0.026]], "at": ["(i - (lamps - 1) / 2) * gap_", "yc - rh * 0.955", 0], "count": "lamps", "turn": [180, 0, 0], "material": "trim", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "let": [{"id": "xl_", "is": "(i - (lamps - 1) / 2) * gap_"}], "points": [["rl * 0.55", 0], ["rl * 0.86", "hl * 0.05"], ["rl * 0.92", "hl * 0.08"], ["rl * 0.9587", "hl * 0.1182"], ["rl * 0.9365", "hl * 0.1564"], ["rl * 0.9736", "hl * 0.1945"], ["rl * 0.9498", "hl * 0.2327"], ["rl * 0.9851", "hl * 0.2709"], ["rl * 0.9597", "hl * 0.3091"], ["rl * 0.9934", "hl * 0.3473"], ["rl * 0.9663", "hl * 0.3855"], ["rl * 0.9983", "hl * 0.4236"], ["rl * 0.9696", "hl * 0.4618"], ["rl * 1", "hl * 0.5"], ["rl * 0.9696", "hl * 0.5382"], ["rl * 0.9983", "hl * 0.5764"], ["rl * 0.9663", "hl * 0.6145"], ["rl * 0.9934", "hl * 0.6527"], ["rl * 0.9597", "hl * 0.6909"], ["rl * 0.9851", "hl * 0.7291"], ["rl * 0.9498", "hl * 0.7673"], ["rl * 0.9736", "hl * 0.8055"], ["rl * 0.9365", "hl * 0.8436"], ["rl * 0.9587", "hl * 0.8818"], ["rl * 0.92", "hl * 0.92"], ["rl * 0.86", "hl * 0.95"], ["rl * 0.55", "hl"]], "at": ["xl_", "yc - hl / 2", 0], "pick": "mixed ? i % 4 : 0", "count": "lamps", "material": ["skin_", "washi_lit", "silk_yellow_lit", "silk_blue_lit"], "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "let": [{"id": "xl_", "is": "(i - (lamps - 1) / 2) * gap_"}], "size": ["rl * 0.96", "hl", "rl * 0.96"], "at": ["xl_", "yc - hl / 2", 0], "pick": "mixed ? i % 4 : 0", "count": "lamps", "material": ["skin_", "washi_lit", "silk_yellow_lit", "silk_blue_lit"], "levels": [2, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rl * 0.50", 0], ["rl * 0.60", 0], ["rl * 0.60", 0.03], ["rl * 0.50", 0.03], ["rl * 0.50", 0]], "at": ["(i - (lamps - 1) / 2) * gap_", "yc - hl / 2 - 0.018", 0], "count": "lamps", "material": "lacquer_black", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rl * 0.50", 0], ["rl * 0.60", 0], ["rl * 0.60", 0.03], ["rl * 0.50", 0.03], ["rl * 0.50", 0]], "at": ["(i - (lamps - 1) / 2) * gap_", "yc + hl / 2 - 0.012", 0], "count": "lamps", "material": "lacquer_black", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.0025, 0.05, 0.0025], "at": ["(i - (lamps - 1) / 2) * gap_", "yb_ - 0.05", 0], "count": "lamps", "when": "form == 0", "material": "trim", "levels": [0, 1]},
+  {"shape": "ball", "size": [0.013], "at": ["(i - (lamps - 1) / 2) * gap_", "yb_ - 0.055", 0], "count": "lamps", "when": "form == 0", "material": "trim", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.018, 0.0], [0.016, 0.06], [0.01, 0.095], [0.013, 0.105], [0, 0.112]], "at": ["(i - (lamps - 1) / 2) * gap_", "yb_ - 0.17", 0], "count": "lamps", "when": "form == 0", "material": "skin_", "levels": [0, 1]},
+  {"shape": "box", "size": [0.0016, 0.1, 0.0016], "at": ["(floor(i / 12) - (lamps - 1) / 2) * gap_ + 0.0175 * sin((i % 12) * 30)", "yb_ - 0.172", "0.0175 * cos((i % 12) * 30)"], "count": "12 * lamps", "when": "form == 0", "material": "trim", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.003, "ht - yt_ - 0.02", 0.003], "at": ["(i - (lamps - 1) / 2) * gap_", "yt_", 0], "count": "lamps", "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-((lamps - 1) * gap_ + w) / 2 + 0.01", 0, 0], ["-(lamps - 1) * gap_ * 0.25", -0.006, 0], ["(lamps - 1) * gap_ * 0.25", -0.006, 0], ["((lamps - 1) * gap_ + w) / 2 - 0.01", 0, 0]], "at": [0, "ht - 0.012", 0], "radius": 0.0045, "when": "lamps > 1", "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.03, 0.0], [0.034, 0.012], [0, 0.018]], "at": [0, "ht - 0.018", 0], "when": "lamps == 1", "material": "lacquer_black", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["(i - (lamps - 1) / 2) * gap_", "yc", 0], "lumens": 180, "kelvin": 2600, "count": "min(8, lamps)", "when": "lit"}
+ ],
+ "facts": [
+  {"id": "lanterns", "name": {"pt": "Lanternas", "en": "Lanterns"}, "is": "lamps", "unit": "count"}
+ ]
+}

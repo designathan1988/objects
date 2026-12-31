@@ -16,7 +16,7 @@
   {"id": "main", "name": {"pt": "Cor dos painéis", "en": "Colour of the panels"}, "type": "material", "kinds": ["fresco"], "default": "fresco_red", "when": "theme == 0"},
   {"id": "other", "name": {"pt": "Cor entre os painéis", "en": "Colour between the panels"}, "type": "material", "kinds": ["fresco"], "default": "fresco_ochre", "when": "theme == 0"},
   {"id": "lost", "name": {"pt": "Reboco caído", "en": "Plaster fallen"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.25},
-  {"id": "bare", "name": {"pt": "Parede por baixo", "en": "Wall beneath"}, "type": "material", "kinds": ["plaster", "wall", "stone", "brick", "masonry", "clay"], "default": "plaster_old"}
+  {"id": "bare", "name": {"pt": "Parede por baixo", "en": "Wall beneath"}, "type": "material", "kinds": ["undercoat"], "default": "undercoat_lime"}
  ],
  "let": [
   {"id": "yd_", "is": "h * 0.24"},

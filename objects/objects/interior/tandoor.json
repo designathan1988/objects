@@ -1,0 +1,47 @@
+{
+ "id": "tandoor",
+ "name": {"pt": "Forno de barro", "en": "Clay oven"},
+ "group": "interior.period",
+ "place": "floor",
+ "source": "Usual sizes: jar of 50 to 80 cm at the belly and 60 cm to 1 m high, mouth of 25 to 40 cm, walls of 3 to 5 cm, set in clay or in a tiled block of 80 cm to 1.10 m",
+ "box": ["w", "h", "w"],
+ "clear": {"front": 0.8},
+ "mount": 0,
+ "fixed": "z",
+ "over": "0.012 + (form == 1 ? 0.07 : 0) + h * 0.16 + 0.05",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.4, "step": 0.001, "default": 0.86, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.2, "step": 0.001, "default": 0.84, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Bloco", "en": "Block"}, "type": "choice", "default": "clay", "options": [{"id": "clay", "name": {"pt": "Barro redondo", "en": "Round clay"}}, {"id": "tiled", "name": {"pt": "Quadrado, com azulejo", "en": "Square, tiled"}}]},
+  {"id": "lit", "name": {"pt": "Aceso", "en": "Lit"}, "type": "switch", "default": true},
+  {"id": "breads", "name": {"pt": "Pães na parede", "en": "Breads on the wall"}, "type": "count", "unit": "count", "min": 0, "max": 10, "step": 1, "default": 5},
+  {"id": "lid", "name": {"pt": "Tampa ao lado", "en": "Lid beside it"}, "type": "switch", "default": true},
+  {"id": "clay", "name": {"pt": "Barro", "en": "Clay"}, "type": "material", "kinds": ["wall", "clay", "plaster"], "default": "mud_plaster"},
+  {"id": "tile", "name": {"pt": "Azulejo", "en": "Tile"}, "type": "material", "kinds": ["azulejo", "hydraulic", "ceramic"], "default": "azulejo_star", "when": "form == 1"}
+ ],
+ "let": [
+  {"id": "mr", "is": "clamp(w * 0.19, 0.12, 0.22)"},
+  {"id": "rb_", "is": "min(w / 2 - 0.09, mr + 0.16)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["w / 2 - 0.02", 0], ["w / 2", 0.03], ["w / 2 - 0.005", "h * 0.45"], ["w / 2 - 0.05", "h * 0.80"], ["mr + 0.12", "h - 0.055"], ["mr + 0.055", "h - 0.03"]], "at": [0, 0, 0], "material": "clay", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.02", "h - 0.10", "w - 0.02"], "at": [0, 0.05, 0], "joined": true, "material": "tile", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w", 0.06, "w"], "at": [0, 0, 0], "round": 0.012, "material": "clay", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "prism", "size": [0.05], "points": [["-w / 2", "-w / 2"], ["w / 2", "-w / 2"], ["w / 2", "w / 2"], ["-w / 2", "w / 2"]], "at": [0, "h - 0.045", 0], "turn": [90, 0, 0], "round": 0.008, "holes": [[["(mr + 0.04) * 1", "(mr + 0.04) * 0"], ["(mr + 0.04) * 0.9511", "(mr + 0.04) * 0.309"], ["(mr + 0.04) * 0.809", "(mr + 0.04) * 0.5878"], ["(mr + 0.04) * 0.5878", "(mr + 0.04) * 0.809"], ["(mr + 0.04) * 0.309", "(mr + 0.04) * 0.9511"], ["(mr + 0.04) * 0", "(mr + 0.04) * 1"], ["(mr + 0.04) * -0.309", "(mr + 0.04) * 0.9511"], ["(mr + 0.04) * -0.5878", "(mr + 0.04) * 0.809"], ["(mr + 0.04) * -0.809", "(mr + 0.04) * 0.5878"], ["(mr + 0.04) * -0.9511", "(mr + 0.04) * 0.309"], ["(mr + 0.04) * -1", "(mr + 0.04) * 0"], ["(mr + 0.04) * -0.9511", "(mr + 0.04) * -0.309"], ["(mr + 0.04) * -0.809", "(mr + 0.04) * -0.5878"], ["(mr + 0.04) * -0.5878", "(mr + 0.04) * -0.809"], ["(mr + 0.04) * -0.309", "(mr + 0.04) * -0.9511"], ["(mr + 0.04) * 0", "(mr + 0.04) * -1"], ["(mr + 0.04) * 0.309", "(mr + 0.04) * -0.9511"], ["(mr + 0.04) * 0.5878", "(mr + 0.04) * -0.809"], ["(mr + 0.04) * 0.809", "(mr + 0.04) * -0.5878"], ["(mr + 0.04) * 0.9511", "(mr + 0.04) * -0.309"]]], "material": "limestone_grey", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["mr + 0.065", "h - 0.05"], ["mr + 0.055", "h - 0.018"], ["mr + 0.030", "h"], ["mr + 0.004", "h - 0.012"], ["mr", "h - 0.05"], ["mr + 0.05", "h - 0.20"], ["rb_", "h * 0.42"], ["rb_ - 0.03", 0.16], ["rb_ - 0.10", 0.1], [0, 0.09]], "at": [0, 0, 0], "material": "clay", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["mr - 0.0015", "h - 0.06"], ["mr + 0.047", "h - 0.20"], ["rb_ - 0.003", "h * 0.42"], ["rb_ - 0.033", 0.165], [0, 0.105]], "at": [0, 0, 0], "material": "soot_wall", "levels": [0, 0]},
+  {"shape": "box", "size": ["0.03 + 0.03 * rand(i * 5 + 0)", 0.022, "0.03 + 0.02 * rand(i * 5 + 1)"], "at": ["(0) + (rand(i * 5 + 2) - 0.5) * (rb_ * 1.2)", "(0.11) + 0.02 * rand(i * 5 + 3)", "(0) + (rand(i * 5 + 4) - 0.5) * (rb_ * 1.2)"], "count": 22, "turn": ["40 * rand(i)", "360 * rand(i + 40)", 0], "pick": "lit && rand(i + 80) < 0.6 ? 0 : 1", "round": 0.003, "material": ["ember", "charcoal"], "levels": [0, 0]},
+  {"shape": "box", "size": ["(rb_ * 1.2) * 0.98", 0.014, "(rb_ * 1.2) * 0.98"], "at": [0, 0.11, 0], "pick": "lit ? 0 : 1", "material": ["ember", "charcoal"], "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["(h * 0.66) * 0.62", "(h * 0.66) * (0.62 + 0.38 * rand(q * 7 + 1)) * (1 - 1.2 * ((q + 0.5) / 3 - 0.5) * ((q + 0.5) / 3 - 0.5))"], "at": ["(0) + (rb_ * 0.8) * ((q + 0.5) / 3 - 0.5)", 0.13, "(0) + (q % 2 - 0.5) * 0.1"], "picture": "flame", "count": "3 * (3)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 0)", 0], "when": "lit", "material": "fire", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["(h * 0.66) * 0.52", "(h * 0.66) * (0.36 + 0.16 * rand(q + 21))"], "at": ["(0) + (rb_ * 0.8) * ((q + 0.5) / 6 - 0.5)", 0.13, "(0) + (q % 3 - 1) * 0.1 * 0.6"], "picture": "flame", "count": "3 * (6)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 17)", 0], "when": "lit", "material": "fire", "levels": [0, 0]},
+  {"shape": "puff", "size": [0.17, 0.025, 0.12], "at": ["(rb_ - 0.02 - 0.03) * sin(i * 360 / max(1, breads) + 20)", "h * 0.58 + 0.05 * (i % 2)", "(rb_ - 0.02 - 0.03) * cos(i * 360 / max(1, breads) + 20)"], "count": "breads", "turn": [84, "i * 360 / max(1, breads) + 20", 0], "round": 0.01, "material": "food_bread", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, "h * 0.62", "mr * 0.7"], [0, "h * 0.62 + 0.10", "mr * 0.7 + 0.02"], [0, "h * 0.62 + 0.135", "mr * 0.7 - 0.01"], [0, "h * 0.62 + 0.10", "mr * 0.7 - 0.022"]], "at": ["(i == 0 ? -1 : 1) * 0.05", "h * 0.40", 0], "radius": 0.004, "count": 2, "bend": 0.012, "turn": [0, "i * 40 + 70", 0], "material": "steel", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], ["mr + 0.02", 0], ["mr + 0.02", 0.014], ["mr - 0.01", 0.026], [0.03, 0.036], [0.022, 0.06], [0.03, 0.072], [0.022, 0.082], [0, 0.084]], "at": ["w * 0.24", "h - 0.018", "-w * 0.22"], "when": "lid && form == 1 && w > 0.8", "material": "clay", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": [0, "h * 0.7", 0], "lumens": 140, "kelvin": 1900, "when": "lit"}
+ ],
+ "facts": [
+  {"id": "mouth", "name": {"pt": "Boca", "en": "Mouth"}, "is": "2 * mr", "unit": "m"}
+ ]
+}

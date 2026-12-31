@@ -676,6 +676,296 @@ null,
 null,
 null,
 {}
+],
+[
+"undercoat_lime",
+"none",
+"#cfc4ac",
+"render",
+0.95,
+0,
+"undercoat",
+[
+"Argamassa de cal",
+"Lime mortar"
+],
+{
+"tile_m": 1.0
+}
+],
+[
+"undercoat_clay",
+"none",
+"#a9805f",
+"render",
+0.95,
+0,
+"undercoat",
+[
+"Barro",
+"Clay"
+],
+{
+"tile_m": 1.0
+}
+],
+[
+"undercoat_grey",
+"none",
+"#9b978d",
+"render",
+0.95,
+0,
+"undercoat",
+[
+"Argamassa cinza",
+"Grey mortar"
+],
+{
+"tile_m": 1.0
+}
+],
+[
+"cement_red",
+"concrete",
+"#8e3b2d",
+"scan_cement",
+0.38,
+0,
+"wall",
+[
+"Cimento queimado vermelho",
+"Red burnished cement"
+],
+{
+"tile_m": 1.6
+}
+],
+[
+"cement_ochre",
+"concrete",
+"#b98a45",
+"scan_cement",
+0.38,
+0,
+"wall",
+[
+"Cimento queimado amarelo",
+"Yellow burnished cement"
+],
+{
+"tile_m": 1.6
+}
+],
+[
+"glaze_moss",
+"ceramic",
+"#2f5140",
+null,
+0.12,
+0,
+"glaze",
+[
+"Esmalte verde-escuro",
+"Deep green glaze"
+],
+{
+"coat": 0.7
+}
+],
+[
+"glaze_ivory",
+"ceramic",
+"#e6ddc6",
+null,
+0.14,
+0,
+"glaze",
+[
+"Esmalte marfim",
+"Ivory glaze"
+],
+{
+"coat": 0.7
+}
+],
+[
+"glaze_ox",
+"ceramic",
+"#6d2a22",
+null,
+0.12,
+0,
+"glaze",
+[
+"Esmalte vermelho-escuro",
+"Oxblood glaze"
+],
+{
+"coat": 0.7
+}
+],
+[
+"glaze_cobalt",
+"ceramic",
+"#264a7c",
+null,
+0.12,
+0,
+"glaze",
+[
+"Esmalte azul",
+"Cobalt glaze"
+],
+{
+"coat": 0.7
+}
+],
+[
+"soot_wall",
+"none",
+"#1c1917",
+"render",
+0.98,
+0,
+null,
+null,
+{
+"tile_m": 1.2
+}
+],
+[
+"ash_fine",
+"none",
+"#b9b4aa",
+"render",
+1.0,
+0,
+null,
+null,
+{
+"tile_m": 0.6
+}
+],
+[
+"iron_black_lead",
+"metal",
+"#33363a",
+null,
+0.28,
+0.75,
+"metal",
+[
+"Ferro polido a grafite",
+"Black-leaded iron"
+],
+{}
+],
+[
+"mica_glow",
+"none",
+"#ff8a3a",
+null,
+0.3,
+0,
+null,
+null,
+{
+"glow": 0.35
+}
+],
+[
+"silk_red_lit",
+"none",
+"#d2281c",
+null,
+0.7,
+0,
+"lampskin",
+[
+"Seda vermelha",
+"Red silk"
+],
+{
+"glow": 0.16
+}
+],
+[
+"silk_yellow_lit",
+"none",
+"#e8a838",
+null,
+0.7,
+0,
+"lampskin",
+[
+"Seda amarela",
+"Yellow silk"
+],
+{
+"glow": 0.18
+}
+],
+[
+"silk_green_lit",
+"none",
+"#4a9a63",
+null,
+0.7,
+0,
+"lampskin",
+[
+"Seda verde",
+"Green silk"
+],
+{
+"glow": 0.14
+}
+],
+[
+"silk_blue_lit",
+"none",
+"#3c7fb4",
+null,
+0.7,
+0,
+"lampskin",
+[
+"Seda azul",
+"Blue silk"
+],
+{
+"glow": 0.14
+}
+],
+[
+"washi_lit",
+"none",
+"#f4e6c8",
+null,
+0.8,
+0,
+"lampskin",
+[
+"Papel branco",
+"White paper"
+],
+{
+"glow": 0.3
+}
+],
+[
+"mantle_lit",
+"none",
+"#eaffdf",
+null,
+0.4,
+0,
+null,
+null,
+{
+"glow": 1.0
+}
 ]
 ]
 }

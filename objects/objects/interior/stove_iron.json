@@ -1,0 +1,73 @@
+{
+ "id": "stove_iron",
+ "name": {"pt": "Estufa de ferro", "en": "Iron stove"},
+ "group": "interior.period",
+ "place": "floor",
+ "source": "Usual sizes: pot-bellied stove of 35 to 55 cm across and 80 cm to 1.20 m high on legs of 12 to 20 cm, pipe of 12 to 15 cm; box stove of 50 to 90 cm by 45 to 60 cm",
+ "box": ["bw_ + 0.04", "ht", "bd_ + (elbow ? 0.12 : 0.02)"],
+ "clear": {"front": 0.8},
+ "mount": 0,
+ "fixed": "z",
+ "over": 0.09,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do corpo", "en": "Width of the body"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.9, "step": 0.001, "default": 0.46, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do cano", "en": "Height of the pipe"}, "type": "length", "unit": "m", "min": 1.3, "max": 4, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "tall", "name": {"pt": "Altura da estufa", "en": "Height of the stove"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.3, "step": 0.01, "default": 0.95},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "pot", "options": [{"id": "pot", "name": {"pt": "Bojuda", "en": "Pot-bellied"}}, {"id": "parlour", "name": {"pt": "De sala, com janelas", "en": "Parlour stove, with windows"}}]},
+  {"id": "elbow", "name": {"pt": "Cano sai pela parede", "en": "Pipe turns to the wall"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Aceso", "en": "Lit"}, "type": "switch", "default": true},
+  {"id": "iron", "name": {"pt": "Ferro", "en": "Iron"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black_lead"},
+  {"id": "trim", "name": {"pt": "Frisos", "en": "Trim"}, "type": "material", "kinds": ["metal"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "rs", "is": "w / 2 - 0.036"},
+  {"id": "bw_", "is": "w + 0.0"},
+  {"id": "bd_", "is": "form == 0 ? w : max(0.36, w * 0.72)"},
+  {"id": "yb", "is": "clamp(tall * 0.17, 0.10, 0.2)"},
+  {"id": "bh", "is": "tall - yb"},
+  {"id": "pz_", "is": "form == 0 ? -rs * 0.25 : -bd_ * 0.16"},
+  {"id": "ht", "is": "max(h, tall + 0.4)"},
+  {"id": "pt_", "is": "elbow ? ht - 0.20 : ht"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["rs * 0.6466", "yb + bh * 0"], ["rs * 0.7112", "yb + bh * 0.0196"], ["rs * 0.7112", "yb + bh * 0.0735"], ["rs * 0.6466", "yb + bh * 0.0899"], ["rs * 0.6034", "yb + bh * 0.1225"], ["rs * 0.6466", "yb + bh * 0.1797"], ["rs * 0.819", "yb + bh * 0.2941"], ["rs * 0.9267", "yb + bh * 0.4248"], ["rs * 0.9569", "yb + bh * 0.4902"], ["rs * 0.9569", "yb + bh * 0.5147"], ["rs * 1", "yb + bh * 0.5196"], ["rs * 1", "yb + bh * 0.5474"], ["rs * 0.9569", "yb + bh * 0.5523"], ["rs * 0.9397", "yb + bh * 0.6046"], ["rs * 0.819", "yb + bh * 0.7353"], ["rs * 0.681", "yb + bh * 0.8497"], ["rs * 0.6293", "yb + bh * 0.915"], ["rs * 0.6466", "yb + bh * 0.9395"], ["rs * 0.8836", "yb + bh * 0.9559"], ["rs * 0.9052", "yb + bh * 0.9673"], ["rs * 0.9052", "yb + bh * 0.9853"], ["rs * 0.8405", "yb + bh * 0.9967"], ["rs * 0", "yb + bh * 1"]], "at": [0, 0, 0], "material": "iron", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "skin", "points": [[0.006, 0.007], [0.006, 0.007], [0.006, 0.007], [0.006, 0.007]], "path": [["rs * 0.6466 + 0.001", "yb + bh * 0.1797", 0], ["rs * 0.819 + 0.001", "yb + bh * 0.2941", 0], ["rs * 0.9267 + 0.001", "yb + bh * 0.4248", 0], ["rs * 0.9569 + 0.001", "yb + bh * 0.4902", 0]], "at": [0, 0, 0], "count": 16, "turn": [0, "i * 22.5 + 11.25", 0], "steps": 2, "around": 6, "material": "iron", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "skin", "points": [[0.006, 0.007], [0.006, 0.007], [0.006, 0.007], [0.006, 0.007]], "path": [["rs * 0.9569 + 0.001", "yb + bh * 0.5523", 0], ["rs * 0.9397 + 0.001", "yb + bh * 0.6046", 0], ["rs * 0.819 + 0.001", "yb + bh * 0.7353", 0], ["rs * 0.681 + 0.001", "yb + bh * 0.8497", 0]], "at": [0, 0, 0], "count": 16, "turn": [0, "i * 22.5 + 11.25", 0], "steps": 2, "around": 6, "material": "iron", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "skin", "points": [[0.026, 0.02], [0.024, 0.018], [0.016, 0.014], [0.014, 0.014], [0.02, 0.01]], "path": [["rs * 0.52", "yb + 0.03", 0], ["rs * 0.80", "yb - 0.01", 0], ["rs * 0.86", "yb * 0.5", 0], ["rs * 0.80", "0.03", 0], ["rs * 1.0", "0.008", 0]], "at": [0, 0, 0], "count": 4, "turn": [0, "i * 90 + 45", 0], "steps": 4, "around": 8, "material": "iron", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "shell", "size": [0.014], "path": [["(rs * 0.75 + 0.012) * -0.4067", "yb + bh * 0.24", "(rs * 0.75 + 0.012) * 0.9135"], ["(rs * 0.75 + 0.012) * -0.2079", "yb + bh * 0.24", "(rs * 0.75 + 0.012) * 0.9781"], ["(rs * 0.75 + 0.012) * 0", "yb + bh * 0.24", "(rs * 0.75 + 0.012) * 1"], ["(rs * 0.75 + 0.012) * 0.2079", "yb + bh * 0.24", "(rs * 0.75 + 0.012) * 0.9781"], ["(rs * 0.75 + 0.012) * 0.4067", "yb + bh * 0.24", "(rs * 0.75 + 0.012) * 0.9135"], ["(rs * 0.88 + 0.012) * -0.4067", "yb + bh * 0.34", "(rs * 0.88 + 0.012) * 0.9135"], ["(rs * 0.88 + 0.012) * -0.2079", "yb + bh * 0.34", "(rs * 0.88 + 0.012) * 0.9781"], ["(rs * 0.88 + 0.012) * 0", "yb + bh * 0.34", "(rs * 0.88 + 0.012) * 1"], ["(rs * 0.88 + 0.012) * 0.2079", "yb + bh * 0.34", "(rs * 0.88 + 0.012) * 0.9781"], ["(rs * 0.88 + 0.012) * 0.4067", "yb + bh * 0.34", "(rs * 0.88 + 0.012) * 0.9135"], ["(rs * 0.95 + 0.012) * -0.4067", "yb + bh * 0.44", "(rs * 0.95 + 0.012) * 0.9135"], ["(rs * 0.95 + 0.012) * -0.2079", "yb + bh * 0.44", "(rs * 0.95 + 0.012) * 0.9781"], ["(rs * 0.95 + 0.012) * 0", "yb + bh * 0.44", "(rs * 0.95 + 0.012) * 1"], ["(rs * 0.95 + 0.012) * 0.2079", "yb + bh * 0.44", "(rs * 0.95 + 0.012) * 0.9781"], ["(rs * 0.95 + 0.012) * 0.4067", "yb + bh * 0.44", "(rs * 0.95 + 0.012) * 0.9135"]], "at": [0, 0, 0], "across": 5, "steps": 2, "material": "iron", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0.036, 0], [0.036, 0.006], [0.03, 0.009], [0.012, 0.009], [0.01, 0.018], [0, 0.02]], "at": [0, "yb + bh * 0.335", "rs * 0.89 + 0.010"], "turn": [78, 0, 0], "material": "trim", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.007, 0.024, 0.0016], "at": ["0.022 * sin(i * 60)", "yb + bh * 0.335 + 0.022 * cos(i * 60) - 0.012", "rs * 0.89 + 0.0185"], "count": 6, "turn": [0, 0, "-i * 60"], "when": "(lit) && (form == 0)", "material": "mica_glow", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["rs + 0.030", 0.0], ["rs + 0.036", 0.006], ["rs + 0.030", 0.012], ["rs + 0.024", 0.006], ["rs + 0.030", 0.0]], "at": [0, "yb + bh * 0.52", 0], "material": "trim", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.012, 0.012, 0.035], "at": ["(rs + 0.010) * sin(i * 90 + 45)", "yb + bh * 0.52", "(rs + 0.010) * cos(i * 90 + 45)"], "count": 4, "turn": [0, "i * 90 + 45", 0], "material": "trim", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["rs * 0.7", 0.07, 0.03], "at": [0, "yb + 0.012", "rs * 0.66"], "round": 0.004, "material": "iron", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "ball", "size": [0.011], "at": [0, "yb + 0.047", "rs * 0.66 + 0.022"], "material": "trim", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0.07, 0], [0.07, 0.006], [0.05, 0.012], [0, 0.013]], "at": [0, "yb + bh", "rs * 0.35"], "material": "iron", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "path": [[-0.05, 0, 0], [-0.05, 0.02, 0], [0.05, 0.02, 0], [0.05, 0, 0]], "at": [0, "yb + bh + 0.010", "rs * 0.35"], "radius": 0.004, "bend": 0.01, "material": "trim", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["w", "bh - 0.10", "bd_ * 0.86"], "at": [0, "yb + 0.05", 0], "round": 0.01, "material": "iron", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w + 0.03", 0.05, "bd_ * 0.86 + 0.03"], "at": [0, "yb", 0], "round": 0.016, "material": "iron", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w + 0.03", 0.022, "bd_ * 0.86 + 0.03"], "at": [0, "yb + bh - 0.05", 0], "round": 0.008, "material": "iron", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.02", 0.028, "bd_ * 0.86 - 0.02"], "at": [0, "yb + bh - 0.028", 0], "round": 0.01, "material": "iron", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "prism", "size": [0.022], "points": [["-w * 0.42", 0, 0.01], ["w * 0.42", 0, 0.01], ["w * 0.42", "bh - 0.24", 0, "w * 0.10"], ["-w * 0.42", "bh - 0.24"]], "at": [0, "yb + 0.10", "bd_ * 0.43 + 0.008"], "round": 0.004, "holes": [[["-w * 0.36 + w * 0.255 * 0", 0.05], ["-w * 0.36 + w * 0.255 * 0 + w * 0.21", 0.05], ["-w * 0.36 + w * 0.255 * 0 + w * 0.21", "bh - 0.28"], ["-w * 0.36 + w * 0.255 * 0", "bh - 0.28"]], [["-w * 0.36 + w * 0.255 * 1", 0.05], ["-w * 0.36 + w * 0.255 * 1 + w * 0.21", 0.05], ["-w * 0.36 + w * 0.255 * 1 + w * 0.21", "bh - 0.28"], ["-w * 0.36 + w * 0.255 * 1", "bh - 0.28"]], [["-w * 0.36 + w * 0.255 * 2", 0.05], ["-w * 0.36 + w * 0.255 * 2 + w * 0.21", 0.05], ["-w * 0.36 + w * 0.255 * 2 + w * 0.21", "bh - 0.28"], ["-w * 0.36 + w * 0.255 * 2", "bh - 0.28"]]], "material": "iron", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w * 0.76", "bh - 0.30", 0.004], "at": [0, "yb + 0.14", "bd_ * 0.43 + 0.004"], "pick": "lit ? 0 : 1", "material": ["mica_glow", "glass_smoke"], "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w * 0.80", 0.008, 0.006], "at": [0, "yb + 0.14 + (bh - 0.36) * (i + 0.5) / 2", "bd_ * 0.43 + 0.018"], "count": 2, "material": "trim", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(w * 0.62) / 2", "-(w * 0.62) / 2", 0], ["(w * 0.62) / 2", "-(w * 0.62) / 2", 0], ["-(w * 0.62) / 2", "(w * 0.62) / 2", 0], ["(w * 0.62) / 2", "(w * 0.62) / 2", 0]], "at": [0, "yb + bh + w * 0.26 - 0.01", "(0) + (0.02) * (i + 1) / 4"], "across": 2, "picture": "carved_palmette", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "count": 4, "material": "iron", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(w * 0.62) / 2", "-(w * 0.62) / 2", 0], ["(w * 0.62) / 2", "-(w * 0.62) / 2", 0], ["-(w * 0.62) / 2", "(w * 0.62) / 2", 0], ["(w * 0.62) / 2", "(w * 0.62) / 2", 0]], "at": [0, "yb + bh + w * 0.26 - 0.01", "(0) + (0.02) * 0.5"], "across": 2, "picture": "carved_palmette", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "material": "iron", "levels": [1, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w * 0.7", 0.014, 0.05], "at": [0, "yb + bh - 0.004", 0.0], "round": 0.004, "material": "iron", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "tube", "path": [["-w / 2 - 0.0", 0, 0], ["-w / 2 - 0.0", 0, 0.06], ["w / 2 + 0.0", 0, 0.06], ["w / 2 + 0.0", 0, 0]], "at": [0, "yb + 0.02", "bd_ * 0.43 + 0.012"], "radius": 0.01, "bend": 0.02, "material": "trim", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "skin", "points": [[0.03, 0.026], [0.018, 0.016], [0.014, 0.014], [0.02, 0.01]], "path": [[0, "yb + 0.01", 0], [0.03, "yb * 0.6", 0.03], [0.012, 0.03, 0.012], [0.035, 0.008, 0.035]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.04)", 0, "(i < 2 ? -1 : 1) * (bd_ * 0.43 - 0.04)"], "count": 4, "turn": [0, "i == 3 ? 0 : i == 2 ? -90 : i == 0 ? 180 : 90", 0], "steps": 3, "around": 8, "material": "iron", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.062, "pt_ - yb - bh + 0.02", 0.062], "at": [0, "yb + bh - 0.01", "pz_"], "material": "iron", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.062, 0], [0.069, 0.003], [0.069, 0.02], [0.062, 0.023]], "at": [0, "yb + bh + (0.0)", "pz_"], "material": "iron", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.062, 0], [0.069, 0.003], [0.069, 0.02], [0.062, 0.023]], "at": [0, "yb + bh + ((pt_ - yb - bh) * 0.5)", "pz_"], "material": "iron", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.062, 0], [0.069, 0.003], [0.069, 0.02], [0.062, 0.023]], "at": [0, "yb + bh + (pt_ - yb - bh - 0.04)", "pz_"], "material": "iron", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.008, 0.012], "at": [0, "yb + bh + 0.22", "pz_ + 0.075"], "round": 0.003, "material": "trim", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.004, 0.03, 0.004], "at": [0, "yb + bh + 0.209", "pz_ + 0.062"], "turn": [90, 0, 0], "material": "trim", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, "pt_ - 0.02", "pz_"], [0, "ht - 0.08", "pz_"], [0, "ht - 0.08", "-bd_ / 2 - 0.05"]], "at": [0, 0, 0], "radius": 0.062, "bend": 0.1, "material": "iron", "levels": [0, 2], "when": "elbow"},
+  {"shape": "lathe", "points": [[0.063, 0], [0.105, 0.0], [0.108, 0.006], [0.066, 0.016]], "at": [0, "ht - 0.08", "-bd_ / 2 - 0.048"], "turn": [90, 0, 0], "material": "trim", "levels": [0, 1], "when": "elbow"}
+ ],
+ "lights": [
+  {"at": [0, "yb + bh * 0.4", "bd_ / 2 + 0.05"], "lumens": 160, "kelvin": 1900, "when": "lit"}
+ ],
+ "facts": [
+  {"id": "pipe", "name": {"pt": "Cano", "en": "Pipe"}, "is": "ht - tall", "unit": "m"}
+ ]
+}

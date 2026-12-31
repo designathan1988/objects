@@ -1,0 +1,81 @@
+{
+ "id": "wood_stove",
+ "name": {"pt": "Fogão a lenha", "en": "Wood-burning stove"},
+ "group": "interior.period",
+ "place": "floor",
+ "source": "Usual sizes: masonry bench 75 to 90 cm high and 55 to 80 cm deep, iron plate of 8 to 12 mm with two to six rings, fire mouth of 25 to 35 cm, flue of 25 to 40 cm",
+ "box": ["w", "flue ? hf : top_ + (pots ? 0.25 : 0.02)", "d"],
+ "clear": {"front": 0.9},
+ "against": "inside",
+ "mount": 0,
+ "over": 0.06,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.0, "max": 3.6, "step": 0.001, "default": 1.75, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.1, "step": 0.001, "default": 0.72, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da chaminé", "en": "Height of the flue"}, "type": "length", "unit": "m", "min": 1.5, "max": 4, "step": 0.001, "default": 2.4, "handle": {"axis": "y", "still": "floor"}, "when": "flue"},
+  {"id": "top_", "name": {"pt": "Altura da bancada", "en": "Height of the bench"}, "type": "length", "unit": "m", "min": 0.65, "max": 1.0, "step": 0.01, "default": 0.84},
+  {"id": "holes", "name": {"pt": "Bocas", "en": "Rings"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 3},
+  {"id": "flue", "name": {"pt": "Chaminé de alvenaria", "en": "Masonry flue"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Aceso", "en": "Lit"}, "type": "switch", "default": true},
+  {"id": "pots", "name": {"pt": "Panelas", "en": "Pots"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wall", "plaster", "paint", "concrete", "stone", "masonry", "brick", "clay"], "default": "cement_red"},
+  {"id": "edge", "name": {"pt": "Bordas e chaminé", "en": "Edges and flue"}, "type": "material", "kinds": ["wall", "plaster", "paint", "stone", "masonry"], "default": "limewash"},
+  {"id": "plate", "name": {"pt": "Chapa", "en": "Plate"}, "type": "material", "kinds": ["metal"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "hf", "is": "max(h, top_ + 0.7)"},
+  {"id": "mw", "is": "min(0.40, w * 0.26)"},
+  {"id": "cw_", "is": "flue ? 0.36 : 0.02"},
+  {"id": "cd_", "is": "min(0.34, d * 0.5)"},
+  {"id": "ws_", "is": "w - 0.46 - mw"},
+  {"id": "nw", "is": "max(2, round((ws_ - 0.12) / 0.09))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["d - 0.04"], "points": [["-w / 2 + 0.02", 0.08], ["w / 2 - 0.02", 0.08], ["w / 2 - 0.02", "top_ - 0.05"], ["-w / 2 + 0.02", "top_ - 0.05"]], "at": [0, 0, -0.02], "holes": [[["-w / 2 + 0.16", "top_ - 0.46"], ["-w / 2 + 0.16 + mw", "top_ - 0.46"], ["-w / 2 + 0.16 + mw", "top_ - 0.11 - 0.05", 0, "0.05"], ["-w / 2 + 0.16", "top_ - 0.11 - 0.05"]], [["-w / 2 + 0.16 + mw + 0.14", "0.14"], ["w / 2 - 0.16", "0.14"], ["w / 2 - 0.16", "top_ * 0.66 - 0.07", 0, "0.07"], ["-w / 2 + 0.16 + mw + 0.14", "top_ * 0.66 - 0.07"]]], "round": 0.006, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.05", "top_ - 0.10", 0.03], "at": [0, 0.05, "-d / 2 + 0.035"], "material": "soot_wall", "levels": [0, 1]},
+  {"shape": "box", "size": ["mw + 0.03", 0.02, "d - 0.06"], "at": ["-w / 2 + 0.16 + mw / 2", "top_ - 0.475", -0.02], "material": "brick_fire", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.32 - mw - 0.12", 0.02, "d - 0.06"], "at": ["(mw + 0.14) / 2", 0.125, -0.02], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.08, "d"], "at": [0, 0, 0], "round": 0.012, "material": "edge", "levels": [0, 2]},
+  {"shape": "box", "size": ["i < 2 ? w : 0.09", 0.05, "i < 2 ? 0.075 : d - 0.15"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.045)", "top_ - 0.05", "i < 2 ? (i == 0 ? -1 : 1) * (d / 2 - 0.0375) : 0"], "count": 4, "round": 0.012, "material": "edge", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.18", 0.045, "d - 0.15"], "at": [0, "top_ - 0.052", 0], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.24 - cw_", 0.012, "d - 0.19"], "at": ["-cw_ / 2", "top_ - 0.006", 0], "round": 0.003, "material": "plate", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0, 0.006], [0.03, 0.006], [0.031, 0.003], [0.034, 0.003], [0.035, 0.006], [0.066, 0.006], [0.067, 0.003], [0.07, 0.003], [0.071, 0.006], [0.104, 0.006], [0.105, 0.0], [0.112, 0.0], [0.113, 0.005], [0.12, 0.004], [0.121, 0]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * (i + 0.5) / holes", "top_ + 0.006", 0], "count": "holes", "material": "plate", "levels": [0, 0]},
+  {"shape": "box", "size": [0.012, 0.004, 0.03], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * (i + 0.5) / holes", "top_ + 0.0115", 0.05], "count": "holes", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + 0.10", 0, 0], ["-w / 2 + 0.10", 0, 0.05], ["w / 2 - 0.10", 0, 0.05], ["w / 2 - 0.10", 0, 0]], "at": [0, "top_ - 0.075", "d / 2 - 0.01"], "radius": 0.009, "bend": 0.02, "material": "brass", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["0.040 + 0.012 * rand(i)", "d * 0.80", "0.040 + 0.012 * rand(i)"], "at": ["-w / 2 + 0.16 + mw * (i + 0.6) / 3.2 + 0.02 * (rand(i) - 0.5)", "top_ - 0.415 + (i == 1 ? 0.03 : 0) - d * 0.40", "0.05 + 0.05 * rand(i + 4)"], "count": 3, "turn": ["90 + 3 * (rand(i + 6) - 0.5)", "8 * (rand(i + 2) - 0.5)", 0], "material": "bark", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.03 + 0.03 * rand(i * 5 + 0)", 0.022, "0.03 + 0.02 * rand(i * 5 + 1)"], "at": ["(-w / 2 + 0.16 + mw / 2) + (rand(i * 5 + 2) - 0.5) * (mw * 0.92)", "(top_ - 0.452) + 0.02 * rand(i * 5 + 3)", "(0.04) + (rand(i * 5 + 4) - 0.5) * (d * 0.62)"], "count": 22, "turn": ["40 * rand(i)", "360 * rand(i + 40)", 0], "pick": "lit && rand(i + 80) < 0.6 ? 0 : 1", "round": 0.003, "material": ["ember", "charcoal"], "levels": [0, 0]},
+  {"shape": "box", "size": ["(mw * 0.92) * 0.98", 0.014, "(d * 0.62) * 0.98"], "at": ["-w / 2 + 0.16 + mw / 2", "top_ - 0.452", 0.04], "pick": "lit ? 0 : 1", "material": ["ember", "charcoal"], "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["(0.3) * 0.62", "(0.3) * (0.62 + 0.38 * rand(q * 7 + 1)) * (1 - 1.2 * ((q + 0.5) / 3 - 0.5) * ((q + 0.5) / 3 - 0.5))"], "at": ["(-w / 2 + 0.16 + mw / 2) + (mw * 0.74) * ((q + 0.5) / 3 - 0.5)", "top_ - 0.44", "(d * 0.20) + (q % 2 - 0.5) * 0.14"], "picture": "flame", "count": "3 * (3)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 0)", 0], "when": "lit", "material": "fire", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["(0.3) * 0.52", "(0.3) * (0.36 + 0.16 * rand(q + 21))"], "at": ["(-w / 2 + 0.16 + mw / 2) + (mw * 0.74) * ((q + 0.5) / 6 - 0.5)", "top_ - 0.44", "(d * 0.20) + (q % 3 - 1) * 0.14 * 0.6"], "picture": "flame", "count": "3 * (6)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 17)", 0], "when": "lit", "material": "fire", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["0.036 + 0.014 * rand(i)", "d * 0.7", "0.036 + 0.014 * rand(i)"], "at": ["-w / 2 + 0.16 + mw + 0.20 + (ws_ - 0.12) * ((i % nw) + 0.5 * floor(i / nw % 2)) / nw", "0.19 + 0.078 * floor(i / nw) - d * 0.35", "0.02 + 0.05 * rand(i + 5)"], "count": "nw * 4", "turn": [90, 0, 0], "material": "bark", "levels": [0, 1]},
+  {"shape": "box", "size": ["cw_ - 0.03", "hf - top_ - 0.22", "cd_"], "at": ["w / 2 - cw_ / 2 - 0.03", "top_ + 0.22", "-d / 2 + cd_ / 2 + 0.02"], "round": 0.012, "material": "edge", "levels": [0, 2], "when": "flue"},
+  {"shape": "prism", "size": ["cw_ - 0.03"], "points": [["-d / 2 + 0.02", "top_"], ["d / 2 - 0.12", "top_"], ["d / 2 - 0.12", "top_ + 0.06"], ["-d / 2 + 0.02 + cd_", "top_ + 0.235"], ["-d / 2 + 0.02", "top_ + 0.235"]], "at": ["w / 2 - cw_ / 2 - 0.03", 0, 0], "turn": [0, -90, 0], "round": 0.008, "material": "edge", "levels": [0, 2], "when": "flue"},
+  {"shape": "box", "size": ["cw_", 0.05, "cd_ + 0.03"], "at": ["w / 2 - cw_ / 2 - 0.03", "hf - 0.12", "-d / 2 + cd_ / 2 + 0.035"], "round": 0.012, "material": "edge", "levels": [0, 1], "when": "flue"},
+  {"shape": "box", "size": [0.14, 0.12, 0.012], "at": ["w / 2 - cw_ / 2 - 0.03", "top_ + 0.55", "-d / 2 + cd_ + 0.024"], "round": 0.003, "material": "plate", "levels": [0, 1], "when": "flue"},
+  {"shape": "ball", "size": [0.012], "at": ["w / 2 - cw_ / 2 + 0.015", "top_ + 0.61", "-d / 2 + cd_ + 0.036"], "material": "brass", "levels": [0, 0], "when": "flue"},
+  {"shape": "lathe", "points": [[0.0, 0.0], [0.0998, 0.0], [0.1134, 0.0126], [0.1176, 0.105], [0.1239, 0.1092], [0.1239, 0.1145], [0.1113, 0.1145], [0.1092, 0.0168], [0.0, 0.0126]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 0.5 / holes", "top_ + 0.012", 0], "material": "alu_natural", "levels": [0, 1], "when": "pots"},
+  {"shape": "tube", "path": [[-0.11760000000000001, 0.08610000000000001, -0.03], [-0.14909999999999998, 0.09029999999999999, -0.02], [-0.14909999999999998, 0.09029999999999999, 0.02], [-0.11760000000000001, 0.08610000000000001, 0.03]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 0.5 / holes", "top_ + 0.012", 0], "radius": 0.0063, "bend": 0.014, "material": "iron_black", "levels": [0, 0], "when": "pots"},
+  {"shape": "tube", "path": [[0.11760000000000001, 0.08610000000000001, -0.03], [0.14909999999999998, 0.09029999999999999, -0.02], [0.14909999999999998, 0.09029999999999999, 0.02], [0.11760000000000001, 0.08610000000000001, 0.03]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 0.5 / holes", "top_ + 0.012", 0], "radius": 0.0063, "bend": 0.014, "material": "iron_black", "levels": [0, 0], "when": "pots"},
+  {"shape": "lathe", "points": [[0.1176, 0.0], [0.1197, 0.0063], [0.0735, 0.0231], [0.0147, 0.0294], [0.0126, 0.042], [0.021, 0.0483], [0.0199, 0.0588], [0.0, 0.063]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 0.5 / holes", "(top_ + 0.012) + 0.1124", 0], "material": "alu_natural", "levels": [0, 1], "when": "pots"},
+  {"shape": "lathe", "points": [[0.0, 0.0], [0.085, 0.0], [0.105, 0.018], [0.112, 0.055], [0.098, 0.105], [0.06, 0.13], [0.042, 0.134], [0.042, 0.142], [0.018, 0.15], [0.016, 0.162], [0.0, 0.166]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 1.5 / holes", "top_ + 0.012", 0], "when": "(holes > 1) && (pots)", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "skin", "points": [[0.022, 0.018], [0.013, 0.012], [0.009, 0.009]], "path": [[0.09, 0.05, 0], [0.13, 0.075, 0], [0.155, 0.115, 0]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 1.5 / holes", "top_ + 0.012", 0], "steps": 2, "around": 8, "turn": [0, 35, 0], "when": "(holes > 1) && (pots)", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.085, 0.115, 0], [-0.075, 0.195, 0], [0.0, 0.225, 0], [0.075, 0.195, 0], [0.085, 0.115, 0]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 1.5 / holes", "top_ + 0.012", 0], "radius": 0.005, "bend": 0.03, "turn": [0, 35, 0], "when": "(holes > 1) && (pots)", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.0, 0.0], [0.0902, 0.0], [0.1026, 0.0114], [0.1064, 0.095], [0.1121, 0.0988], [0.1121, 0.1035], [0.1007, 0.1035], [0.0988, 0.0152], [0.0, 0.0114]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 2.5 / holes", "top_ + 0.012", 0], "when": "(holes > 2) && (pots)", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.1064, 0.0779, -0.03], [-0.1349, 0.0817, -0.02], [-0.1349, 0.0817, 0.02], [-0.1064, 0.0779, 0.03]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 2.5 / holes", "top_ + 0.012", 0], "radius": 0.0057, "bend": 0.014, "when": "(holes > 2) && (pots)", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.1064, 0.0779, -0.03], [0.1349, 0.0817, -0.02], [0.1349, 0.0817, 0.02], [0.1064, 0.0779, 0.03]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 2.5 / holes", "top_ + 0.012", 0], "radius": 0.0057, "bend": 0.014, "when": "(holes > 2) && (pots)", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.0, 0.0], [0.0855, 0.0], [0.0972, 0.0108], [0.1008, 0.09], [0.1062, 0.0936], [0.1062, 0.0981], [0.0954, 0.0981], [0.0936, 0.0144], [0.0, 0.0108]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 3.5 / holes", "top_ + 0.012", 0], "when": "(holes > 3) && (pots)", "material": "copper", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.1008, 0.0738, -0.03], [-0.1278, 0.0774, -0.02], [-0.1278, 0.0774, 0.02], [-0.1008, 0.0738, 0.03]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 3.5 / holes", "top_ + 0.012", 0], "radius": 0.0054, "bend": 0.014, "when": "(holes > 3) && (pots)", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.1008, 0.0738, -0.03], [0.1278, 0.0774, -0.02], [0.1278, 0.0774, 0.02], [0.1008, 0.0738, 0.03]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 3.5 / holes", "top_ + 0.012", 0], "radius": 0.0054, "bend": 0.014, "when": "(holes > 3) && (pots)", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.1008, 0.0], [0.1026, 0.0054], [0.063, 0.0198], [0.0126, 0.0252], [0.0108, 0.036], [0.018, 0.0414], [0.0171, 0.0504], [0.0, 0.054]], "at": ["-w / 2 + 0.30 + (w - 0.62 - cw_) * 3.5 / holes", "(top_ + 0.012) + 0.0963", 0], "when": "(holes > 3) && (pots)", "material": "copper", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + 0.16 + mw / 2", "top_ - 0.22", "d / 2"], "lumens": 260, "kelvin": 2000, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "cook", "kind": "stand", "at": [0, 0, "d / 2 + 0.5"], "face": 180},
+  {"id": "top", "kind": "surface", "at": ["-cw_ / 2", "top_ + 0.012", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "rings", "name": {"pt": "Bocas", "en": "Rings"}, "is": "holes", "unit": "count"}
+ ]
+}

@@ -14298,6 +14298,22 @@
    ]
   },
   {
+   "id": "gas_lamp",
+   "name": {
+    "pt": "Lampião a gás de rua e parede",
+    "en": "Gas lamp"
+   },
+   "group": "city.lamps",
+   "place": "ground",
+   "path": "objects/objects/city/gas_lamp.json",
+   "picture": "objects/pictures/gas_lamp.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "high_mast",
    "name": {
     "pt": "Superposte",
@@ -19977,6 +19993,197 @@
     6000,
     900
    ]
+  },
+  {
+   "id": "brazier",
+   "name": {
+    "pt": "Braseiro",
+    "en": "Brazier"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/brazier.json",
+   "picture": "objects/pictures/brazier.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "candle_wheel",
+   "name": {
+    "pt": "Roda de velas",
+    "en": "Candle wheel"
+   },
+   "group": "interior.period",
+   "place": "ceiling",
+   "path": "objects/objects/interior/candle_wheel.json",
+   "picture": "objects/pictures/candle_wheel.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "hearth_kitchen",
+   "name": {
+    "pt": "Cozinha medieval com caldeirão",
+    "en": "Kitchen hearth"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/hearth_kitchen.json",
+   "picture": "objects/pictures/hearth_kitchen.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "irori",
+   "name": {
+    "pt": "Lareira de chão",
+    "en": "Sunken hearth"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/irori.json",
+   "picture": "objects/pictures/irori.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "oil_lamp",
+   "name": {
+    "pt": "Lamparina",
+    "en": "Oil lamp"
+   },
+   "group": "interior.period",
+   "place": "surface",
+   "path": "objects/objects/interior/oil_lamp.json",
+   "picture": "objects/pictures/oil_lamp.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "paper_lantern",
+   "name": {
+    "pt": "Lanterna de papel",
+    "en": "Paper lantern"
+   },
+   "group": "interior.period",
+   "place": "ceiling",
+   "path": "objects/objects/interior/paper_lantern.json",
+   "picture": "objects/pictures/paper_lantern.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "stove_iron",
+   "name": {
+    "pt": "Estufa de ferro",
+    "en": "Iron stove"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/stove_iron.json",
+   "picture": "objects/pictures/stove_iron.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "stove_tiled",
+   "name": {
+    "pt": "Fogão-estufa de cerâmica",
+    "en": "Tiled stove"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/stove_tiled.json",
+   "picture": "objects/pictures/stove_tiled.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "tandoor",
+   "name": {
+    "pt": "Forno de barro",
+    "en": "Clay oven"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/tandoor.json",
+   "picture": "objects/pictures/tandoor.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "torch",
+   "name": {
+    "pt": "Tocha",
+    "en": "Torch"
+   },
+   "group": "interior.period",
+   "place": "wall",
+   "path": "objects/objects/interior/torch.json",
+   "picture": "objects/pictures/torch.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "wood_stove",
+   "name": {
+    "pt": "Fogão a lenha",
+    "en": "Wood-burning stove"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/wood_stove.json",
+   "picture": "objects/pictures/wood_stove.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
   }
  ]
 }
