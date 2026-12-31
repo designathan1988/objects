@@ -1,0 +1,53 @@
+{
+ "id": "stair_terrain",
+ "name": {"pt": "Escadaria que acompanha o morro", "en": "Hillside stair"},
+ "group": "build.stairs",
+ "place": "ground",
+ "source": "Usual sizes: steps poured or built by hand on hills: risers of 12 to 22 cm, goings of 25 to 45 cm, 1 to 3 m wide, a landing every 8 to 15 steps, a gutter of 20 to 30 cm beside, a pipe rail at 90 cm",
+ "box": ["w + 2 * bend + 0.7", "h + (rail ? 0.95 : 0.1)", "l_ + 0.1"],
+ "mount": 0,
+ "fixed": "z",
+ "over": "l_ * 0.05 + 0.3",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.9, "max": 5, "step": 0.001, "default": 1.7, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 0.6, "max": 12, "step": 0.001, "default": 3.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "going", "name": {"pt": "Piso médio", "en": "Average going"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.6, "step": 0.01, "default": 0.32},
+  {"id": "bend", "name": {"pt": "Curva para os lados", "en": "Bend to the sides"}, "type": "length", "unit": "m", "min": 0, "max": 2.5, "step": 0.05, "default": 0.45},
+  {"id": "wild", "name": {"pt": "Irregularidade", "en": "Irregularity"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.6},
+  {"id": "face", "name": {"pt": "Espelhos", "en": "Risers"}, "type": "choice", "default": "tiles", "options": [{"id": "plain", "name": {"pt": "Cimento", "en": "Cement"}}, {"id": "tiles", "name": {"pt": "Azulejo colorido", "en": "Coloured tiles"}}]},
+  {"id": "gutter", "name": {"pt": "Canaleta", "en": "Gutter"}, "type": "switch", "default": true},
+  {"id": "rail", "name": {"pt": "Corrimão de cano", "en": "Pipe rail"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Degraus", "en": "Steps"}, "type": "material", "kinds": ["wall", "concrete", "stone", "masonry", "brick"], "default": "concrete_dark"},
+  {"id": "wall_", "name": {"pt": "Muretas", "en": "Side walls"}, "type": "material", "kinds": ["paint", "wall", "masonry", "stone", "tile"], "default": "painted_red"},
+  {"id": "pipe", "name": {"pt": "Corrimão", "en": "Rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised", "when": "rail"}
+ ],
+ "let": [
+  {"id": "n_", "is": "max(4, round(h / 0.17))"},
+  {"id": "e_", "is": "h / n_"},
+  {"id": "p_", "is": "going"},
+  {"id": "nk_", "is": "11"},
+  {"id": "land_", "is": "1.1"},
+  {"id": "l_", "is": "n_ * p_ + land_ * floor(n_ / nk_)"},
+  {"id": "bends_", "is": "max(1, round(l_ / 9)) / 2"},
+  {"id": "nt_", "is": "max(4, round(w / 0.17))"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "y1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? h : h * ((i + 1) + 0.55 * wild * (rand((i + 1) * 13 + 5) - 0.5)) / n_)"}, {"id": "z0_", "is": "((i) <= 0 ? 0 : (i) >= n_ ? l_ : p_ * ((i) + 0.5 * wild * (rand((i) * 17 + 3) - 0.5)) + land_ * floor((i) / nk_))"}, {"id": "z1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? l_ : p_ * ((i + 1) + 0.5 * wild * (rand((i + 1) * 17 + 3) - 0.5)) + land_ * floor((i + 1) / nk_))"}, {"id": "zm_", "is": "(z0_ + z1_) / 2"}, {"id": "dx_", "is": "bend * 6.2832 * bends_ / l_ * cos(zm_ / l_ * 360 * bends_)"}, {"id": "yaw_", "is": "atan2(dx_, 1)"}], "size": ["w", "min(y1_, 0.62)", "z1_ - z0_ + 0.05"], "at": ["(bend * sin(zm_ / l_ * 360 * bends_))", "y1_ - min(y1_, 0.62)", "l_ / 2 - zm_ - 0.02"], "count": "n_", "pick": "floor(rand(i * 3) * 3)", "round": 0.014, "turn": ["0.5 * wild * (rand(i + 5) - 0.5)", "yaw_", "1.0 * wild * (rand(i + 2) - 0.5)"], "material": ["body", "body", "concrete_fair"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "q_", "is": "floor(i / nt_)"}, {"id": "y0_", "is": "((q_) <= 0 ? 0 : (q_) >= n_ ? h : h * ((q_) + 0.55 * wild * (rand((q_) * 13 + 5) - 0.5)) / n_)"}, {"id": "y1_", "is": "((q_ + 1) <= 0 ? 0 : (q_ + 1) >= n_ ? h : h * ((q_ + 1) + 0.55 * wild * (rand((q_ + 1) * 13 + 5) - 0.5)) / n_)"}, {"id": "z0_", "is": "((q_) <= 0 ? 0 : (q_) >= n_ ? l_ : p_ * ((q_) + 0.5 * wild * (rand((q_) * 17 + 3) - 0.5)) + land_ * floor((q_) / nk_))"}, {"id": "yaw_", "is": "atan2(bend * 6.2832 * bends_ / l_ * cos(z0_ / l_ * 360 * bends_), 1)"}], "size": ["w / nt_ - 0.006", "max(0.02, (y1_ - y0_) - 0.028)", 0.01], "at": ["(bend * sin(z0_ / l_ * 360 * bends_)) + (w * ((i % nt_ + 0.5) / nt_ - 0.5)) * cos(yaw_)", "y0_ + 0.008", "l_ / 2 - z0_ + 0.012 - (w * ((i % nt_ + 0.5) / nt_ - 0.5)) * sin(yaw_)"], "count": "min(500, n_ * nt_)", "pick": "floor(rand(i * 7 + q_ * 3) * 7)", "turn": [0, "yaw_", 0], "round": 0.002, "material": ["enamel_yellow", "glaze_cobalt", "glaze_moss", "enamel_yellow", "glaze_white", "enamel_turquoise", "glaze_ox"], "levels": [0, 1], "when": "face == 1"},
+  {"shape": "box", "let": [{"id": "y1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? h : h * ((i + 1) + 0.55 * wild * (rand((i + 1) * 13 + 5) - 0.5)) / n_)"}, {"id": "z0_", "is": "((i) <= 0 ? 0 : (i) >= n_ ? l_ : p_ * ((i) + 0.5 * wild * (rand((i) * 17 + 3) - 0.5)) + land_ * floor((i) / nk_))"}, {"id": "z1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? l_ : p_ * ((i + 1) + 0.5 * wild * (rand((i + 1) * 17 + 3) - 0.5)) + land_ * floor((i + 1) / nk_))"}, {"id": "zm_", "is": "(z0_ + z1_) / 2"}, {"id": "dx_", "is": "bend * 6.2832 * bends_ / l_ * cos(zm_ / l_ * 360 * bends_)"}, {"id": "yaw_", "is": "atan2(dx_, 1)"}], "size": [0.2, "0.85", "z1_ - z0_ + 0.08"], "at": ["(bend * sin(zm_ / l_ * 360 * bends_)) + (-1) * (w / 2 + 0.09) * cos(yaw_)", "max(0, y1_ - 0.62)", "l_ / 2 - zm_ - (-1) * (w / 2 + 0.09) * sin(yaw_)"], "count": "n_", "turn": [0, "yaw_", 0], "round": 0.02, "material": "wall_", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "y1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? h : h * ((i + 1) + 0.55 * wild * (rand((i + 1) * 13 + 5) - 0.5)) / n_)"}, {"id": "z0_", "is": "((i) <= 0 ? 0 : (i) >= n_ ? l_ : p_ * ((i) + 0.5 * wild * (rand((i) * 17 + 3) - 0.5)) + land_ * floor((i) / nk_))"}, {"id": "z1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? l_ : p_ * ((i + 1) + 0.5 * wild * (rand((i + 1) * 17 + 3) - 0.5)) + land_ * floor((i + 1) / nk_))"}, {"id": "zm_", "is": "(z0_ + z1_) / 2"}, {"id": "dx_", "is": "bend * 6.2832 * bends_ / l_ * cos(zm_ / l_ * 360 * bends_)"}, {"id": "yaw_", "is": "atan2(dx_, 1)"}], "size": [0.2, "0.85", "z1_ - z0_ + 0.08"], "at": ["(bend * sin(zm_ / l_ * 360 * bends_)) + (1) * (w / 2 + (gutter ? 0.40 : 0.09)) * cos(yaw_)", "max(0, y1_ - 0.62)", "l_ / 2 - zm_ - (1) * (w / 2 + (gutter ? 0.40 : 0.09)) * sin(yaw_)"], "count": "n_", "turn": [0, "yaw_", 0], "round": 0.02, "material": "wall_", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "y1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? h : h * ((i + 1) + 0.55 * wild * (rand((i + 1) * 13 + 5) - 0.5)) / n_)"}, {"id": "z0_", "is": "((i) <= 0 ? 0 : (i) >= n_ ? l_ : p_ * ((i) + 0.5 * wild * (rand((i) * 17 + 3) - 0.5)) + land_ * floor((i) / nk_))"}, {"id": "z1_", "is": "((i + 1) <= 0 ? 0 : (i + 1) >= n_ ? l_ : p_ * ((i + 1) + 0.5 * wild * (rand((i + 1) * 17 + 3) - 0.5)) + land_ * floor((i + 1) / nk_))"}, {"id": "zm_", "is": "(z0_ + z1_) / 2"}, {"id": "dx_", "is": "bend * 6.2832 * bends_ / l_ * cos(zm_ / l_ * 360 * bends_)"}, {"id": "yaw_", "is": "atan2(dx_, 1)"}], "size": [0.24, "0.10", "z1_ - z0_ + 0.06"], "at": ["(bend * sin(zm_ / l_ * 360 * bends_)) + (w / 2 + 0.17) * cos(yaw_)", "max(0, y1_ - 0.44)", "l_ / 2 - zm_ - (w / 2 + 0.17) * sin(yaw_)"], "count": "gutter ? n_ : 0", "turn": [0, "yaw_", 0], "round": 0.01, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "q_", "is": "i * 3 + 1"}, {"id": "y1_", "is": "((q_ + 1) <= 0 ? 0 : (q_ + 1) >= n_ ? h : h * ((q_ + 1) + 0.55 * wild * (rand((q_ + 1) * 13 + 5) - 0.5)) / n_)"}, {"id": "zm_", "is": "(((q_) <= 0 ? 0 : (q_) >= n_ ? l_ : p_ * ((q_) + 0.5 * wild * (rand((q_) * 17 + 3) - 0.5)) + land_ * floor((q_) / nk_)) + ((q_ + 1) <= 0 ? 0 : (q_ + 1) >= n_ ? l_ : p_ * ((q_ + 1) + 0.5 * wild * (rand((q_ + 1) * 17 + 3) - 0.5)) + land_ * floor((q_ + 1) / nk_))) / 2"}, {"id": "yaw_", "is": "atan2(bend * 6.2832 * bends_ / l_ * cos(zm_ / l_ * 360 * bends_), 1)"}], "size": [0.022, 0.92, 0.022], "at": ["(bend * sin(zm_ / l_ * 360 * bends_)) - (w / 2 - 0.10) * cos(yaw_)", "y1_ - 0.02", "l_ / 2 - zm_ + (w / 2 - 0.10) * sin(yaw_)"], "count": "floor(n_ / 3)", "material": "pipe", "levels": [0, 1], "when": "rail"},
+  {"shape": "tube", "let": [{"id": "q_", "is": "min(i * 3, n_ - 3)"}], "path": [["(bend * sin(((q_) <= 0 ? 0 : (q_) >= n_ ? l_ : p_ * ((q_) + 0.5 * wild * (rand((q_) * 17 + 3) - 0.5)) + land_ * floor((q_) / nk_)) / l_ * 360 * bends_)) - (w / 2 - 0.10)", "((q_ + 0) <= 0 ? 0 : (q_ + 0) >= n_ ? h : h * ((q_ + 0) + 0.55 * wild * (rand((q_ + 0) * 13 + 5) - 0.5)) / n_) + 0.96", "l_ / 2 - ((q_) <= 0 ? 0 : (q_) >= n_ ? l_ : p_ * ((q_) + 0.5 * wild * (rand((q_) * 17 + 3) - 0.5)) + land_ * floor((q_) / nk_))"], ["(bend * sin(((q_ + 3) <= 0 ? 0 : (q_ + 3) >= n_ ? l_ : p_ * ((q_ + 3) + 0.5 * wild * (rand((q_ + 3) * 17 + 3) - 0.5)) + land_ * floor((q_ + 3) / nk_)) / l_ * 360 * bends_)) - (w / 2 - 0.10)", "((q_ + 3) <= 0 ? 0 : (q_ + 3) >= n_ ? h : h * ((q_ + 3) + 0.55 * wild * (rand((q_ + 3) * 13 + 5) - 0.5)) / n_) + 0.96", "l_ / 2 - ((q_ + 3) <= 0 ? 0 : (q_ + 3) >= n_ ? l_ : p_ * ((q_ + 3) + 0.5 * wild * (rand((q_ + 3) * 17 + 3) - 0.5)) + land_ * floor((q_ + 3) / nk_))"]], "at": [0, 0, 0], "radius": 0.026, "count": "ceil(n_ / 3)", "around": 8, "material": "pipe", "levels": [0, 2], "when": "rail"}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [0, 0, "l_ / 2 + 0.5"], "face": 180},
+  {"id": "top", "kind": "walk", "at": ["(bend * sin(l_ / l_ * 360 * bends_))", "h", "-l_ / 2 - 0.3"], "face": 180}
+ ],
+ "facts": [
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "n_", "unit": "count"},
+  {"id": "rise", "name": {"pt": "Espelho", "en": "Riser"}, "is": "e_", "unit": "m"},
+  {"id": "going", "name": {"pt": "Piso", "en": "Going"}, "is": "p_", "unit": "m"}
+ ]
+}

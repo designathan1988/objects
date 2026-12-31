@@ -1,0 +1,40 @@
+{
+ "id": "ladder_wood",
+ "name": {"pt": "Escada de mão de madeira", "en": "Pole ladder"},
+ "group": "build.stairs",
+ "place": "flight",
+ "source": "Usual sizes: poles of 7 to 11 cm at the foot and 5 to 7 at the head, 40 to 55 cm apart below and 30 to 40 above, rungs of 3 to 5 cm every 25 to 32 cm, standing 90 cm to 1.20 m past the edge at 70 to 78 degrees",
+ "box": ["w + 0.14", "ln_ * sin(lean)", "ln_ * cos(lean) + 0.16"],
+ "arrive": false,
+ "mount": 0,
+ "fixed": "z",
+ "over": 0.35,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.8, "step": 0.001, "default": 0.48, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1, "max": 6.5, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "lean", "name": {"pt": "Inclinação", "en": "Lean"}, "type": "angle", "unit": "deg", "min": 60, "max": 85, "step": 1, "default": 74},
+  {"id": "rung", "name": {"pt": "Distância entre degraus", "en": "Distance between rungs"}, "type": "length", "unit": "m", "min": 0.22, "max": 0.4, "step": 0.01, "default": 0.29},
+  {"id": "over_", "name": {"pt": "Quanto passa da borda", "en": "How far past the edge"}, "type": "length", "unit": "m", "min": 0, "max": 1.6, "step": 0.05, "default": 1.0},
+  {"id": "tie", "name": {"pt": "Degraus", "en": "Rungs"}, "type": "choice", "default": "tied", "options": [{"id": "let", "name": {"pt": "Encaixados", "en": "Let in"}}, {"id": "tied", "name": {"pt": "Amarrados com couro", "en": "Tied with leather"}}]},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "weathered"}
+ ],
+ "let": [
+  {"id": "ln_", "is": "h / sin(lean) + max(0.06, over_)"},
+  {"id": "nr_", "is": "max(2, floor((ln_ - 0.12) / rung))"}
+ ],
+ "parts": [
+  {"shape": "skin", "points": [["0.046", "0.046"], ["0.0431", "0.0431"], ["0.0427", "0.0427"], ["0.0377", "0.0377"], ["0.0389", "0.0389"], ["0.0328", "0.0328"], ["0.0344", "0.0344"], ["0.0293", "0.0293"]], "path": [["(1) * (w / 2 - 0.05 * 0 + 0.0084)", "ln_ * 0 * sin(lean) ", "-ln_ * 0 * cos(lean) + 0.0109"], ["(1) * (w / 2 - 0.05 * 0.15 + 0.0071)", "ln_ * 0.15 * sin(lean) ", "-ln_ * 0.15 * cos(lean) + 0.0011"], ["(1) * (w / 2 - 0.05 * 0.3 + -0.0053)", "ln_ * 0.3 * sin(lean) ", "-ln_ * 0.3 * cos(lean) + -0.0098"], ["(1) * (w / 2 - 0.05 * 0.45 + -0.0094)", "ln_ * 0.45 * sin(lean) ", "-ln_ * 0.45 * cos(lean) + -0.0109"], ["(1) * (w / 2 - 0.05 * 0.6 + 0.0012)", "ln_ * 0.6 * sin(lean) ", "-ln_ * 0.6 * cos(lean) + -0.001"], ["(1) * (w / 2 - 0.05 * 0.75 + 0.0099)", "ln_ * 0.75 * sin(lean) ", "-ln_ * 0.75 * cos(lean) + 0.0099"], ["(1) * (w / 2 - 0.05 * 0.9 + 0.0032)", "ln_ * 0.9 * sin(lean) ", "-ln_ * 0.9 * cos(lean) + 0.0108"], ["(1) * (w / 2 - 0.05 * 1 + -0.0054)", "ln_ * 1 * sin(lean) ", "-ln_ * 1 * cos(lean) + 0.0049"]], "at": [0, 0, "ln_ * cos(lean) / 2"], "steps": 3, "around": 10, "material": "wood", "levels": [0, 2]},
+  {"shape": "skin", "points": [["0.046", "0.046"], ["0.0431", "0.0431"], ["0.0427", "0.0427"], ["0.0377", "0.0377"], ["0.0389", "0.0389"], ["0.0328", "0.0328"], ["0.0344", "0.0344"], ["0.0293", "0.0293"]], "path": [["(-1) * (w / 2 - 0.05 * 0 + -0.0084)", "ln_ * 0 * sin(lean) ", "-ln_ * 0 * cos(lean) + -0.0109"], ["(-1) * (w / 2 - 0.05 * 0.15 + 0.0034)", "ln_ * 0.15 * sin(lean) ", "-ln_ * 0.15 * cos(lean) + -0.0098"], ["(-1) * (w / 2 - 0.05 * 0.3 + 0.0099)", "ln_ * 0.3 * sin(lean) ", "-ln_ * 0.3 * cos(lean) + 0.0012"], ["(-1) * (w / 2 - 0.05 * 0.45 + 0.0009)", "ln_ * 0.45 * sin(lean) ", "-ln_ * 0.45 * cos(lean) + 0.011"], ["(-1) * (w / 2 - 0.05 * 0.6 + -0.0095)", "ln_ * 0.6 * sin(lean) ", "-ln_ * 0.6 * cos(lean) + 0.0097"], ["(-1) * (w / 2 - 0.05 * 0.75 + -0.0051)", "ln_ * 0.75 * sin(lean) ", "-ln_ * 0.75 * cos(lean) + -0.0013"], ["(-1) * (w / 2 - 0.05 * 0.9 + 0.0073)", "ln_ * 0.9 * sin(lean) ", "-ln_ * 0.9 * cos(lean) + -0.011"], ["(-1) * (w / 2 - 0.05 * 1 + 0.0099)", "ln_ * 1 * sin(lean) ", "-ln_ * 1 * cos(lean) + -0.0115"]], "at": [0, 0, "ln_ * cos(lean) / 2"], "steps": 3, "around": 10, "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "ur_", "is": "rung * (i + 1) + 0.03 * (rand(i + 3) - 0.5)"}], "size": ["0.017 + 0.005 * rand(i)", "w - 0.10 * ur_ / ln_ + (tie == 1 ? 0.10 : 0.02)", "0.016 + 0.005 * rand(i + 1)"], "at": [0, "ur_ * sin(lean) - (w - 0.10 * ur_ / ln_ + (tie == 1 ? 0.10 : 0.02)) / 2 + (tie == 1 ? 0.03 * cos(lean) : 0)", "ln_ * cos(lean) / 2 - ur_ * cos(lean) + (tie == 1 ? 0.045 : 0)"], "count": "nr_", "turn": [0, 0, "90 + 2.6 * (rand(i + 7) - 0.5)"], "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "ur_", "is": "rung * (floor(i / 2) + 1) + 0.03 * (rand(floor(i / 2) + 3) - 0.5)"}], "path": [["0.046 * 0 + -0.005", "0.008", "0.050 * 1"], ["0.046 * 0.866 + -0.0033", "0", "0.050 * 0.5"], ["0.046 * 0.866 + -0.0017", "-0.018", "0.050 * -0.5"], ["0.046 * 0 + 0", "-0.026", "0.050 * -1"], ["0.046 * -0.866 + 0.0017", "-0.014", "0.050 * -0.5"], ["0.046 * -0.866 + 0.0033", "0.008", "0.050 * 0.5"], ["0.046 * 0 + 0.005", "0.02", "0.050 * 1"], ["0.046 * 0.866 + 0.0067", "0.012", "0.050 * 0.5"], ["0.046 * 0.866 + 0.0083", "-0.006", "0.050 * -0.5"], ["0.046 * 0 + 0.01", "-0.014", "0.050 * -1"], ["0.046 * -0.866 + 0.0117", "-0.002", "0.050 * -0.5"], ["0.046 * -0.866 + 0.0133", "0.02", "0.050 * 0.5"], ["0.046 * 0 + 0.015", "0.032", "0.050 * 1"]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05 * ur_ / ln_)", "ur_ * sin(lean)", "ln_ * cos(lean) / 2 - ur_ * cos(lean) + 0.012"], "radius": 0.006, "count": "2 * nr_", "around": 5, "material": "coir", "levels": [0, 0], "when": "tie"}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [0, 0, "ln_ * cos(lean) / 2 + 0.4"], "face": 180},
+  {"id": "top", "kind": "walk", "at": [0, "h", "-ln_ * cos(lean) / 2 - 0.2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "rungs", "name": {"pt": "Degraus", "en": "Rungs"}, "is": "nr_", "unit": "count"},
+  {"id": "length", "name": {"pt": "Comprimento", "en": "Length"}, "is": "ln_", "unit": "m"}
+ ]
+}

@@ -4078,6 +4078,22 @@
    ]
   },
   {
+   "id": "ladder_wood",
+   "name": {
+    "pt": "Escada de mão de madeira",
+    "en": "Pole ladder"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/ladder_wood.json",
+   "picture": "objects/pictures/ladder_wood.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "lift",
    "name": {
     "pt": "Elevador",
@@ -4091,6 +4107,22 @@
     8000,
     2400,
     500
+   ]
+  },
+  {
+   "id": "lift_inclined",
+   "name": {
+    "pt": "Elevador inclinado e funicular",
+    "en": "Inclined lift and funicular"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/lift_inclined.json",
+   "picture": "objects/pictures/lift_inclined.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -4142,6 +4174,38 @@
    ]
   },
   {
+   "id": "ramp_curved",
+   "name": {
+    "pt": "Rampa curva",
+    "en": "Curved ramp"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/ramp_curved.json",
+   "picture": "objects/pictures/ramp_curved.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "ramp_garage",
+   "name": {
+    "pt": "Rampa helicoidal de garagem",
+    "en": "Garage helix"
+   },
+   "group": "build.stairs",
+   "place": "structure",
+   "path": "objects/objects/build/ramp_garage.json",
+   "picture": "objects/pictures/ramp_garage.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "ramp_return",
    "name": {
     "pt": "Rampa com retorno",
@@ -4190,6 +4254,22 @@
    ]
   },
   {
+   "id": "stair_fan",
+   "name": {
+    "pt": "Escada em leque",
+    "en": "Fan and horseshoe stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_fan.json",
+   "picture": "objects/pictures/stair_fan.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "stair_floating",
    "name": {
     "pt": "Escada flutuante",
@@ -4219,6 +4299,22 @@
     8000,
     2400,
     500
+   ]
+  },
+  {
+   "id": "stair_imperial",
+   "name": {
+    "pt": "Escadaria imperial que se divide",
+    "en": "Imperial staircase"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_imperial.json",
+   "picture": "objects/pictures/stair_imperial.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -4255,6 +4351,22 @@
    "aloft": true
   },
   {
+   "id": "stair_pyramid",
+   "name": {
+    "pt": "Escadaria íngreme de templo",
+    "en": "Temple stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_pyramid.json",
+   "picture": "objects/pictures/stair_pyramid.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "stair_spiral",
    "name": {
     "pt": "Escada caracol",
@@ -4271,6 +4383,22 @@
    ]
   },
   {
+   "id": "stair_stone_spiral",
+   "name": {
+    "pt": "Caracol de pedra em torre",
+    "en": "Stone spiral stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_stone_spiral.json",
+   "picture": "objects/pictures/stair_stone_spiral.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "stair_straight",
    "name": {
     "pt": "Escada reta",
@@ -4284,6 +4412,22 @@
     8000,
     2400,
     500
+   ]
+  },
+  {
+   "id": "stair_terrain",
+   "name": {
+    "pt": "Escadaria que acompanha o morro",
+    "en": "Hillside stair"
+   },
+   "group": "build.stairs",
+   "place": "ground",
+   "path": "objects/objects/build/stair_terrain.json",
+   "picture": "objects/pictures/stair_terrain.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

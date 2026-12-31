@@ -1509,6 +1509,32 @@ null,
 {
 "glow": 1.2
 }
+],
+[
+"opal_glass_lit",
+"none",
+"#fff1d6",
+null,
+0.3,
+0,
+null,
+null,
+{
+"glow": 0.8
+}
+],
+[
+"tyre_mark",
+"glass",
+"#2a2a2b",
+null,
+0.8,
+0,
+null,
+null,
+{
+"alpha": 0.45
+}
 ]
 ]
 }

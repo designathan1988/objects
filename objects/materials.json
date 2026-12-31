@@ -698,6 +698,8 @@
   {"name": "steel_gap", "finish": "metal", "rgb": "#3c3e40", "tile_m": 1.0, "rough": 0.55, "metal": 1, "maps": null},
   {"name": "window_dark", "finish": "none", "rgb": "#1d252c", "tile_m": 1.0, "rough": 0.07, "metal": 0, "maps": null, "coat": 0.5},
   {"name": "signal_red_lit", "finish": "none", "rgb": "#ff3a24", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "glow": 1.2},
+  {"name": "opal_glass_lit", "finish": "none", "rgb": "#fff1d6", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "glow": 0.8},
+  {"name": "tyre_mark", "finish": "glass", "rgb": "#2a2a2b", "tile_m": 1.0, "rough": 0.8, "metal": 0, "maps": null, "alpha": 0.45},
   {"name": "leaf_fresh", "finish": "none", "rgb": "#6d9438", "tile_m": 0.45, "rough": 0.85, "metal": 0, "maps": {"color": "textures/foliage_colour.jpg", "normal": "textures/foliage_normal.jpg", "orm": "textures/foliage_orm.jpg"}, "family": "leaf", "label": {"pt": "Verde vivo", "en": "Fresh green"}, "soft": "crown"},
   {"name": "leaf_blue", "finish": "none", "rgb": "#66836c", "tile_m": 0.45, "rough": 0.85, "metal": 0, "maps": {"color": "textures/foliage_colour.jpg", "normal": "textures/foliage_normal.jpg", "orm": "textures/foliage_orm.jpg"}, "family": "leaf", "label": {"pt": "Verde azulado", "en": "Blue green"}, "soft": "crown"},
   {"name": "leaf_silver", "finish": "none", "rgb": "#94a08a", "tile_m": 0.45, "rough": 0.85, "metal": 0, "maps": {"color": "textures/foliage_colour.jpg", "normal": "textures/foliage_normal.jpg", "orm": "textures/foliage_orm.jpg"}, "family": "leaf", "label": {"pt": "Verde prateado", "en": "Silver green"}, "soft": "crown"},
