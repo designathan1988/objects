@@ -166,3 +166,25 @@ def ring(rx, ry, half, bulge, at, m, picture, times, sides=56, lv=MID, a0=0, a1=
                 uv.append([f"({times}) * {num(c / sides)}", (q + 1) / 2])
         return shell(sides + 1, net, 0.002, at, m, lv, points=uv, picture="carved_" + picture, steps=1, hide="back left right top bottom", **k)
     return [one(sides, NEAR)] + ([one(sides // 2, [1, 1], ((-1, 0.0), (0, 1.0), (1, 0.0)))] if lv != NEAR else [])
+
+
+def leaf_out(w, h, at, m, out, foot=0.0, lv=NEAR, rows=6, turn=None, **k):
+    """One leaf of acanthus on a flat wall: `w` wide and `h` high from its foot at `at`, standing up against the wall and bending over by `out` (formulas)."""
+    spine = [(0.00, 0.00), (0.10, 0.30), (0.22, 0.60), (0.48, 0.86), (0.82, 0.97), (1.0, 0.90), (0.98, 0.78)]
+    net, uv = [], []
+    for j in range(rows + 1):
+        z, y = through(spine, j / rows)
+        for q in (-1, -0.5, 0, 0.5, 1):
+            net.append([f"({w}) * {num(q / 2)}", f"({h}) * {num(y)}", f"({out}) * {num(z - 0.10 * q * q * (0.4 + j / rows) + 0.06)}"])
+            uv.append([(q + 1) / 2, round(foot + (1 - foot) * j / rows, 4)])
+    return shell(5, net, 0.003, at, m, lv, points=uv, picture="carved_acanthus", steps=1, hide="left right top bottom", turn=turn, **k)
+
+
+def scroll_eye(x, y, z, r, m, count=2, lv=MID, **k):
+    """A pair of scrolls that wind outwards, one on each side of the middle: `x` how far out, `r` their half width (formulas)."""
+    out = []
+    for s in (1, -1):
+        net = [[(-0.66, -0.66), (0, -0.86), (0.74, -0.70)], [(-0.74, 0.0), (0, 0.0), (0.96, 0.0)], [(-0.62, 0.64), (0, 1.0), (0.80, 0.80)]]
+        net = [row if s > 0 else [(-a, b) for a, b in row[::-1]] for row in net]
+        out.append(shell(3, [[f"{s} * ({x}) + ({r}) * {num(a)}", f"({r}) * {num(b)}", 0] for row in net for a, b in row], 0.002, [0, y, z], m, lv, points=[[round((a * s + 1) / 2, 4), round((b + 1) / 2, 4)] for row in net for a, b in row], picture="carved_volute", steps=1, hide="back left right top bottom", **k))
+    return out

@@ -505,11 +505,11 @@ def nail_(x, y, n, let, when=None, m="iron", mv="leaf"):
             skin([[0, 0, 0], [0, 0, "nr_ * 0.7"]], [["nr_", "nr_"], ["nr_ * 0.2", "nr_ * 0.2"]], [x, y, "zb"], m, [1, 1], steps=1, around=4, hide="bottom top", let=let, when=when, count=n, moves=mv)]
 
 
-def lobed(few=False):
+def lobed(few=False, off=None, big_=1.0):
     """The outline cut in the plaster round the arch, as at Marrakesh: round lobes with a small tongue between two of them. The right half, from its foot to the crown."""
-    out = [["jb_", "-spring"], ["jb_", f"{G.at(0, 'dl_')[1]} - 0.9 * lp_"]]
+    out = [["jb_", "-spring"], ["jb_", f"{G.at(0, off or 'dl_')[1]} - 0.9 * lp_"]]
     for k in range(1 if not few else 1, G.n + 1, 2 if few else 1):
-        px, py = G.at(k, "dl_")
+        px, py = G.at(k, off or "dl_")
         ux, uy = ("0", "1") if k == G.n else (f"au{k}", f"av{k}")
         big = k % 2 == 1
         if few:
@@ -521,6 +521,7 @@ def lobed(few=False):
         if k == G.n:
             shape = [(1.16 * x_, 1.16 * y_ if y_ > 0 else y_) for x_, y_ in shape]
             shape = [q for q in shape if q[0] <= 0.001] + ([(0, 0.8)] if few else [(0, 0.97)])
+        shape = [(x_ * big_ if big else x_, y_ * big_) for x_, y_ in shape]
         out += [["0" if k == G.n and abs(s) < 0.001 else f"{px} - {num(s)} * lp_ * {uy} + {num(r)} * lp_ * {ux}", f"{py} + {num(s)} * lp_ * {ux} + {num(r)} * lp_ * {uy}"] for s, r in shape]
     return out
 
@@ -528,6 +529,15 @@ def lobed(few=False):
 def alfiz(right, lv):
     """The raised field of plaster with that outline cut out of it."""
     return prism(0.09, [["pw_", "-spring"], ["pw_", "pt_"], ["-pw_", "pt_"], ["-pw_", "-spring"]] + [[f"-({x})", y] for x, y in right[:-1]] + right[::-1], [0, "spring", "zf_ + 0.032"], "trim", lv, when="frame == 0", round=0.006)
+
+
+def spandrel():
+    """The field of plaster carved all over with leafwork; a smooth margin is left along the lobes and round the edge."""
+    out = []
+    for lv in (NEAR, [1, 1]):
+        right = lobed(lv != NEAR, "dl_ + 0.10 * lp_", 1.12)
+        out.append(prism(0.012, [["pw_ - 0.09", "-spring + 0.45"], ["pw_ - 0.09", "pt_ - 0.09"], ["0.09 - pw_", "pt_ - 0.09"], ["0.09 - pw_", "-spring + 0.45"], ["-jb_ - 0.04", "-spring + 0.45"], ["-jb_ - 0.04", right[1][1]]] + [[f"-({x})", y] for x, y in right[2:-1]] + right[:1:-1] + [["jb_ + 0.04", right[1][1]], ["jb_ + 0.04", "-spring + 0.45"]], [0, "spring", "zf_ + 0.0785"], "trim", lv, when="frame == 0", picture="carved_arabesque", hide="back"))
+    return out
 
 
 def voussoirs(lv):
@@ -608,7 +618,7 @@ monumental = recipe("door_monumental", "Monumental door", M + "openings of 1.80 
      # where a horseshoe draws in: a corbel in two steps
      *[prism("fd + 0.012", [["aa + 0.03", 0.002], ["ax0", 0.002], ["ax0", "-0.05 * aa"], ["ax0 + 0.10 * dg_", "-0.09 * aa"], ["ax0 + 0.34 * dg_", "-0.15 * aa"], ["ax0 + 0.52 * dg_", "-0.20 * aa"], ["ax0 + 0.58 * dg_", "-0.24 * aa"], ["ax0 + 0.46 * dg_", "-0.24 * aa"], ["ax0 + 0.46 * dg_", "-0.41 * aa"], ["aa", "-0.41 * aa"], ["aa + 0.03", "-0.41 * aa"]], [0, "spring", "zfm"], m_, ALL, count=2, turn=[0, "i * 180", 0], when=f"form == 0 && {c}") for m_, c in (("trim", "frame == 0"), ("stone", "frame > 0"))],
      # the plaster: a flat field round the arch, and the raised one with the lobes cut out of it
-     when_("frame == 0", [*[prism(0.016, [["pw_ - 0.03", "-spring"], ["pw_ - 0.03", "pt_ - 0.03"], ["0.03 - pw_", "pt_ - 0.03"], ["0.03 - pw_", "-spring"], ["-aa", "-spring"], ["-aa", "-0.41 * aa"]] + G.line(0, 0, e)[::-1] + [["aa", "-0.41 * aa"], ["aa", "-spring"]], [0, "spring", "zf_ + 0.006"], "trim", lv) for lv, e in ((NEAR, 1), ([1, 1], 3), (FAR, 5))]]), alfiz(lobed(), NEAR), alfiz(lobed(True), MID[1:] * 2), alfiz([["jb_", "-spring"], ["jb_", 0]] + [[x, y] for x, y in G.right("dl_ + 0.2 * lp_", 5)], FAR),
+     when_("frame == 0", [*[prism(0.016, [["pw_ - 0.03", "-spring"], ["pw_ - 0.03", "pt_ - 0.03"], ["0.03 - pw_", "pt_ - 0.03"], ["0.03 - pw_", "-spring"], ["-aa", "-spring"], ["-aa", "-0.41 * aa"]] + G.line(0, 0, e)[::-1] + [["aa", "-0.41 * aa"], ["aa", "-spring"]], [0, "spring", "zf_ + 0.006"], "trim", lv) for lv, e in ((NEAR, 1), ([1, 1], 3), (FAR, 5))]]), spandrel(), alfiz(lobed(), NEAR), alfiz(lobed(True), MID[1:] * 2), alfiz([["jb_", "-spring"], ["jb_", 0]] + [[x, y] for x, y in G.right("dl_ + 0.2 * lp_", 5)], FAR),
      # three orders of stone, each a roll and a hollow, on plinths; a hood over them that ends in two bosses
      when_("frame == 1", [*[G.sweep(moulding, "spring", "stone", NEAR, f"({j} + 0.5) * os_", "spring - 0.3", z=f"zs + {j + 0.5} * sd_") for j in range(3)], *[G.band(f"{j} * os_", f"({j} + 1) * os_", "sd_ + 0.004", "spring", f"zs + ({j} + 0.5) * sd_", "stone", [1, 1], "spring - 0.002", 3) for j in range(3)], G.band("0", "3 * os_", "fd - 0.05", "spring", "zfm - 0.02", "stone", FAR, "spring - 0.002", 5),
          box("os_ + 0.022", 0.34, "sd_ + 0.03", [f"{side} * (aa + (floor(i / 2) + 0.5) * os_ + 0.006)", 0, "zs + (floor(i / 2) + 0.5) * sd_ + 0.012"], "stone", MID, count=6, round=0.012, hide="bottom back"), G.sweep([[-0.045, -0.02], [0.05, -0.02], [0.056, 0.03], [0.03, 0.072], [0.0, 0.085], [-0.022, 0.066], [-0.03, 0.028]], "spring", "stone", NEAR, "fw_ + 0.045", 0.04, z="zf_"), G.sweep([[-0.045, -0.02], [0.054, -0.02], [0.02, 0.085], [-0.026, 0.06]], "spring", "stone", [1, 1], "fw_ + 0.045", 0.04, 3, z="zf_"),

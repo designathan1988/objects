@@ -2,7 +2,7 @@
 import math
 
 from lib import *
-from carving import raised, ring, running
+from carving import plaque, raised, ring, running
 from facade import GLASS, M, METAL, STONE, X, Y, Z, on, sg
 
 num = lambda v: f"{v:.4f}".rstrip("0").rstrip(".") or "0"
@@ -75,10 +75,10 @@ outline_ = lambda step, n: [["side * -w / 2", "0"]] + drum_of(step) + back_of(n)
 volute = recipe("volute_scroll", "Church scroll", M + "scrolls of 1.5 to 6 m high that lead from a high nave to low aisles, drums of about half their height across, 0.3 to 1.2 m thick, two or three mouldings that wind in to an eye", ["w", "h", "d"],
     [X(2.4, 0.8, 8), Y(2.5, 0.8, 8), Z(0.55, 0.15, 1.6, "Espessura", "Thickness"), ratio("drum", "Tamanho do tambor", "Size of the drum", 0.5, 0.3, 0.7), count("bands", "Molduras em espiral", "Mouldings of the spiral", 2, 1, 3), switch("beads", "Fiada de contas", "Row of beads", True), switch("eye", "Flor no centro", "Flower in the middle", True), choice("wall_side", "Lado da parede", "Side of the wall", "left", ("left", "Esquerda", "Left"), ("right", "Direita", "Right")), CARVED("limestone")],
     [*[prism("d - 2 * m_", outline_(st_, n_), [0, 0, 0], "stone", lv, round=0.01, when=f"side == {sd}") if sd == 1 else prism("d - 2 * m_", outline_(st_, n_)[::-1], [0, 0, 0], "stone", lv, round=0.01, when="side == -1") for st_, n_, lv in ((10, 14, NEAR), (30, 6, FROM_MID)) for sd in (1, -1)],
-     *[skin(way_in(f"m_ * 1.02 + {b} * sp", "(i == 0 ? 1 : -1) * (d / 2 - m_ * 0.95)"), [[f"m_ * {num(1 - 0.5 * max(0, k - 8) / 30)}"] * 2 for k in range(39)], [0, 0, 0], "stone", NEAR if b else MID, steps=1, around=8, count=2, when=f"bands > {b}") for b in range(3)],
+     *[skin(way_in(f"m_ * 1.02 + {b} * sp", "(i == 0 ? 1 : -1) * (d / 2 - m_ * 0.95)"), [[f"m_ * {num((1 - 0.5 * max(0, k - 8) / 30) * min(1, 0.12 + (38 - k) / 6))}"] * 2 for k in range(39)], [0, 0, 0], "stone", NEAR if b else MID, steps=1, around=8, count=2, when=f"bands > {b}") for b in range(3)],
      ball("m_ * 0.42", ["side * (xc + rb * cos(b_))", "rd + rb * sin(b_)", "(floor(i / nb) == 0 ? 1 : -1) * (d / 2 - m_ * 0.9)"], "stone", NEAR, count="beads && bands > 1 ? 2 * nb : 0", let=dict(q="(i % nb + 0.5) / nb", b_="90 - 350 * q", rb="(rd - m_ - sp * 0.5) * (1 - 0.66 * q * 350 / 540)")),
      lathe([[0, 0], ["re", 0], ["re", "m_ * 0.5"], ["re * 0.9", "m_ * 0.9"], ["re * 0.74", "m_ * 0.55"], [0, "m_ * 0.5"]], ["side * xc", "rd", "(i == 0 ? 1 : -1) * (d / 2 - m_ * 1.05)"], "stone", MID, turn=["i == 0 ? 90 : -90", 0, 0], count=2),
-     skin([[0, "re * 0.08", 0], [0, "re * 0.4", "m_ * 0.5"], [0, "re * 0.72", "m_ * 0.3"]], [["re * 0.10", "m_ * 0.2"], ["re * 0.25", "m_ * 0.25"], ["re * 0.05", "m_ * 0.12"]], ["side * xc", "rd", "(i < 8 ? 1 : -1) * (d / 2 - m_ * 0.55)"], "stone", NEAR, turn=[0, "i < 8 ? 0 : 180", "i * 45"], steps=2, around=8, count="eye ? 16 : 0"), ball("re * 0.17", ["side * xc", "rd", "(i == 0 ? 1 : -1) * (d / 2 - m_ * 0.45)"], "stone", NEAR, count=2),
+     [plaque("re * 1.72", "re * 1.72", ["side * xc", "rd", f"{w_} * (d / 2 - m_ * 1.05 + m_ * 0.5 + m_ * 0.35 * (i + 1) / 4)"], "stone", "rosette", turn=[0, 0 if w_ > 0 else 180, 0], lv=MID, count=4, when="eye") for w_ in (1, -1)],
      prism("d", [["side * -w / 2", "0"], ["side * (w / 2 - 0.4 * rd)", "0"], ["side * (w / 2 - 0.4 * rd)", "base"], ["side * -w / 2", "base"]], [0, 0, 0], "stone", MID, when="side == 1", round=0.006), prism("d", [["side * (w / 2 - 0.4 * rd)", "0"], ["side * -w / 2", "0"], ["side * -w / 2", "base"], ["side * (w / 2 - 0.4 * rd)", "base"]], [0, 0, 0], "stone", MID, when="side == -1", round=0.006)],
     dict(side="wall_side == 0 ? 1 : -1", rd="min(drum * h / 2, 0.42 * w)", xc="w / 2 - rd", m_="min(0.075 * rd, 0.2 * d)", sp="m_ * 2.9", re="rd * 0.26", base="0.09 * h", nb="clamp(round(rd * 4.6 / (m_ * 1.15)), 12, 40)"), mount=6, over=0.08, facts=[fact("drum", "Diâmetro do tambor", "Diameter of the drum", "2 * rd", "m")])
 
