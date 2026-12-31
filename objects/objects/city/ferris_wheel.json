@@ -23,7 +23,7 @@
  ],
  "let": [
   {"id": "rg", "is": "(w - 2) / 2"},
-  {"id": "dd", "is": "10.4"},
+  {"id": "dd", "is": 10.4},
   {"id": "yh", "is": "low - (-2.35) + rg"},
   {"id": "ng", "is": "cars > 5 ? clamp(cars, 12, floor(2 * 3.1416 * rg / 3.3)) : clamp(round(2 * 3.1416 * rg / 3.77), 12, 24)"},
   {"id": "cst", "is": "cos(360 / ng)"},
@@ -35,8 +35,8 @@
   {"id": "st_", "is": "max(5, round(low / 0.19))"},
   {"id": "nf", "is": "max(1, round(((fx + 2.15) - 2.45) / 2))"},
   {"id": "lf", "is": "((fx + 2.15) - 2.45) / nf"},
-  {"id": "ns_", "is": "5"},
-  {"id": "ls", "is": "2.01"},
+  {"id": "ns_", "is": 5},
+  {"id": "ls", "is": 2.01},
   {"id": "nb", "is": "round(2 * (fx + 2.15) / 2.1)"}
  ],
  "parts": [

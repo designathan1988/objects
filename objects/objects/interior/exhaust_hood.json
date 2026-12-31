@@ -27,7 +27,7 @@
   {"id": "fl", "is": "form == 0 ? (h - 0.2) / sin(fa) : min((h - 0.16) / sin(fa), (d / 2 - 0.1) / cos(fa))"},
   {"id": "fy", "is": "0.07 + fl / 2 * sin(fa)"},
   {"id": "fz_", "is": "form == 0 ? -d / 2 + 0.03 + fl / 2 * cos(fa) : 0.03 + fl / 2 * cos(fa)"},
-  {"id": "ns", "is": "7"}
+  {"id": "ns", "is": 7}
  ],
  "parts": [
   {"shape": "prism", "size": [0.012], "points": [["-d / 2", 0], ["d / 2", 0], ["d / 2", 0.09], ["-d / 2 + 0.42", "h"], ["-d / 2", "h"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.006)", 0, 0], "turn": [0, -90, 0], "count": "form == 0 ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 2]},

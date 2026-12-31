@@ -119,7 +119,7 @@
   {"id": "hd15_", "is": "atan2(0 - uz15_, ux15_)"},
   {"id": "nc", "is": "many > 0 ? many : clamp(round(fw * fd / 15), 9, 16)"},
   {"id": "pk", "is": "h - 4.39 - 0.1"},
-  {"id": "tt", "is": "39.8056"},
+  {"id": "tt", "is": 39.8056},
   {"id": "stt", "is": "sin(tt)"},
   {"id": "ctt", "is": "cos(tt)"},
   {"id": "yr_", "is": "5.3"},
