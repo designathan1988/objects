@@ -966,6 +966,54 @@ null,
 {
 "glow": 1.0
 }
+],
+[
+"screen_irises",
+"none",
+"#bcbcbc",
+"screen_irises",
+0.6,
+0,
+"painting",
+[
+"Íris sobre ouro",
+"Irises on gold"
+],
+{
+"tile_m": 1.792
+}
+],
+[
+"screen_pines",
+"none",
+"#bcbcbc",
+"screen_pines",
+0.6,
+0,
+"painting",
+[
+"Pinheiro sobre ouro",
+"Pine on gold"
+],
+{
+"tile_m": 1.792
+}
+],
+[
+"screen_bamboo",
+"none",
+"#bcbcbc",
+"screen_bamboo",
+0.6,
+0,
+"painting",
+[
+"Bambu a nanquim",
+"Bamboo in ink"
+],
+{
+"tile_m": 1.8
+}
 ]
 ]
 }

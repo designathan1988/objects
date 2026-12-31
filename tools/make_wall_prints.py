@@ -616,4 +616,110 @@ def prayer_rug():
     p.save("prayer_rug")
 
 
-MORE = {n: f for n, f in list(globals().items()) if callable(f) and (n.startswith(("wallpaper_", "woven_", "fresco_")) or n in ("millefleurs", "tapestry_border", "painted_garland", "sky_painted", "prayer_rug"))}
+# ------------------------------------------------------------------ paintings of folding screens and scrolls
+def leafed(p, tone="#c9a24e", side=0.112):
+    """A ground of gold leaf, square by square, each a little unlike the next, a darker line where two overlap."""
+    i, j = np.floor(p.x / side).astype(int), np.floor(p.y / side).astype(int)
+    n = int(round(p.side / side))
+    own = p.rng.standard_normal((n + 1, n + 1))[j % n, i % n]
+    p.c[:] = lin(tone); p.tone(0.07 * own + 0.06 * p.cloud(0.3) + 0.03 * p.cloud(0.02))
+    e = np.minimum(p.x % side, p.y % side)
+    p.tone(-0.16 * (e < 0.0035)); p.r[:] = 0.42 + 0.05 * p.cloud(0.1)
+
+
+def screen_irises():
+    """Irises in clumps on gold: blades of leaf and blue flowers, nothing else."""
+    p = Print(16 * 0.112, seed=101); leafed(p)
+    rng = np.random.default_rng(101)
+    for k in range(9):
+        x0, y0 = 1.792 * (k + 0.5) / 9 + rng.normal(0, 0.04), 0.14 + 0.16 * abs(math.sin(k * 1.9)) + (k % 3) * 0.05
+        for i in range(17):
+            a = rng.normal(0, 13)
+            leaf(p, x0 + rng.normal(0, 0.055), y0 - 0.10, a, rng.uniform(0.34, 0.58), rng.uniform(0.0075, 0.0115), ("#3f6b4a", "#2f5540", "#567f4f")[i % 3], "#86a573", "#25402f", rng.normal(0, 0.05), 1)
+        for i in range(4):
+            x, y = x0 + rng.normal(0, 0.075), y0 + rng.uniform(0.34, 0.50)
+            line(p, smooth([(x0 + rng.normal(0, 0.03), y0), (x + 0.01, y - 0.12), (x, y)]), 0.0028, "#4a7450")
+            for a, l, w, c in ((-128, 0.060, 0.021, "#2f4f9c"), (128, 0.060, 0.021, "#2f4f9c"), (180, 0.058, 0.021, "#28428a"), (-32, 0.050, 0.014, "#4a69b4"), (32, 0.050, 0.014, "#4a69b4"), (0, 0.054, 0.015, "#5c7bc0")):
+                leaf(p, x, y, a + rng.normal(0, 6), l, w, c, "#9db0dc", "#1e2f66", 0.10 * np.sign(a), 5)
+            for a in (-128, 128, 180):
+                leaf(p, x, y, a, 0.026, 0.0045, "#dfb544", "#f0d68a", None, 0, 1)
+    p.z = 0.00005 * p.cloud(0.01, 2); p.save("screen_irises")
+
+
+def screen_pines():
+    """An old pine on gold, its needles in flat clouds, blue water below."""
+    p = Print(16 * 0.112, seed=103); leafed(p, "#cda654")
+    rng = np.random.default_rng(103)
+    wave = 0.24 + 0.05 * np.sin(2 * np.pi * p.x / 1.792) + 0.02 * np.sin(2 * np.pi * p.x / 1.792 * 3)
+    p.fill(p.y < wave, "#2f5876")
+    for k in range(7):
+        q = np.abs((p.y - wave + 0.028 * k + 0.012 * np.sin(2 * np.pi * p.x / 0.224 + k * 1.3)))
+        p.fill((q < 0.0016) & (p.y < wave - 0.01), "#9fb8c4")
+    p.fill(np.abs(p.y - wave) < 0.004, "#e4d6ac")
+    bank = ((p.x - 0.42) / 0.36) ** 2 + ((p.y - 0.10) / 0.15) ** 2
+    p.fill(bank < 1.04, "#e4d6ac"); p.fill(bank < 1, "#4a6b48"); p.fill((bank < 0.72) & (bank > 0.66), "#7f9a66")
+    trunk = smooth([(0.40, 0.16), (0.50, 0.42), (0.38, 0.66), (0.56, 0.90), (0.74, 1.06), (0.98, 1.12), (1.22, 1.24), (1.44, 1.20)], 9)
+    line(p, trunk, 0.052, "#4b382c", 0.012); line(p, [(x - 0.012, y + 0.010) for x, y in trunk], 0.024, "#6f5542", 0.005)
+    for i in range(60):
+        x, y = trunk[int(rng.integers(4, 48))]
+        dab(p, x + rng.normal(0, 0.018), y + rng.normal(0, 0.018), 0.02, lambda u, v, s: p.c.__setitem__(s, np.where((np.abs(np.hypot(u, v) - 0.009) < 0.0014)[..., None], lin("#3a2a20"), p.c[s])))
+    for pts in ([(0.44, 0.60), (0.26, 0.74), (0.12, 0.72)], [(0.60, 0.94), (0.52, 1.16), (0.36, 1.26)], [(0.98, 1.12), (1.02, 0.94), (1.18, 0.86)], [(1.22, 1.24), (1.26, 1.42), (1.42, 1.50)]):
+        line(p, smooth(pts), 0.015, "#4b382c", 0.006)
+    for cx, cy, w in ((0.10, 0.78, 0.20), (0.32, 1.33, 0.22), (0.62, 1.26, 0.16), (1.20, 0.92, 0.19), (1.46, 1.57, 0.21), (1.52, 1.27, 0.20), (0.92, 1.24, 0.17), (1.02, 1.42, 0.14), (0.20, 1.02, 0.15)):
+        for lap, (dy, f, c, d) in enumerate(((-0.018, 1.0, "#23463a", "#55806a"), (0.012, 0.94, "#356350", "#7ba087"))):
+            for k in range(7):
+                x, y = cx + w * f * (k / 3 - 1) * 0.82, cy + dy + 0.045 * (1 - (k / 3 - 1) ** 2)
+                def tuft(u, v, s, r=0.066 * f):
+                    h = np.hypot(u, v * 1.25)
+                    a = np.degrees(np.arctan2(u, v))
+                    m = (h < r) & (v > -0.018)
+                    rays = np.abs((a / 7.5) % 1 - 0.5) < 0.13 + 0.10 * (1 - h / r)
+                    p.c[s] = np.where(m[..., None], np.where(rays[..., None], lin(d), lin(c)), p.c[s])
+                dab(p, x, y, 0.075, tuft)
+    p.z = 0.00005 * p.cloud(0.01, 2); p.save("screen_pines")
+
+
+def screen_bamboo():
+    """Bamboo in ink on paper: stems with their joints, leaves in all tones from black to mist."""
+    p = Print(1.8, ground="#e2d8c0", seed=105)
+    rng = np.random.default_rng(105)
+    p.tone(0.04 * p.cloud(0.6))
+    for lap, (many, ink, wide) in enumerate(((7, "#b5ad9b", 0.017), (5, "#857f72", 0.020), (4, "#3a3733", 0.018))):
+        for k in range(many):
+            x, a = 1.8 * (k + rng.random() * 0.7) / many, rng.normal(0, 3.5)
+            y, n = -0.06, 0
+            while y < 1.9:
+                l = 0.15 + 0.035 * n * 0.4 + rng.uniform(0, 0.03)
+                x1, y1 = x + l * math.sin(R(a)), y + l
+                line(p, [(x, y + 0.006), (x1, y1 - 0.004)], wide * (1 - 0.12 * n / 6), ink); line(p, [(x1 - wide * 1.1, y1), (x1 + wide * 1.1, y1 + 0.002)], 0.0030, ink)
+                if n > 2 and rng.random() < 0.75:
+                    s = rng.choice((-1, 1)); bx, by = x1 + s * 0.17, y1 + 0.10
+                    line(p, smooth([(x1, y1), (x1 + s * 0.09, y1 + 0.07), (bx, by)]), 0.0030, ink)
+                    for q in range(6):
+                        leaf(p, bx + rng.normal(0, 0.02), by + rng.normal(0, 0.02), s * 105 + rng.normal(0, 32), rng.uniform(0.09, 0.16), rng.uniform(0.0085, 0.0125), ink, ink, None, rng.normal(0, 0.06), 1)
+                x, y, n = x1, y1, n + 1
+    p.z = 0.00006 * p.cloud(0.006, 2); p.r[:] = 0.92; p.save("screen_bamboo")
+
+
+def lace():
+    """Crocheted lace, the fringe of a hammock and of an altar cloth: a net of lozenges, a row of wheels, points with a tassel. card_lace.png, twice as wide as high; it repeats sideways."""
+    n = 1024
+    x, y = np.meshgrid((np.arange(2 * n) + 0.5) / n, 1 - (np.arange(n) + 0.5) / n)  # 0 to 2, 0 to 1
+    u = (x % 0.5) - 0.25
+    foot = 0.30 - 0.26 * (1 - np.abs(u) / 0.25)  # where the points end
+    a = np.zeros_like(x, bool)
+    net = np.minimum(np.abs(((x + y) / 0.0625) % 1 - 0.5), np.abs(((x - y) / 0.0625) % 1 - 0.5)) < 0.13
+    a |= net & (y > foot) & (y < 0.96)
+    r = np.hypot(u, y - 0.50)
+    ang = np.degrees(np.arctan2(u, y - 0.50))
+    a &= ~(r < 0.16)
+    a |= (np.abs(r - 0.155) < 0.013) | (np.abs(r - 0.045) < 0.013) | ((np.abs((ang / 30) % 1 - 0.5) > 0.5 - 0.055 * 0.10 / np.maximum(r, 0.03)) & (r < 0.155) & (r > 0.04))
+    a |= np.abs(y - foot) < 0.030
+    a |= (y > 0.94) | (np.abs(y - 0.75) < 0.012)
+    a &= y > foot - 0.032
+    thread = 0.86 + 0.10 * np.sin((x + y) * 420) * np.sin((x - y) * 420)
+    im = np.dstack([np.repeat((0.5 * thread)[..., None], 3, 2) ** (1 / 2.2), a.astype(float)])
+    Image.fromarray(np.uint8(np.clip(im, 0, 1) * 255 + 0.5), "RGBA").resize((1024, 512), Image.LANCZOS).save(os.path.join(OUT, "card_lace.png"), optimize=True); print("card_lace")
+
+
+MORE = {n: f for n, f in list(globals().items()) if callable(f) and (n.startswith(("wallpaper_", "woven_", "fresco_", "screen_")) or n in ("millefleurs", "tapestry_border", "painted_garland", "sky_painted", "prayer_rug", "lace"))}

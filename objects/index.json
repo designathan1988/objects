@@ -12135,6 +12135,24 @@
    "sheltered": true
   },
   {
+   "id": "home_shrine",
+   "name": {
+    "pt": "Altar doméstico e congá",
+    "en": "Home shrine"
+   },
+   "group": "interior.worship",
+   "place": "wall",
+   "path": "objects/objects/interior/home_shrine.json",
+   "picture": "objects/pictures/home_shrine.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
    "id": "kneeler",
    "name": {
     "pt": "Genuflexório",
@@ -20030,6 +20048,109 @@
    "aloft": true
   },
   {
+   "id": "divan",
+   "name": {
+    "pt": "Assento corrido com almofadas",
+    "en": "Divan"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/divan.json",
+   "picture": "objects/pictures/divan.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "folding_screen",
+   "name": {
+    "pt": "Biombo",
+    "en": "Folding screen"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/folding_screen.json",
+   "picture": "objects/pictures/folding_screen.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "fresco_panel",
+   "name": {
+    "pt": "Boiserie rococó dourada",
+    "en": "Gilt panelling"
+   },
+   "group": "interior.period",
+   "place": "wall",
+   "path": "objects/objects/interior/fresco_panel.json",
+   "picture": "objects/pictures/fresco_panel.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "futon",
+   "name": {
+    "pt": "Futon no chão",
+    "en": "Floor futon"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/futon.json",
+   "picture": "objects/pictures/futon.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "grandfather_clock",
+   "name": {
+    "pt": "Relógio de pêndulo",
+    "en": "Longcase clock"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/grandfather_clock.json",
+   "picture": "objects/pictures/grandfather_clock.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "hammock_indoor",
+   "name": {
+    "pt": "Rede de parede a parede",
+    "en": "Hammock"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/hammock_indoor.json",
+   "picture": "objects/pictures/hammock_indoor.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "hearth_kitchen",
    "name": {
     "pt": "Cozinha medieval com caldeirão",
@@ -20056,6 +20177,23 @@
    "place": "floor",
    "path": "objects/objects/interior/irori.json",
    "picture": "objects/pictures/irori.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "low_table",
+   "name": {
+    "pt": "Mesa baixa",
+    "en": "Low table"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/low_table.json",
+   "picture": "objects/pictures/low_table.png",
    "most": [
     24000,
     6000,
@@ -20098,6 +20236,23 @@
    ],
    "sheltered": true,
    "aloft": true
+  },
+  {
+   "id": "sleigh_bed",
+   "name": {
+    "pt": "Cama de época",
+    "en": "Period bed"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/sleigh_bed.json",
+   "picture": "objects/pictures/sleigh_bed.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
   },
   {
    "id": "stove_iron",
@@ -20151,6 +20306,40 @@
    "sheltered": true
   },
   {
+   "id": "throne",
+   "name": {
+    "pt": "Trono",
+    "en": "Throne"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/throne.json",
+   "picture": "objects/pictures/throne.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "tokonoma",
+   "name": {
+    "pt": "Nicho de honra",
+    "en": "Tokonoma"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/tokonoma.json",
+   "picture": "objects/pictures/tokonoma.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "torch",
    "name": {
     "pt": "Tocha",
@@ -20167,6 +20356,23 @@
    ],
    "sheltered": true,
    "aloft": true
+  },
+  {
+   "id": "trunk_bench",
+   "name": {
+    "pt": "Banco e baú rústicos",
+    "en": "Chest and settle"
+   },
+   "group": "interior.period",
+   "place": "floor",
+   "path": "objects/objects/interior/trunk_bench.json",
+   "picture": "objects/pictures/trunk_bench.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
   },
   {
    "id": "wood_stove",

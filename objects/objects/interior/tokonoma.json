@@ -1,0 +1,71 @@
+{
+ "id": "tokonoma",
+ "name": {"pt": "Nicho de honra", "en": "Tokonoma"},
+ "group": "interior.period",
+ "place": "floor",
+ "source": "Usual sizes: alcove of 90 cm to 2.70 m by 60 to 90 cm, floor raised by 10 to 15 cm behind a lacquered sill, corner post left as it grew, scroll of 30 to 60 cm by 1.20 to 1.90 m, shelves beside it",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6},
+ "against": "inside",
+ "mount": 0,
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 5, "step": 0.001, "default": 2.7, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.2, "step": 0.001, "default": 0.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.1, "max": 3.4, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "shelves", "name": {"pt": "Prateleiras em degrau ao lado", "en": "Stepped shelves beside it"}, "type": "switch", "default": true, "when": "w > 1.8"},
+  {"id": "scroll", "name": {"pt": "Pintura do rolo", "en": "Painting of the scroll"}, "type": "material", "kinds": ["painting"], "default": "screen_bamboo"},
+  {"id": "wall", "name": {"pt": "Parede", "en": "Wall"}, "type": "material", "kinds": ["wall", "plaster"], "default": "mud_plaster"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "post", "name": {"pt": "Coluna natural", "en": "Natural post"}, "type": "material", "kinds": ["wood", "bark"], "default": "trunk_grey"},
+  {"id": "sill", "name": {"pt": "Soleira laqueada", "en": "Lacquered sill"}, "type": "material", "kinds": ["paint", "wood"], "default": "lacquer_black"}
+ ],
+ "let": [
+  {"id": "has", "is": "shelves && w > 1.8"},
+  {"id": "aw", "is": "has ? w * 0.54 : w"},
+  {"id": "sw_", "is": "w - aw - 0.15"},
+  {"id": "sc_", "is": "min(0.5, aw * 0.36)"},
+  {"id": "sl_", "is": "min(1.6, h - 0.90)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h", 0.05], "at": [0, 0, "-d / 2 + 0.025"], "joined": true, "material": "wall", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "h", "d - 0.06"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.025)", 0, 0.02], "count": 2, "joined": true, "material": "wall", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.05, "d"], "at": [0, "h - 0.05", 0], "round": 0.003, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.16, 0.035], "at": [0, "h - 0.52", "d / 2 - 0.035"], "round": 0.006, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.31, 0.03], "at": [0, "h - 0.36", "d / 2 - 0.035"], "material": "wall", "levels": [0, 2]},
+  {"shape": "box", "size": ["aw", 0.1, "d - 0.10"], "at": ["-w / 2 + aw / 2", 0, -0.02], "material": "tatami_old", "levels": [0, 2]},
+  {"shape": "box", "size": ["aw", 0.115, 0.06], "at": ["-w / 2 + aw / 2", 0, "d / 2 - 0.045"], "round": 0.006, "material": "sill", "levels": [0, 2]},
+  {"shape": "skin", "points": [["0.062", "0.066"], ["0.0634", "0.0581"], ["0.0592", "0.0553"], ["0.066", "0.065"], ["0.0571", "0.0615"], ["0.0676", "0.054"], ["0.056", "0.0624"], ["0.068", "0.0645"]], "path": [["0.004 * 0", "h * 0", "0.004 * 4"], ["0.004 * 4.9583", "h * 0.1429", "0.004 * -2.6651"], ["0.004 * -1.2777", "h * 0.2857", "0.004 * -0.4486"], ["0.004 * -4.6291", "h * 0.4286", "0.004 * 3.2629"], ["0.004 * 2.4706", "h * 0.5714", "0.004 * -3.8994"], ["0.004 * 3.9924", "h * 0.7143", "0.004 * 1.9332"], ["0.004 * -3.4994", "h * 0.8571", "0.004 * 1.3233"], ["0.004 * -3.0907", "h * 1", "0.004 * -3.6965"]], "at": ["-w / 2 + aw + 0.05", 0, "d / 2 - 0.07"], "steps": 3, "around": 14, "material": "post", "levels": [0, 2], "when": "has"},
+  {"shape": "ball", "size": ["0.018 + 0.01 * rand(i)"], "at": ["-w / 2 + aw + 0.05 + 0.058 * sin(i * 140)", "h * (0.2 + 0.17 * i)", "d / 2 - 0.07 + 0.058 * cos(i * 140)"], "count": 5, "material": "post", "levels": [0, 0], "when": "has"},
+  {"shape": "box", "size": [0.05, "h", "d - 0.14"], "at": ["-w / 2 + aw + 0.05", 0, -0.04], "material": "wall", "levels": [0, 2], "when": "has"},
+  {"shape": "box", "size": ["sw_", 0.035, "d - 0.09"], "at": ["w / 2 - 0.05 - sw_ / 2", 0.05, 0], "round": 0.003, "material": "wood", "levels": [0, 2], "when": "has"},
+  {"shape": "box", "size": ["sw_ * 0.60", 0.026, "d * 0.52"], "at": ["w / 2 - 0.05 - sw_ * (i == 0 ? 0.70 : 0.30)", "h * (i == 0 ? 0.34 : 0.43)", "-d / 2 + 0.05 + d * 0.26"], "count": 2, "round": 0.004, "material": "wood", "levels": [0, 2], "when": "has"},
+  {"shape": "box", "size": [0.026, "h * 0.09 - 0.0", "d * 0.40"], "at": ["w / 2 - 0.05 - sw_ * 0.50", "h * 0.34 + 0.026", "-d / 2 + 0.05 + d * 0.20"], "round": 0.003, "material": "wood", "levels": [0, 1], "when": "has"},
+  {"shape": "box", "size": [0.03, 0.02, "d * 0.52"], "at": ["w / 2 - 0.05 - sw_ * (i == 0 ? 0.415 : 0.585)", "h * (i == 0 ? 0.34 : 0.43) + 0.024", "-d / 2 + 0.05 + d * 0.26"], "count": 2, "round": 0.006, "material": "wood", "levels": [0, 0], "when": "has"},
+  {"shape": "box", "size": ["sw_", 0.42, "d * 0.50"], "at": ["w / 2 - 0.05 - sw_ / 2", "h - 0.98", "-d / 2 + 0.05 + d * 0.25"], "round": 0.003, "material": "wood", "levels": [0, 2], "when": "has"},
+  {"shape": "box", "size": ["sw_ / 2 - 0.008", 0.36, 0.006], "at": ["w / 2 - 0.05 - sw_ / 2 + (i == 0 ? -1 : 1) * sw_ / 4", "h - 0.95", "-d / 2 + 0.05 + d * 0.50 + 0.003"], "count": 2, "material": "paper_shoji", "levels": [0, 1], "when": "has"},
+  {"shape": "lathe", "points": [[0, 0], [0.018, 0], [0.02, 0.004], [0.012, 0.004], [0, 0.002]], "at": ["w / 2 - 0.05 - sw_ / 2 + (i == 0 ? -1 : 1) * 0.05", "h - 0.78", "-d / 2 + 0.05 + d * 0.50 + 0.006"], "count": 2, "turn": [90, 0, 0], "material": "brass", "levels": [0, 0], "when": "has"},
+  {"shape": "box", "size": ["sc_ + 0.10", "sl_", 0.004], "at": ["-w / 2 + aw / 2", "h - 0.60 - sl_", "-d / 2 + 0.058"], "material": "cloth_sage_light", "levels": [0, 2]},
+  {"shape": "shell", "size": [0.001], "points": [[0.62, 0.3], ["0.62 + sc_ * 1.1", 0.3], [0.62, "0.3 + sl_ * 0.68"], ["0.62 + sc_ * 1.1", "0.3 + sl_ * 0.68"]], "path": [["-sc_ / 2", 0, 0], ["sc_ / 2", 0, 0], ["-sc_ / 2", "sl_ * 0.62", 0], ["sc_ / 2", "sl_ * 0.62", 0]], "at": ["-w / 2 + aw / 2", "h - 0.60 - sl_ * 0.82", "-d / 2 + 0.0608"], "across": 2, "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "material": "scroll", "levels": [0, 2]},
+  {"shape": "box", "size": ["sc_ + 0.10", 0.012, 0.0055], "at": ["-w / 2 + aw / 2", "h - 0.60 - sl_ * 0.835", "-d / 2 + 0.0585"], "material": "cloth_mustard", "levels": [0, 0]},
+  {"shape": "box", "size": ["sc_ + 0.10", 0.012, 0.0055], "at": ["-w / 2 + aw / 2", "h - 0.60 - sl_ * 0.195", "-d / 2 + 0.0585"], "material": "cloth_mustard", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.014, "sc_ + 0.16", 0.014], "at": ["-w / 2 + aw / 2", "h - 0.60 - sl_ - (sc_ + 0.16) / 2", "-d / 2 + 0.068"], "turn": [0, 0, 90], "material": "sill", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.007, "sc_ + 0.10", 0.007], "at": ["-w / 2 + aw / 2", "h - 0.60 - (sc_ + 0.10) / 2", "-d / 2 + 0.062"], "turn": [0, 0, 90], "material": "wood", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-sc_ * 0.22", 0, 0], [0, 0.09, 0], ["sc_ * 0.22", 0, 0]], "at": ["-w / 2 + aw / 2", "h - 0.595", "-d / 2 + 0.060"], "radius": 0.002, "material": "cloth_wine", "levels": [0, 0]},
+  {"shape": "box", "size": [0.3, 0.012, 0.2], "at": ["-w / 2 + aw * 0.72", 0.1, 0.02], "round": 0.003, "material": "sill", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.045, 0], [0.062, 0.05], [0.055, 0.11], [0.026, 0.16], [0.024, 0.2], [0.034, 0.215], [0.031, 0.215], [0.02, 0.2], [0.0, 0.19]], "at": ["-w / 2 + aw * 0.72", 0.112, 0.02], "material": "glaze_moss", "levels": [0, 1]},
+  {"shape": "skin", "points": [[0.011, 0.003], [0.013, 0.003], [0.003, 0.0015]], "path": [[0, 0.3, 0], [0.01, 0.45, 0.01], [0.05, 0.62, 0.03]], "at": ["-w / 2 + aw * 0.72 + 0.012", 0, 0.02], "steps": 4, "around": 6, "turn": [0, 0, 0], "material": "leaf", "levels": [0, 0]},
+  {"shape": "skin", "points": [[0.011, 0.003], [0.013, 0.003], [0.003, 0.0015]], "path": [[0, 0.3, 0], [-0.01, 0.45, 0.01], [-0.05, 0.67, 0.03]], "at": ["-w / 2 + aw * 0.72 + -0.012", 0, 0.02], "steps": 4, "around": 6, "turn": [0, -40, 0], "material": "leaf", "levels": [0, 0]},
+  {"shape": "skin", "points": [[0.011, 0.003], [0.013, 0.003], [0.003, 0.0015]], "path": [[0, 0.3, 0], [0.01, 0.45, 0.01], [0.05, 0.72, 0.03]], "at": ["-w / 2 + aw * 0.72 + 0.012", 0, 0.02], "steps": 4, "around": 6, "turn": [0, 80, 0], "material": "leaf", "levels": [0, 0]},
+  {"shape": "skin", "points": [[0.011, 0.003], [0.013, 0.003], [0.003, 0.0015]], "path": [[0, 0.3, 0], [-0.01, 0.45, 0.01], [-0.05, 0.77, 0.03]], "at": ["-w / 2 + aw * 0.72 + -0.012", 0, 0.02], "steps": 4, "around": 6, "turn": [0, -120, 0], "material": "leaf", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.3, 0], [0.01, 0.48, 0], [0.004, 0.64, 0.0]], "at": ["-w / 2 + aw * 0.72", 0, 0.02], "radius": 0.0028, "bend": 0.1, "material": "leaf", "levels": [0, 0]},
+  {"shape": "skin", "points": [[0.005, 0.002], [0.018, 0.002], [0.02, 0.002], [0.004, 0.001]], "path": [[0, 0.0, 0], [0.025, 0.018, 0], [0.05, -0.006, 0], [0.058, -0.034, 0]], "at": ["-w / 2 + aw * 0.72 + 0.004", 0.64, 0.02], "steps": 3, "around": 6, "count": 3, "turn": [0, "i * 120 + 20", 0], "material": "cloth_violet", "levels": [0, 0]},
+  {"shape": "skin", "points": [[0.004, 0.002], [0.012, 0.002], [0.003, 0.001]], "path": [[0, 0.0, 0], [0.012, 0.03, 0], [0.006, 0.058, 0]], "at": ["-w / 2 + aw * 0.72 + 0.004", 0.64, 0.02], "steps": 3, "around": 6, "count": 3, "turn": [0, "i * 120 + 80", 0], "material": "cloth_violet", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "flower", "kind": "surface", "at": ["-w / 2 + aw * 0.72", 0.112, 0.02], "face": 0}
+ ],
+ "facts": [
+  {"id": "scroll", "name": {"pt": "Altura do rolo", "en": "Height of the scroll"}, "is": "sl_", "unit": "m"}
+ ]
+}

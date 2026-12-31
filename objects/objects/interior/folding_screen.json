@@ -1,0 +1,35 @@
+{
+ "id": "folding_screen",
+ "name": {"pt": "Biombo", "en": "Folding screen"},
+ "group": "interior.period",
+ "place": "floor",
+ "source": "Usual sizes: two to eight leaves of 45 to 65 cm by 1.40 to 1.80 m, frame of lacquer 2 to 3 cm, brocade border of 4 to 7 cm, painted over the whole",
+ "box": ["n_ * lw * cos(a_) + 0.03", "h", "lw * sin(a_) + 0.05"],
+ "clear": {"front": 0.3},
+ "mount": 0,
+ "fixed": "xz",
+ "over": 0.012,
+ "params": [
+  {"id": "leaves", "name": {"pt": "Folhas", "en": "Leaves"}, "type": "count", "unit": "count", "min": 2, "max": 8, "step": 1, "default": 4},
+  {"id": "lw", "name": {"pt": "Largura da folha", "en": "Width of a leaf"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.9, "step": 0.01, "default": 0.58},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.2, "max": 2.2, "step": 0.001, "default": 1.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bend_", "name": {"pt": "Dobra", "en": "Fold"}, "type": "angle", "unit": "deg", "min": 5, "max": 60, "step": 1, "default": 26},
+  {"id": "paint_", "name": {"pt": "Pintura", "en": "Painting"}, "type": "material", "kinds": ["painting", "wallpaper"], "default": "screen_irises"},
+  {"id": "frame", "name": {"pt": "Moldura", "en": "Frame"}, "type": "material", "kinds": ["paint", "wood"], "default": "lacquer_black"},
+  {"id": "brocade", "name": {"pt": "Barra de brocado", "en": "Brocade border"}, "type": "material", "kinds": ["fabric", "wallpaper"], "default": "cloth_wine"}
+ ],
+ "let": [
+  {"id": "n_", "is": "leaves"},
+  {"id": "a_", "is": "bend_"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "ak", "is": "(i % 2 == 0 ? 1 : -1) * a_"}, {"id": "xk", "is": "(i + 0.5 - leaves / 2) * lw * cos(a_)"}], "size": ["lw - 0.006", "h", 0.018], "at": ["xk", 0, 0], "turn": [0, "-ak", 0], "round": 0.003, "count": "leaves", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "ak", "is": "(i % 2 == 0 ? 1 : -1) * a_"}, {"id": "xk", "is": "(i + 0.5 - leaves / 2) * lw * cos(a_)"}], "size": ["lw - 0.05", "h - 0.05", 0.0205], "at": ["xk", 0.025, 0], "turn": [0, "-ak", 0], "count": "leaves", "material": "brocade", "levels": [0, 1]},
+  {"shape": "shell", "let": [{"id": "ak", "is": "(i % 2 == 0 ? 1 : -1) * a_"}, {"id": "xk", "is": "(i + 0.5 - leaves / 2) * lw * cos(a_)"}, {"id": "vs_", "is": "1.72 / (h - 0.14)"}], "size": [0.001], "points": [["i * lw * vs_ + 0.07 * vs_", 0.02], ["(i + 1) * lw * vs_ - 0.07 * vs_", 0.02], ["i * lw * vs_ + 0.07 * vs_", 1.74], ["(i + 1) * lw * vs_ - 0.07 * vs_", 1.74]], "path": [["-lw / 2 + 0.07", 0.07, 0], ["lw / 2 - 0.07", 0.07, 0], ["-lw / 2 + 0.07", "h - 0.07", 0], ["lw / 2 - 0.07", "h - 0.07", 0]], "at": ["xk + 0.0112 * sin(-ak)", 0, "0.0112 * cos(-ak)"], "across": 2, "turn": [0, "-ak", 0], "steps": 1, "count": "leaves", "hide": ["back", "left", "right", "top", "bottom"], "material": "paint_", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k_", "is": "floor(i / 4)"}, {"id": "c_", "is": "i % 4"}, {"id": "ak", "is": "(k_ % 2 == 0 ? 1 : -1) * a_"}, {"id": "xk", "is": "(k_ + 0.5 - leaves / 2) * lw * cos(a_)"}], "size": [0.045, 0.045, 0.0215], "at": ["xk + (c_ % 2 == 0 ? -1 : 1) * (lw / 2 - 0.026) * cos(ak)", "c_ < 2 ? 0.002 : h - 0.047", "(c_ % 2 == 0 ? -1 : 1) * (lw / 2 - 0.026) * sin(ak)"], "turn": [0, "-ak", 0], "round": 0.002, "count": "4 * leaves", "material": "brass", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.007, "h * 0.16", 0.007], "at": ["(floor(i / 3) + 1 - leaves / 2) * lw * cos(a_)", "h * (0.08 + 0.34 * (i % 3))", "(floor(i / 3) % 2 == 0 ? 1 : -1) * (lw / 2 * sin(a_) - 0.004)"], "count": "3 * (leaves - 1)", "material": "brocade", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "open", "name": {"pt": "Largura aberta", "en": "Width when flat"}, "is": "leaves * lw", "unit": "m"}
+ ]
+}
