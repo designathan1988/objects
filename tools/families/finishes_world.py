@@ -216,24 +216,20 @@ def hanging(x0, x1, y0, y1, m, z=0.0, picture=None, uv=None, lv=MID, every=1, **
     return shell(len(us), net, 0.004 if not picture else 0.001, [0, 0, "zb"], m, lv, points=pts, steps=1, picture=picture, hide="back left right top bottom" if picture else None, **k)
 
 
-figures = {"stag": ("woven_stag", 1.0, 1.0), "unicorn": ("woven_unicorn", 1.0, 1.0), "hound": ("woven_hound", 1.3333, 1.0), "tree": ("woven_tree", 1.0, 1.0)}
-def figure(name, x, y, high, when=None, flip=False, z=0.002):
-    pic, a, _ = figures[name]
-    # sizes in shares of the hanging as it comes (2.4 by 1.9 m)
-    wide = high * a * 1.9 / 2.4
-    p = hanging(x - wide / 2, x + wide / 2, y - high, y, "woven", z, picture=pic, when=when)
-    if flip:
-        p["points"] = [[1 - a, b] for a, b in p["points"]]
-    return p
+WOOL = {"garden": 1.4035, "harvest": 1.0165, "skating": 1.5973, "music": 1.1737, "flowers": 0.8631}  # old tapestries, and how much wider than high each picture is
+def woven(k, name, wide):
+    """The hanging in one of them: as large as covers it, its middle in the middle, never drawn out."""
+    tall = f"max(cw / {wide}, ch)"
+    lay = lambda u, v: [f"0.5 + cw * {num(u - 0.5)} / ({wide} * {tall})", f"0.5 + ch * {num(0.5 - v)} / {tall}"]
+    return [{**hanging(0, 1, 0, 1, f"wool_{name}", uv=lay, lv=MID), "when": f"scene == {k}"}, {**hanging(0, 1, 0, 1, f"wool_{name}", every=2, uv=lay), "levels": FAR, "when": f"scene == {k}"}]
 
 
-tapestry = recipe("tapestry", "Tapestry", M + "wool hangings of 1.50 to 6 m by 1.80 to 4 m, borders of 20 to 40 cm, on a rod of 3 to 5 cm by loops every 15 to 25 cm", ["rw + 0.14", "h", "0.16"],
-    [length("w", "Largura", "Width", 2.4, 1.1, 6, "x"), length("h", "Altura", "Height", 2.0, 0.9, 5, "y"), choice("scene", "Cena", "Scene", "stag", ("stag", "Cervo e cães", "Stag and hounds"), ("unicorn", "Unicórnio", "Unicorn"), ("trees", "Laranjeiras", "Orange trees"), ("flowers", "Só flores", "Flowers only")), length("folds", "Ondulação do pano", "Depth of the folds", 0.018, 0, 0.04, step=0.002), switch("rim", "Barra decorada", "Decorated border", True), stuff("rod", "Varão", "Rod", "iron_forged", "metal wood paint")],
-    [hanging(0, 1, 0, 1, "millefleurs", uv=lambda u, v: [f"cw * {num(u)}", f"ch * {num(1 - v)}"], lv=MID), {**hanging(0, 1, 0, 1, "millefleurs", every=2, uv=lambda u, v: [f"cw * {num(u)}", f"ch * {num(1 - v)}"]), "levels": FAR},
+tapestry = recipe("tapestry", "Tapestry", M + "wool hangings of 1.50 to 6 m by 1.80 to 4 m, borders of 20 to 40 cm, on a rod of 3 to 5 cm by loops every 15 to 25 cm. The pictures: tapestries of the Cleveland Museum of Art, CC0, 1960.176.1 and 2, 1952.544.2, 1952.544.4, 1942.824", ["rw + 0.14", "h", "0.16"],
+    [length("w", "Largura", "Width", 2.4, 1.1, 6, "x"), length("h", "Altura", "Height", 2.0, 0.9, 5, "y"), choice("scene", "Cena", "Scene", "garden", ("garden", "Corte no jardim", "Court in a garden"), ("harvest", "Colheita", "Harvest"), ("skating", "Patinação no inverno", "Winter skating"), ("music", "Música e anjos", "Music and angels"), ("flowers", "Só flores", "Flowers only")), length("folds", "Ondulação do pano", "Depth of the folds", 0.018, 0, 0.04, step=0.002), switch("rim", "Barra decorada", "Decorated border", True), stuff("rod", "Varão", "Rod", "iron_forged", "metal wood paint")],
+    [*[p for k, (name, wide) in enumerate(WOOL.items()) for p in woven(k, name, wide)],
      # the border: four bands that follow the folds too
      *[hanging(0, 1, v0, v1, "tapestry_border", 0.0040, uv=(lambda v0, v1: lambda u, v: [f"cw * {num(u)}", num(0.25 * (v1 - v) / (v1 - v0) + 0.0)])(v0, v1), when="rim") for v0, v1 in ((0.0, 0.115), (0.885, 1.0))],
      *[hanging(u0, u1, 1 / 12, 11 / 12, "tapestry_border", 0.0020, uv=(lambda u0, u1: lambda u, v: [f"ch * {num(1 - v)}", num(0.25 * (u - u0) / (u1 - u0))])(u0, u1), when="rim") for u0, u1 in ((0.0, 0.092), (0.908, 1.0))],
-     figure("tree", 0.31, 0.78, 0.60, "scene < 2"), figure("tree", 0.70, 0.78, 0.58, "scene < 2"), figure("stag", 0.52, 0.80, 0.56, "scene == 0", z=0.004), figure("hound", 0.24, 0.86, 0.24, "scene == 0", z=0.006), figure("hound", 0.80, 0.86, 0.22, "scene == 0", True, z=0.006), figure("unicorn", 0.51, 0.81, 0.58, "scene == 1", z=0.004), *[figure("tree", x, 0.82, 0.68, "scene == 2") for x in (0.27, 0.50, 0.73)],
      # rod, loops, ends
      cyl(0.016, "rw", [0, "h - 0.03 - rw / 2", "zb"], "rod", ALL, turn=[0, 0, 90]), ball(0.028, [f"{sg} * (rw / 2 + 0.012)", "h - 0.03", "zb"], "rod", MID, count=2), lathe([[0.017, 0], [0.026, 0.004], [0.026, 0.012], [0.017, 0.016]], [f"{sg} * (rw / 2 - 0.02)", "h - 0.03", "zb"], "rod", NEAR, count=2, turn=[0, 0, 90]), box(0.02, 0.02, "zb + 0.08", [f"{sg} * (rw / 2 - 0.05)", "h - 0.06", "(zb - 0.08) / 2"], "rod", MID, count=2, round=0.003), box(0.04, 0.10, 0.008, [f"{sg} * (rw / 2 - 0.05)", "h - 0.10", "-0.076"], "rod", MID, count=2, round=0.003),
      skin([[0, -0.052, "-0.003"], [0, "-0.01", "0.0195"], [0, 0.0185, 0.008], [0, 0.0185, -0.008], [0, "-0.01", "-0.0195"], [0, -0.052, "0.001"]], [[0.024, 0.0015]] * 6, ["-cw / 2 + cw * (i + 0.5) / nl", "h - 0.03", "zb"], "cloth_wine", MID, steps=2, around=6, count="nl")],

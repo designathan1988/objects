@@ -255,6 +255,96 @@
      "orm": "textures/dove_orm.jpg"
     }
    }
+  ],
+  [
+   "wool_garden",
+   "none",
+   "#c0c0c0",
+   "wool_garden",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/wool_garden_colour.jpg",
+     "normal": "textures/wool_garden_normal.jpg",
+     "orm": "textures/wool_garden_orm.jpg"
+    }
+   }
+  ],
+  [
+   "wool_harvest",
+   "none",
+   "#c0c0c0",
+   "wool_harvest",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/wool_harvest_colour.jpg",
+     "normal": "textures/wool_harvest_normal.jpg",
+     "orm": "textures/wool_harvest_orm.jpg"
+    }
+   }
+  ],
+  [
+   "wool_skating",
+   "none",
+   "#c0c0c0",
+   "wool_skating",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/wool_skating_colour.jpg",
+     "normal": "textures/wool_skating_normal.jpg",
+     "orm": "textures/wool_skating_orm.jpg"
+    }
+   }
+  ],
+  [
+   "wool_music",
+   "none",
+   "#c0c0c0",
+   "wool_music",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/wool_music_colour.jpg",
+     "normal": "textures/wool_music_normal.jpg",
+     "orm": "textures/wool_music_orm.jpg"
+    }
+   }
+  ],
+  [
+   "wool_flowers",
+   "none",
+   "#c0c0c0",
+   "wool_flowers",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/wool_flowers_colour.jpg",
+     "normal": "textures/wool_flowers_normal.jpg",
+     "orm": "textures/wool_flowers_orm.jpg"
+    }
+   }
   ]
  ]
 }

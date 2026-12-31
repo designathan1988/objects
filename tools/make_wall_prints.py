@@ -356,109 +356,6 @@ class Beast:
         im.save(os.path.join(OUT, f"card_woven_{name}.png"), optimize=True); print("card_woven_" + name, im.size)
 
 
-def woven_stag():
-    b = Beast(1.5, 1.5)
-    hide, dark, pale = "#a8683c", "#7c4a2c", "#d8b483"
-    for x, dx in ((0.52, -0.03), (1.00, 0.05)):  # the legs that stand behind
-        b.stroke([(x + 0.02, 0.62), (x + 0.03 + dx, 0.40), (x + 0.01 + dx, 0.24), (x + 0.02 + dx, 0.06)], [0.075, 0.042, 0.026, 0.022], dark); b.stroke([(x + 0.01 + dx, 0.05), (x + 0.05 + dx, 0.035)], [0.026, 0.020], "#2e2620")
-    b.stroke([(0.36, 0.78), (0.28, 0.80), (0.25, 0.73)], [0.030, 0.034, 0.012], pale)  # tail
-    b.stroke([(0.44, 0.74), (0.62, 0.74), (0.80, 0.73), (0.98, 0.76), (1.05, 0.80)], [0.125, 0.150, 0.135, 0.150, 0.120], hide)
-    b.stroke([(1.00, 0.78), (1.10, 0.92), (1.17, 1.05)], [0.140, 0.095, 0.070], hide, open_=0.5)
-    b.stroke([(0.56, 0.625), (0.76, 0.605), (0.92, 0.640)], [0.02, 0.034, 0.02], pale, edge=pale)
-    b.stroke([(1.04, 0.72), (1.12, 0.86), (1.20, 0.98)], [0.030, 0.034, 0.024], pale, edge=pale)
-    for x, k in ((0.42, 0), (1.05, 1)):  # those in front, the fore one lifted
-        if k == 0:
-            b.stroke([(x + 0.02, 0.72), (x - 0.03, 0.50), (x - 0.06, 0.34), (x - 0.02, 0.20), (x - 0.02, 0.06)], [0.125, 0.070, 0.036, 0.026, 0.023], hide, open_=0.42); b.stroke([(x - 0.02, 0.05), (x + 0.03, 0.035)], [0.028, 0.020], "#2e2620")
-        else:
-            b.stroke([(x, 0.70), (x + 0.07, 0.52), (x + 0.17, 0.46), (x + 0.15, 0.32), (x + 0.12, 0.25)], [0.090, 0.050, 0.030, 0.023, 0.020], hide, open_=0.40); b.stroke([(x + 0.12, 0.245), (x + 0.11, 0.21)], [0.026, 0.020], "#2e2620")
-    b.stroke([(1.13, 1.08), (1.22, 1.09), (1.33, 1.045), (1.37, 1.03)], [0.068, 0.070, 0.046, 0.034], hide)  # head
-    b.stroke([(1.24, 1.055), (1.35, 1.015)], [0.022, 0.022], pale, edge=pale); b.dot(1.385, 1.035, 0.018, "#2e2620"); b.dot(1.235, 1.115, 0.016, "#1d1814"); b.dot(1.239, 1.119, 0.005, "#e8dcc0")
-    b.stroke([(1.12, 1.12), (1.05, 1.165), (1.01, 1.17)], [0.022, 0.030, 0.008], pale)  # ear
-    horn = "#cdb283"
-    for s_, x0 in ((-0.75, 1.150), (0.9, 1.195)):  # antlers: a beam that sweeps back and up, tines from its fore side
-        beam = [(x0, 1.15), (x0 - 0.05 + 0.04 * s_, 1.23), (x0 - 0.07 + 0.10 * s_, 1.33), (x0 - 0.02 + 0.13 * s_, 1.44)]
-        b.stroke(beam, [0.017, 0.016, 0.013, 0.005], horn, 0.2)
-        for k, l in ((0.18, 0.10), (0.45, 0.12), (0.72, 0.10)):
-            n = 3 * k
-            a = min(2, int(n)); f = n - a
-            px, py = (beam[a][q] + (beam[a + 1][q] - beam[a][q]) * f for q in (0, 1))
-            b.stroke([(px, py), (px + 0.6 * l, py + 0.10 * l), (px + l, py + 0.75 * l)], [0.012, 0.010, 0.003], horn, 0.2)
-    b.save("stag")
-
-
-def woven_unicorn():
-    b = Beast(1.5, 1.5)
-    hide, dark, pale = "#e6dcc3", "#b9ae98", "#f2ecdc"
-    for x, dx in ((0.50, -0.02), (0.96, 0.06)):
-        b.stroke([(x + 0.02, 0.60), (x + 0.03 + dx, 0.40), (x + 0.01 + dx, 0.24), (x + 0.02 + dx, 0.07)], [0.080, 0.045, 0.030, 0.026], dark, 0.2); b.stroke([(x + 0.0 + dx, 0.05), (x + 0.06 + dx, 0.035)], [0.030, 0.024], "#6b5b45")
-    for k in range(4):  # a lion's tail
-        b.stroke([(0.34, 0.80), (0.20, 0.84 + 0.02 * k), (0.13, 0.70 + 0.02 * k), (0.17 - 0.03 * k, 0.55 + 0.03 * k)], [0.016, 0.016, 0.018, 0.010], pale, 0.2)
-    b.stroke([(0.42, 0.74), (0.60, 0.75), (0.80, 0.73), (0.97, 0.76), (1.04, 0.81)], [0.145, 0.160, 0.145, 0.155, 0.130], hide, 0.22)
-    b.stroke([(1.00, 0.80), (1.09, 0.95), (1.14, 1.08)], [0.150, 0.110, 0.080], hide, 0.22, open_=0.5)
-    b.stroke([(0.42, 0.70), (0.38, 0.48), (0.35, 0.34), (0.40, 0.20), (0.40, 0.07)], [0.140, 0.080, 0.042, 0.030, 0.027], hide, 0.22, open_=0.42); b.stroke([(0.39, 0.05), (0.45, 0.035)], [0.032, 0.024], "#6b5b45")
-    b.stroke([(1.04, 0.70), (1.12, 0.54), (1.23, 0.50), (1.22, 0.36), (1.18, 0.29)], [0.100, 0.056, 0.035, 0.027, 0.024], hide, 0.22, open_=0.40); b.stroke([(1.18, 0.285), (1.165, 0.24)], [0.031, 0.024], "#6b5b45")
-    b.stroke([(1.09, 1.10), (1.18, 1.12), (1.29, 1.05), (1.34, 1.01)], [0.075, 0.080, 0.056, 0.046], hide, 0.22)
-    b.dot(1.365, 1.015, 0.014, "#8c7c68"); b.dot(1.205, 1.145, 0.017, "#22303a"); b.dot(1.209, 1.150, 0.005, "#ffffff")
-    b.stroke([(1.30, 0.97), (1.29, 0.92), (1.31, 0.88)], [0.016, 0.014, 0.004], pale, 0.2)
-    b.stroke([(1.10, 1.17), (1.06, 1.24), (1.055, 1.27)], [0.022, 0.026, 0.006], pale, 0.2)
-    for k in range(7):  # the mane in curls
-        t = k / 6
-        x, y = 1.10 - 0.14 * t, 1.17 - 0.32 * t
-        b.stroke([(x, y), (x - 0.07, y - 0.01), (x - 0.10, y - 0.07), (x - 0.06, y - 0.11)], [0.020, 0.026, 0.022, 0.006], pale if k % 2 else "#d8ccb0", 0.25)
-    b.stroke([(1.17, 1.19), (1.27, 1.47)], [0.024, 0.005], "#e9d9a6", 0.3)
-    for k in range(7):
-        t = k / 7
-        b.stroke([(1.155 + 0.10 * t, 1.215 + 0.28 * t), (1.19 + 0.092 * t, 1.205 + 0.275 * t)], [0.005, 0.005], "#9c8650", 0, "#9c8650")
-    b.save("unicorn")
-
-
-def woven_hound():
-    b = Beast(1.2, 0.9)
-    hide, dark = "#ddd0b4", "#a4937a"
-    for x in (0.36, 0.80):
-        b.stroke([(x, 0.42), (x + 0.03, 0.26), (x - 0.02, 0.17), (x, 0.045)], [0.060, 0.032, 0.020, 0.018], dark, 0.2); b.stroke([(x, 0.035), (x + 0.045, 0.03)], [0.020, 0.018], dark, 0.2)
-    b.stroke([(0.27, 0.52), (0.16, 0.58), (0.09, 0.70), (0.13, 0.76)], [0.022, 0.018, 0.014, 0.004], hide)
-    b.stroke([(0.31, 0.49), (0.46, 0.50), (0.62, 0.48), (0.78, 0.50), (0.84, 0.53)], [0.090, 0.088, 0.090, 0.112, 0.085], hide)
-    b.stroke([(0.82, 0.53), (0.90, 0.62), (0.94, 0.68)], [0.080, 0.055, 0.050], hide, open_=0.5)
-    b.stroke([(0.29, 0.48), (0.26, 0.32), (0.22, 0.22), (0.27, 0.13), (0.27, 0.045)], [0.085, 0.052, 0.028, 0.020, 0.018], hide, open_=0.42); b.stroke([(0.27, 0.035), (0.32, 0.03)], [0.020, 0.018], hide)
-    b.stroke([(0.83, 0.48), (0.90, 0.33), (0.99, 0.28), (1.00, 0.20)], [0.066, 0.036, 0.022, 0.018], hide, open_=0.40)
-    b.stroke([(0.92, 0.70), (0.99, 0.71), (1.09, 0.67), (1.12, 0.655)], [0.052, 0.050, 0.030, 0.022], hide); b.dot(1.135, 0.660, 0.012, "#2e2620"); b.dot(1.005, 0.735, 0.011, "#1d1814")
-    b.stroke([(0.93, 0.74), (0.885, 0.70), (0.88, 0.63)], [0.020, 0.030, 0.014], "#a37a4f")
-    b.stroke([(0.845, 0.640), (0.905, 0.585)], [0.020, 0.020], "#9c3b30", 0.2)
-    b.stroke([(0.50, 0.56), (0.58, 0.56)], [0.05, 0.035], "#a37a4f", 0.2, "#a37a4f")
-    b.save("hound")
-
-
-def woven_tree():
-    """An orange tree: a slender trunk, a round head of leaves, fruit among them."""
-    p = Print(1.0, seed=79)
-    a = np.zeros((p.n, p.n), bool)
-    p.c[:] = -1
-    rng = np.random.default_rng(79)
-    line(p, smooth([(0.50, 0.03), (0.49, 0.18), (0.51, 0.34), (0.50, 0.50)]), 0.022, "#4d3a2c", 0.014); line(p, smooth([(0.494, 0.035), (0.485, 0.18), (0.505, 0.34)]), 0.009, "#8a6a4c", 0.005)
-    for s in (1, -1):
-        line(p, smooth([(0.50, 0.40), (0.50 + 0.10 * s, 0.52), (0.50 + 0.20 * s, 0.62)]), 0.012, "#4d3a2c", 0.006)
-    for i in range(330):
-        t = i / 330
-        r, b = 0.35 * math.sqrt(1 - t) * (0.90 + 0.16 * rng.random()), rng.uniform(0, 2 * math.pi)
-        x, y = 0.5 + 1.12 * r * math.cos(b), 0.645 + 0.80 * r * math.sin(b)
-        g = (("#3c5747", "#6d8468"), ("#4f6d50", "#879a70"), ("#6b8259", "#a3ae80"))[min(2, int(t * 2.2 + rng.random()))]
-        leaf(p, x, y, math.degrees(math.atan2(math.cos(b), math.sin(b))) + rng.normal(0, 45), 0.066, 0.0135, *g, "#1c2a26", 0.06, 5)
-    for i in range(26):
-        b, r = rng.uniform(0, 2 * math.pi), 0.33 * math.sqrt(rng.random())
-        x, y = 0.5 + 1.08 * r * math.cos(b), 0.645 + 0.80 * r * math.sin(b)
-        dab(p, x, y, 0.03, lambda u, v, s: p.c.__setitem__(s, np.where((np.hypot(u, v) < 0.021)[..., None], np.where((np.hypot(u, v) > 0.0185)[..., None], lin("#5a3320"), lin("#d08a35") * (1 + 0.5 * np.clip(v / 0.02 - u / 0.03, -0.8, 0.8))[..., None]), p.c[s])))
-    a = p.c[..., 0] >= 0
-    k = p.n // p.px
-    mean = p.c[a].mean(0)
-    c = np.where(a[..., None], p.c, mean)
-    r = (np.arange(p.n) // 5 * 5 + 2).clip(0, p.n - 1)
-    c, a = c[r] * (0.94 + 0.06 * np.random.default_rng(2).standard_normal(p.n // 5 + 2)[np.arange(p.n) // 5])[:, None, None], a[r]
-    small = lambda q: q.reshape(p.px, k, p.px, k, *q.shape[2:]).mean((1, 3))
-    im = np.dstack([np.clip(small(c), 0, 0.97) ** (1 / 2.2), small(a.astype(float))])
-    Image.fromarray(np.uint8(im * 255 + 0.5), "RGBA").save(os.path.join(OUT, "card_woven_tree.png"), optimize=True); print("card_woven_tree")
-
-
 def tapestry_border():
     """The border of the hanging: a stem with flowers and fruit between two bands. Along x; the picture holds it four times one above the other."""
     p = Print(1.0, ground="#6d2f2b", seed=81)
@@ -752,4 +649,4 @@ def pierced_star():
     Image.fromarray(np.uint8(np.clip(im, 0, 1) * 255 + 0.5), "RGBA").resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "card_pierced_star.png"), optimize=True); print("card_pierced_star")
 
 
-MORE = {n: f for n, f in list(globals().items()) if callable(f) and (n.startswith(("wallpaper_", "woven_", "fresco_", "screen_")) or n in ("millefleurs", "tapestry_border", "painted_garland", "sky_painted", "prayer_rug", "lace", "pierced_star"))}
+MORE = {n: f for n, f in list(globals().items()) if callable(f) and (n.startswith(("wallpaper_", "fresco_", "screen_")) or n in ("millefleurs", "tapestry_border", "painted_garland", "sky_painted", "prayer_rug", "lace", "pierced_star"))}
