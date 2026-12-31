@@ -3,6 +3,7 @@ Usage: python3 tools/families/leisure_a.py"""
 import math
 
 from lib import *
+from sward import sward
 from parts import fire, ring_box, tap
 wired = lambda ps, cond: [{**p, "when": f"({p['when']}) && ({cond})" if "when" in p else cond} for p in flat_list(ps)]
 
@@ -61,9 +62,9 @@ ELLIPSE = [[f"rx * {math.cos(math.radians(k * 10)):.5f}", f"rz * {math.sin(math.
 surface = recipe("surface", "Ground cover", M + "grass 3 to 6 cm high, crushed stone and pea gravel in a 5 cm layer, sand of 5 to 10 cm, pine bark of 5 to 8 cm, loose soil of 10 cm; edging of 5 to 15 cm", ["w", "h", "d"],
     [W(4, 0.5, 12), D(4, 0.5, 12), H(0.1, 0.05, 0.5, "Altura da borda", "Edge height"), choice("kind", "Cobertura", "Cover", "grass", ("grass", "Grama", "Grass"), ("gravel", "Pedrisco", "Gravel"), ("sand", "Areia", "Sand"), ("bark", "Casca de pinus", "Bark chips"), ("soil", "Terra", "Soil")), choice("form", "Formato", "Shape", "square", ("square", "Reto", "Straight"), ("oval", "Oval", "Oval")),
      choice("edge", "Borda", "Edge", "bricks", ("none", "Sem borda", "None"), ("bricks", "Tijolos", "Bricks"), ("timber", "Madeira", "Timber"), ("stones", "Pedras", "Stones"), ("steel", "Chapa de metal", "Metal strip")), ratio("dense", "Folhas, pedras, lascas ou ondas", "Blades, pebbles, chips or ripples", 0.8), length("tall", "Altura da grama", "Grass height", 0.07, 0.03, 0.4, when="kind == 0"), ratio("bloom", "Flores no gramado", "Flowers in the grass", 0.2, when="kind == 0"),
-     stuff("leaf", "Grama", "Grass", "grass", "leaf", "kind == 0"), stuff("flower", "Flor", "Flower", "flower_white", "flower", "kind == 0 && bloom > 0"), stuff("rim", "Material da borda", "Edge material", "terracotta", "clay masonry stone wood metal", "edge > 0")],
+     stuff("leaf", "Grama", "Grass", "leaf_hedge", "leaf", "kind == 0"), stuff("flower", "Flor", "Flower", "flower_white", "flower", "kind == 0 && bloom > 0"), stuff("rim", "Material da borda", "Edge material", "terracotta", "clay masonry stone wood metal", "edge > 0")],
     [box("2 * rx", "ys", "2 * rz", [0, 0, 0], GROUND, ALL, pick="kind", when="form == 0", hide="bottom", joined=True, round="edge == 0 ? 0.03 : 0"), upright(ELLIPSE, "ys", [0, 0, 0], GROUND, ALL, pick="kind", when="form == 1", joined=True, round="edge == 0 ? 0.03 : 0"),
-     card_("tuft", "leaf", "min(0.42, 4.6 * rx / gx)", "tall * (1.1 + 0.6 * rand(i * 7 + 1)) + 0.04", "kind == 0 && dense > 0 ? gx * gz : 0", SPOT, at_spot("ys + 0.004", 0.1), ["-70 + 48 * clamp((tall - 0.07) / 0.13, 0, 1) - 12 * rand(i * 7 + 2)", "360 * rand(i * 7 + 5)", 0], MID, when=SPOTS),
+     *[q for oval in (False, True) for q in sward("2 * rx - 0.004", "2 * rz - 0.004", [0, "ys", 0], "tall", "leaf", tufts="(4 + 10 * dense)", when=f"kind == 0 && dense > 0 && form == {int(oval)}", oval=oval)],
      cyl(0.004, 0.007, at_spot("ys + tall * (0.6 + 0.3 * rand(i))", 0.08), "flower", NEAR, top=0.016, let=dict(ux="2 * rand(i * 5 + 300) - 1", uz="2 * rand(i * 5 + 301) - 1"), count="kind == 0 ? round(bloom * min(40, w * d * 6)) : 0", when=SPOTS, turn=["14 * rand(i)", 0, "14 * rand(i + 40)"]),
      box("sz_", "sz_ * 0.62", "sz_ * 0.8", at_spot("ys - sz_ * 0.2"), ["concrete_fair", "rock", "granite_beige", "stone"], NEAR, pick="floor(rand(i) * 4)", let=dict(SPOT, sz_="0.018 + 0.022 * rand(i * 7 + 1)"), count="kind == 1 && dense > 0 ? gx * gz : 0", when=SPOTS, round="min(0.006, sz_ * 0.29)", turn=["20 * rand(i)", "360 * rand(i * 7 + 5)", 0]),
      profile([["-rs / 2", 0], ["rs / 2", 0, 0, "rh"]], f"2 * ({CHORD})", [0, "ys - 0.001", "q"], ["sand_loose", "soil"], MID, pick="kind == 2 ? 0 : 1", let=dict(q="-rz + rs * (i + 0.5)"), count="kind == 2 || kind == 4 ? nr : 0", when="dense > 0", joined=True),

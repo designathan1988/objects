@@ -106,12 +106,16 @@ roof_y = "(yb + sl * ({z} + d / 2) + (bo > 0 ? sqrt(max(0, ra * ra - ({z}) * ({z
 CANOPY = dict(bo="form == 2 ? clamp(d * 0.05, 0.1, 0.4) : 0", ra="(d * d / 4 + bo * bo) / (2 * max(bo, 0.01))", sl="form == 1 ? 0.07 : 0", yb="h - 0.04 - bo - sl * d", nb="max(1, round((w - 0.3) / bay))", fx="(w - 0.3) / nb", np="max(3, round(d / 0.95) + 1)", zl="-d / 2 + 0.12 + (d - 0.24) * ceil(np / 2) / (np - 1)")
 
 
-def strip(z0, z1, low, thick, long, x, m, lv=ALL, **k):
+def strip(z0, z1, low, thick, long, x, m, lv=ALL, **kw):
     """A band that follows the roof from z0 to z1, `low` under the sheet, drawn along x."""
     y = lambda z, more: f"{roof_y.format(z=z)} + ({more})"
-    chord = f"(({z1}) - ({z0}))"
+    n = 3 if lv[1] < 2 or lv == ALL else 1  # a long arc in three, so that its edge is round
+    at = [f"({z0}) + (({z1}) - ({z0})) * {q / n:.4f}" for q in range(n + 1)]
+    chord = f"(({z1}) - ({z0})) / {n}"
     b = f"(bo > 0 ? {chord} * {chord} / (8 * ra) : 0)"
-    return profile([[z0, y(z0, f"-({low})"), 0, f"-{b}"], [z1, y(z1, f"-({low})")], [z1, y(z1, f"{thick} - ({low})"), 0, b], [z0, y(z0, f"{thick} - ({low})")]], long, [x, 0, 0], m, lv, **k)
+    under = [[f"{z}", y(f"({z})", f"-({low})"), 0, f"-{b}" if k < n else 0] for k, z in enumerate(at)]
+    over = [[f"{z}", y(f"({z})", f"{thick} - ({low})"), 0, b if k else 0] for k, z in reversed(list(enumerate(at)))]
+    return profile(under + over, long, [x, 0, 0], m, lv, **kw)
 
 
 def canopy(front_post):
