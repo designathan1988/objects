@@ -20783,6 +20783,22 @@
    ]
   },
   {
+   "id": "crop_wheat",
+   "name": {
+    "pt": "Trigo",
+    "en": "Wheat"
+   },
+   "group": "nature.plants",
+   "place": "ground",
+   "path": "objects/objects/nature/crop_wheat.json",
+   "picture": "objects/pictures/crop_wheat.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "fern",
    "name": {
     "pt": "Samambaia",
@@ -20831,6 +20847,22 @@
    ]
   },
   {
+   "id": "hedge_maze",
+   "name": {
+    "pt": "Labirinto",
+    "en": "Hedge maze"
+   },
+   "group": "nature.plants",
+   "place": "ground",
+   "path": "objects/objects/nature/hedge_maze.json",
+   "picture": "objects/pictures/hedge_maze.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "hedge_plant",
    "name": {
     "pt": "Sebe podada",
@@ -20860,6 +20892,22 @@
     8000,
     2000,
     300
+   ]
+  },
+  {
+   "id": "lavender_row",
+   "name": {
+    "pt": "Lavanda",
+    "en": "Lavender"
+   },
+   "group": "nature.plants",
+   "place": "ground",
+   "path": "objects/objects/nature/lavender_row.json",
+   "picture": "objects/pictures/lavender_row.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -20895,6 +20943,22 @@
    ]
   },
   {
+   "id": "parterre",
+   "name": {
+    "pt": "Canteiro francês",
+    "en": "Parterre"
+   },
+   "group": "nature.plants",
+   "place": "ground",
+   "path": "objects/objects/nature/parterre.json",
+   "picture": "objects/pictures/parterre.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "reeds",
    "name": {
     "pt": "Taboa",
@@ -20908,6 +20972,22 @@
     8000,
     2000,
     300
+   ]
+  },
+  {
+   "id": "rice_paddy",
+   "name": {
+    "pt": "Arrozal",
+    "en": "Rice paddy"
+   },
+   "group": "nature.plants",
+   "place": "ground",
+   "path": "objects/objects/nature/rice_paddy.json",
+   "picture": "objects/pictures/rice_paddy.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -20975,6 +21055,22 @@
    ]
   },
   {
+   "id": "tulip_row",
+   "name": {
+    "pt": "Tulipas",
+    "en": "Tulips"
+   },
+   "group": "nature.plants",
+   "place": "ground",
+   "path": "objects/objects/nature/tulip_row.json",
+   "picture": "objects/pictures/tulip_row.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "vegetable_rows",
    "name": {
     "pt": "Horta",
@@ -20988,6 +21084,22 @@
     8000,
     2000,
     300
+   ]
+  },
+  {
+   "id": "vineyard_row",
+   "name": {
+    "pt": "Vinhedo",
+    "en": "Vineyard"
+   },
+   "group": "nature.plants",
+   "place": "ground",
+   "path": "objects/objects/nature/vineyard_row.json",
+   "picture": "objects/pictures/vineyard_row.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

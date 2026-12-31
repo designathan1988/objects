@@ -6,7 +6,7 @@
  "source": "Usual sizes: jerivá and carnauba palms 6 to 15 m high, trunk of 20 to 35 cm, leaves of 2 to 4 m; clumps of up to five stems",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
- "over": "0.15 + 0.07 * w",
+ "over": "0.15 + 0.13 * w",
  "loose": true,
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2, "max": 16, "step": 0.01, "default": 7.5, "handle": {"axis": "y", "still": "floor"}},

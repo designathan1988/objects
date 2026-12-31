@@ -370,7 +370,7 @@ def flower(b, at, r, petals, wide, f=1.0, shape=PETAL, spin=0.0, veins=0, heart=
         return
     for k in range(petals):
         way = spin + 360 * k / petals
-        b.leaf(at, way, r, r * wide, f * (0.86 + 0.22 * b.chance.random()), shape, (b.chance.random() - 0.5) * 14, veins, 0.10, 0.10, steps=10, across=6, shadow=shadow)
+        b.leaf(at, way, r, r * wide, f * (0.86 + 0.22 * b.chance.random()), shape, (b.chance.random() - 0.5) * 14, veins, 0.10, 0.10, steps=22, across=12, shadow=shadow)
     if heart:
         b.ball(at, r * heart, f * 0.62, 0.3)
 
@@ -670,10 +670,79 @@ def salad(seed, ruffle, veins, pale):
 def rosette(seed=40):
     """A head of lettuce or a cabbage from above: broad leaves with waved edges, the pale ones within."""
     b = Board(1, seed)
-    broad = lambda s: curve(s, [0, 0.2, 0.6, 0.9, 1.01], [0.3, 0.62, 1.05, 0.85, 0.25]) * (1 + 0.05 * np.sin(s * 60))
+    broad = lambda s: curve(s, [0, 0.2, 0.6, 0.9, 1.01], [0.3, 0.62, 1.05, 0.85, 0.25]) * (1 + 0.035 * np.sin(s * 26))
     for ring in range(4):
         q = 1 - ring * 0.23
-        flower(b, (0, 0.5), 0.485 * q, 8 - ring, 0.95, 0.72 + 0.2 * ring, broad, ring * 27, 5, 0)
+        flower(b, (0, 0.5), 0.485 * q, 8 - ring, 0.95, 0.72 + 0.2 * ring, broad, ring * 27, 5, 0, 0.45)
+    return b
+
+
+def ears(seed=61, many=26, grain="wheat", ripe=True):
+    """A handful of a corn crop from one foot: thin stalks, a few narrow blades, and on each stalk its ear: two rows of grains that overlap, with their awns; rice hangs its grains on a bent spray."""
+    b = Board(1, seed)
+    r = b.chance
+    for k in range(many // 2):  # the blades among the stalks
+        out = 2 * r.random() - 1
+        b.photo("blade", (out * 0.12, 0), out * 26 + 8 * (r.random() - 0.5), 0.42 + 0.3 * r.random(), 0.035, 0.55 + 0.35 * r.random(), out * 0.5, 0.3)
+    for k in range(many):
+        t, out = k / many, (2 * ((k * 0.618) % 1) - 1)
+        long = (0.72 + 0.10 * r.random()) * (1 - 0.08 * abs(out))
+        s = np.linspace(0, 1, 15)
+        a = np.radians(out * (7 + 14 * s ** 2) + 3 * (r.random() - 0.5))
+        p = np.concatenate([[[0, 0]], np.cumsum(np.stack([np.sin(a), np.cos(a)], 1)[1:] * long / 14, 0)]) + [out * 0.13, 0]
+        f = 0.62 + 0.55 * t
+        b.stem(p, 0.0045, 0.0032, f * 0.92, 0.25)
+        at, way = p[-1], float(np.degrees(a[-1])) + out * 8
+        if grain == "wheat":
+            for j in range(9):  # an ear, 9 pairs of grains
+                q = np.radians(way + out * 2 * j)
+                for side in (-1, 1):
+                    g = at + 0.0045 * side * np.array([np.cos(q), -np.sin(q)])
+                    b.stem([g, g + 0.105 * np.array([np.sin(q + 0.16 * side), np.cos(q + 0.16 * side)])], 0.0012, 0.0006, f * 0.95, 0)  # its awn
+                    b.leaf(g, np.degrees(q) + 17 * side, 0.030, 0.0145, f * (1.05 + 0.2 * r.random()), LANCE, 0, 0, 0.12, 0, 6, 4, 0.35)
+                at = at + 0.0165 * np.array([np.sin(q), np.cos(q)])
+        else:
+            for j in range(7):  # rice: sprays that hang over
+                q = np.radians(way + (1 if out > 0 else -1) * (14 + 13 * j))
+                for side in (-1, 0, 1):
+                    g = at + 0.010 * side * np.array([np.cos(q), -np.sin(q)])
+                    b.leaf(g, np.degrees(q) + 24 * side, 0.027, 0.012, f * (1.05 + 0.2 * r.random()), LANCE, 0, 0, 0.12, 0, 6, 4, 0.35)
+                at = at + 0.020 * np.array([np.sin(q), np.cos(q)])
+    return b
+
+
+def lavender(seed=62, many=30):
+    """The flowering stems of lavender: thin square stalks, each with whorls of small flowers at its top."""
+    b = Board(1, seed)
+    r = b.chance
+    for k in range(many):
+        t, out = k / many, (2 * ((k * 0.618) % 1) - 1)
+        long = (0.66 + 0.14 * r.random()) * (1 - 0.10 * abs(out))
+        s = np.linspace(0, 1, 9)
+        a = np.radians(out * (16 + 8 * s) + 4 * (r.random() - 0.5))
+        p = np.concatenate([[[0, 0]], np.cumsum(np.stack([np.sin(a), np.cos(a)], 1)[1:] * long / 8, 0)]) + [out * 0.07, 0]
+        f = 0.62 + 0.6 * t
+        b.stem(p, 0.0040, 0.0030, f * 0.5, 0.2)
+        q, at = a[-1], p[-1]
+        for j in range(8):
+            wide = 0.030 * (1 - 0.055 * j) if j else 0.018
+            for side in (-1, -0.35, 0.35, 1):
+                b.leaf(at, np.degrees(q) + 44 * side, wide, wide * 0.62, f * (0.85 + 0.4 * r.random()), OVATE, 0, 0, 0.15, 0, 5, 4, 0.4)
+            at = at + 0.0205 * np.array([np.sin(q), np.cos(q)])
+    return b
+
+
+def rose(seed=63):
+    """A rose from the front: broad petals that lie over one another in a spiral, each with its edge turned over in the light."""
+    b = Board(1, seed)
+    broad = lambda s: curve(s, [0, 0.15, 0.5, 0.82, 0.95, 1.01], [0.42, 0.72, 1.06, 1.0, 0.72, 0.35])
+    for k in range(30):
+        q = 1 - k / 30
+        far, size = 0.20 * q ** 0.9, 0.055 + 0.255 * q ** 0.8
+        way = k * 137.5
+        at = np.array([far * 0.55 * np.sin(np.radians(way)), 0.5 + far * 0.55 * np.cos(np.radians(way))])
+        b.leaf(at, way + 8, size, size * (1.22 + 0.2 * (1 - q)), 0.62 + 0.34 * (1 - q) + 0.1 * b.chance.random(), broad, 0, 0, 0.05, 0, 20, 14, 0.62)
+    b.ball((0, 0.5), 0.014, 0.6, 0.3)
     return b
 
 
@@ -738,7 +807,7 @@ PICTURES = {
     "tuft": tuft,
     "arching": lambda: fan(7, 110, 0.013, 38, 105, 1.15, foot=0.07),
     "strap": strap, "banana": banana, "posy": posy, "pompom": pompom,
-    "clovers": clovers, "ivy": ivy_mat, "ivy_trail": ivy_trail, "plume": plume, "panicle": panicle, "spines": spines, "lily_pad": lily_pad,
+    "clovers": clovers, "ivy": ivy_mat, "ivy_trail": ivy_trail, "plume": plume, "panicle": panicle, "wheat": ears, "rice": lambda: ears(64, 24, "rice"), "lavender": lavender, "rose": rose, "spines": spines, "lily_pad": lily_pad,
     "lettuce": lambda: salad(22, 0.022, 5, 0.6), "cabbage": lambda: salad(23, 0.006, 4, 0.75), "feathers": feathers,
     "tomato": lambda: twigs(25, 3, 38, 8, 0.25, 0.11, 62, OVATE, 14, 0.82, 0.18, 4, teeth=0.22, pairs=True),
     "soy": lambda: cushion(27, 110, 0.120, 0, draw=soy_leaf, low=0.35, high=1.5, knots=17),

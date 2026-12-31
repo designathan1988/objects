@@ -5,8 +5,10 @@ import re, sys
 from math import cos, pi, sin
 
 from lib import *
+from parts import on
 from plants import SPOT, rising
 from tree_kit import wood
+from true_rocks import FORMS, ledges, listed, mossed, rock, source_of
 
 M = "Usual sizes: "
 W = lambda v, lo, hi, axis="x", pt="Largura", en="Width": length("w", pt, en, v, lo, hi, axis)
@@ -162,47 +164,63 @@ def flagstone(points, a, b, thick, at, m, lv, many, own, uneven=0.3, soft=0.4, t
     return prism("tk", line, at, m, lv, let={**own, "tk": thick}, count=many, turn=[f"-90 + {tilt} * (rand(sd + 21) - 0.5)", yaw, f"{tilt} * (rand(sd + 23) - 0.5)"], round=f"{soft} * tk" if soft else None, **k)
 
 
-# ------------------------------------------------------------------ rocks: a big one and what lies round it
-LIE = dict(big="k == 0 ? 1 : 0", sc="big ? 1 : (0.86 - 0.34 * k / num) * (0.7 + 0.4 * rand(k + 11))", sx_="min(w, d) * 0.29 * sc * (0.9 + 0.35 * rand(k + 12))", sz_="min(w, d) * 0.29 * sc * (0.8 + 0.3 * rand(k + 13))", top_="big ? h : min(h * 0.85, max(sx_, sz_) * (1.5 - 1.0 * flat) * (0.8 + 0.4 * rand(k + 14)))", oy="top_ * 0.36", sy_="top_ * 0.7",
-           la="k * 137.508 + 360 * rand(15) + 30 * rand(k + 16)", lr="(big ? 0.35 : 0.72 + 0.28 * rand(k + 17)) * (0.6 + 0.45 * apart)", ox="(w / 2 - sx_) * lr * sin(la)", oz="(d / 2 - sx_) * lr * cos(la)", yaw_="360 * rand(k + 18)", sd="1000 * (k + 1)")
+# ------------------------------------------------------------------ rocks: a big one and what lies round it. Each is a real stone, measured
+def true_stones(m, many, own, forms, which, use=(0, 1, 2), levels=ALL, moss=None, sink="0.1", when=None):
+    """`many` real stones, as `own` places them: ox, oz their middle, sx_, sz_ half their width and depth, yaw_, sd; and top_, how high they stand, or oy and sy_, their middle and half their height. `which`: the formula that picks one of
+    `forms`; `sink`: how much of a stone that has top_ lies in the ground."""
+    own, out = {"k": "i", **own, "fm_": which}, []
+    for n, form in enumerate(forms):
+        asked = f"fm_ == {n}" + (f" && ({when})" if when else "")
+        size, at, turn = (("sx_", f"top_ * (1 + ({sink}))", "sz_"), ["ox", f"0 - top_ * ({sink})", "oz"], [0, "yaw_", 0]) if "top_" in own else (("sx_", "2 * sy_", "sz_"), ["ox", "oy - sy_", "oz"], [0, "yaw_", 0])
+        out.append(rock(form, m, many, own, size, at, turn, levels, use, asked))
+        if moss:
+            out.append(mossed(form, moss, many, own, size, at, turn, levels, use, asked))
+    return out
 
 
-def shifted(own, by):
-    """The same stones counted from the one numbered `by`."""
-    return {"kk": f"k + {by}", **{a: re.sub(r"\bk\b", "kk", b) for a, b in own.items()}}
+def rooted(picture, m, many, own, forms, which, each, long, levels, wide=1.0, seed=0, high=(0.35, 1.0), places=9, when=None):
+    """Plants on the ledges of real stones: `each` to a stone, where its measured face looks at the sky."""
+    own, out = {"k": f"floor(i / max(1, {each}))", **own, "fm_": which}, []
+    foot, tall = ("0 - 0.1 * top_", "1.1 * top_") if "top_" in own and "sy_" not in own else ("oy - sy_", "2 * sy_")
+    for n, form in enumerate(forms):
+        spots = ledges(form, places, 0.7, *high)
+        q = {"j_": f"(i % max(1, {each}) * 2 + floor(3 * rand(sd + {seed + 71}))) % {len(spots)}", "lx_": listed("j_", [p[0] for p in spots]) + " * sx_", "lz_": listed("j_", [p[2] for p in spots]) + " * sz_", "ly_": listed("j_", [p[1] for p in spots]), "gl": f"({long}) * (0.6 + 0.6 * rand(sd + i + {seed + 72}))"}
+        out.append(rising(picture, m, f"({many}) * max(1, {each})", {**own, **q}, ["ox + lx_ * cos(yaw_) + lz_ * sin(yaw_)", f"{foot} + ly_ * {tall} - 0.02", "oz - lx_ * sin(yaw_) + lz_ * cos(yaw_)"], f"8 + 30 * rand(sd + i + {seed + 73})", f"360 * rand(sd + i + {seed + 74})", f"gl * {wide}", "gl", levels, when=f"fm_ == {n} && {each} > 0" + (f" && ({when})" if when else "")))
+    return out
 
 
-REST = shifted(LIE, 3)
-rocks = recipe("rocks", "Rocks", M + "garden stones of 20 cm to 1.20 m, buried to about a tenth of their height; 2,600 kg per cubic metre", ["w", "h", "d"],
-    [W(1.6, 0.5, 5), D(1.6, 0.5, 5), H(0.7, 0.2, 2.6), count("num", "Quantidade", "How many", 7, 1, 11), ratio("apart", "Espalhamento", "Spread", 0.6, when="num > 1"), only("num > 1", FLAT(0.35)), MOSS(), GRASS(), ROCK(), BLADE()],
-    [stones("rock", "min(num, 3)", LIE, (10, 6), (6, 3)), stones("rock", "max(0, num - 3)", REST, (6, 3), (5, 2)),
-     on_stone("clump", "moss_rock", "min(num, 3)", LIE, "round(18 * moss)", "0.17 * max(sx_, sz_) + 0.02", (38, 90), ALL, tilt=8), fringe("3 * round(18 * grass)", {}, "w * 0.40", "d * 0.40", "clamp(0.34 * h, 0.08, 0.3)", MID), fringe("3 * round(6 * grass)", {}, "w * 0.40", "d * 0.40", "clamp(0.4 * h, 0.09, 0.34)", FAR, seed=400)],
-    over="0.16 + 0.12 * h", loose=True, below="0.12 * h + 0.05", facts=[fact("stones", "Pedras", "Stones", "num")])
+LIE = dict(big="k == 0 ? 1 : 0", sc="big ? 1 : (0.80 - 0.34 * k / num) * (0.7 + 0.4 * rand(k + 11))", sx_="min(w, d) * 0.31 * sc * (0.9 + 0.35 * rand(k + 12))", sz_="min(w, d) * 0.28 * sc * (0.8 + 0.3 * rand(k + 13))", top_="big ? h : min(h * 0.72, max(sx_, sz_) * (1.5 - 1.0 * flat) * (0.8 + 0.4 * rand(k + 14)))",
+           la="k * 137.508 + 360 * rand(15) + 30 * rand(k + 16)", lr="(big ? 0.3 : 0.72 + 0.28 * rand(k + 17)) * (0.6 + 0.45 * apart)", ox="(w / 2 - sx_) * lr * sin(la)", oz="(d / 2 - sz_) * lr * cos(la)", yaw_="360 * rand(k + 18)", sd="1000 * (k + 1)")
+one = lambda own, first=0: {"k": f"i + {first}" if first else "i", **own}
+WHICH = "kind == 0 ? floor(rand(sd + 91) * 5) : kind == 1 ? (rand(sd + 91) < 0.6 ? 0 : 4) : 1 + floor(rand(sd + 91) * 3)"
+rocks = recipe("rocks", "Rocks", M + "garden stones of 20 cm to 1.20 m, buried to about a tenth of their height; 2,600 kg per cubic metre; forms measured on " + source_of(*FORMS[:5]), ["w", "h", "d"],
+    [W(1.6, 0.5, 5), D(1.6, 0.5, 5), H(0.8, 0.2, 2.6), count("num", "Quantidade", "How many", 7, 1, 11), choice("kind", "Tipo de pedra", "Kind of stone", "mixed", ("mixed", "Misturadas", "Mixed"), ("round", "Arredondadas", "Rounded"), ("sharp", "Angulosas", "Angular")), ratio("apart", "Espalhamento", "Spread", 0.75, when="num > 1"), only("num > 1", FLAT(0.35)), MOSS(0.5), GRASS(), ROCK()],
+    [true_stones("rock", "1", one(LIE), FORMS[:5], WHICH, (0, 1, 3), moss="moss"), true_stones("rock", "min(num - 1, 2)", one(LIE, 1), FORMS[:5], WHICH, (1, 2, 3), moss="moss - 0.1"), true_stones("rock", "max(0, num - 3)", one(LIE, 3), FORMS[:5], WHICH, (2, 3, 3), MID, moss="moss - 0.1"),
+     fringe("3 * round(18 * grass)", {}, "w * 0.40", "d * 0.40", "clamp(0.34 * h, 0.08, 0.3)", MID, "leaf_hedge"), fringe("3 * round(6 * grass)", {}, "w * 0.40", "d * 0.40", "clamp(0.4 * h, 0.09, 0.34)", FAR, "leaf_hedge", seed=400)],
+    over="0.16 + 0.12 * h + 0.06 * max(w, d)", loose=True, below="0.12 * h + 0.05", facts=[fact("stones", "Pedras", "Stones", "num")])
 
-# ------------------------------------------------------------------ boulder: one great round block, whole or split by the sun and the rain
-HALF = dict(side="k == 0 ? 1 : -1", sx_="w * 0.52", sz_="d * 0.52", sy_="h * 0.66", oy="h * 0.36", ox="split ? (k == 0 ? -1 : 1) * gap : 0", oz="0", yaw_="0", sd="4000")
-CHIP = dict(sx_="0.09 * (w + d) / 2 * (0.6 + 0.9 * rand(k + 31))", sz_="sx_ * (0.7 + 0.4 * rand(k + 32))", sy_="sx_ * 0.6", oy="sy_ * 0.45", ca="k * 137.508 + 360 * rand(33)", ox="(w / 2 - sx_) * (1.02 + 0.14 * rand(k + 34)) * sin(ca)", oz="(d / 2 - sx_) * (1.02 + 0.14 * rand(k + 34)) * cos(ca)", yaw_="360 * rand(k + 35)", sd="3000 + 1000 * k")
-boulder = recipe("boulder", "Boulder", M + "granite boulder rounded by the rain, of 1 to 6 m, often split in half; 2,650 kg per cubic metre", ["w", "h", "d"],
-    [W(2.6, 0.9, 7), D(2.2, 0.9, 7), H(1.7, 0.6, 5), ratio("soft", "Arredondamento", "Roundness", 0.7), switch("split", "Partido ao meio", "Split in two", True), count("chips", "Lascas no chão", "Chips at its foot", 5, 0, 8), MOSS(0.5), GRASS(), ROCK("rock_pale"), BLADE()],
-    [stone("rock", MID, "split ? 2 : 1", HALF, 14, 9, sharp="0.4 - 0.32 * soft", rough="0.035", lean="0", cut=("side * 0.96", "side * 0.17", "side * 0.21", "split ? 0 : 100")), stone("rock", FAR, "split ? 2 : 1", HALF, 8, 4, sharp="0.4 - 0.32 * soft", rough="0", lean="0", cut=("side * 0.96", "side * 0.17", "side * 0.21", "split ? 0 : 100")),
-     stone("rock", MID, "chips", CHIP, 6, 3), on_stone("clump", "moss_rock", "1", {**HALF, "ox": "0"}, "round(45 * moss)", "0.07 * w + 0.02", (50, 90), ALL, sharp="0.4 - 0.32 * soft", tilt=2, lift="0 - 0.012"), on_stone("clump", "lichen", "1", {**HALF, "ox": "0"}, "14", "0.022 * w + 0.01", (24, 80), NEAR, seed=300, sharp="0.4 - 0.32 * soft", tilt=2, lift="0 - 0.006"),
+# ------------------------------------------------------------------ boulder: one great block
+CHIP = dict(k="i", sx_="0.08 * (w + d) / 2 * (0.6 + 0.9 * rand(k + 31))", sz_="sx_ * (0.7 + 0.4 * rand(k + 32))", top_="sx_ * (0.7 + 0.6 * rand(k + 36))", ca="k * 137.508 + 360 * rand(33)", ox="(w / 2 - sx_) * (1.02 + 0.14 * rand(k + 34)) * sin(ca)", oz="(d / 2 - sx_) * (1.02 + 0.14 * rand(k + 34)) * cos(ca)", yaw_="360 * rand(k + 35)", sd="3000 + 1000 * k")
+BLOCK = dict(sx_="w / 2", sz_="d / 2", top_="h", ox="0", oz="0", yaw_="0")
+boulder = recipe("boulder", "Boulder", M + "granite boulder of 1 to 6 m, 2,650 kg per cubic metre; forms measured on " + source_of(*FORMS), ["w", "h", "d"],
+    [W(2.4, 0.9, 7), D(2.0, 0.9, 7), H(1.8, 0.6, 5), choice("form", "Forma", "Form", "round", ("round", "Arredondada", "Rounded"), ("block", "Bloco", "Block"), ("layered", "Em camadas", "Layered"), ("wedge", "Cunha", "Wedge"), ("slab", "Laje", "Slab"), ("broken", "Quebrada pelo tempo", "Broken by the weather")), count("chips", "Lascas no chão", "Chips at its foot", 5, 0, 8), MOSS(0.5), GRASS(), ROCK("rock_pale"), BLADE()],
+    [true_stones("rock", "1", BLOCK, FORMS, "form", moss="moss", use=(0, 1, 3), sink="form == 5 ? 0.18 : form == 4 ? 0.36 : 0.06"), true_stones("rock", "chips", CHIP, ("rock_block", "rock_wedge"), "k % 2", (2, 3, 3), MID),
      fringe("3 * round(20 * grass)", {}, "w * 0.5", "d * 0.5", "clamp(0.2 * h, 0.12, 0.45)", MID, spread="0.25"), fringe("3 * round(6 * grass)", {}, "w * 0.5", "d * 0.5", "clamp(0.24 * h, 0.14, 0.5)", FAR, seed=400, spread="0.25")],
-    dict(gap="0.035 * w"), over="0.3 + 0.12 * h + 0.09 * max(w, d)", loose=True, below="0.12 * h + 0.05", facts=[fact("mass", "Peso, cerca de", "Weight, about", "round(w * h * d * 0.52 * 2.65 * 10) / 10", "t")])
+    over="0.3 + 0.12 * h + 0.09 * max(w, d)", loose=True, below="0.12 * h + 0.05", facts=[fact("mass", "Peso, cerca de", "Weight, about", "round(w * h * d * 0.52 * 2.65 * 10) / 10", "t")])
 
-# ------------------------------------------------------------------ a wall of layered rock
-LAYER = dict(ly="floor(i / nb)", bx="i % nb", sd="100 * (i + 1)", y0="ly > 0 ? h * (ly + 0.9 * (rand(ly + 41) - 0.5)) / nl : -0.08 - 0.5 * w * abs(tan(dip))", y1="h * (ly + 1 + (ly < nl - 1 ? 0.9 * (rand(ly + 42) - 0.5) : 0)) / nl", cut0="bx == 0 ? (0.03 + 0.11 * ly / nl) * rand(ly * 3 + 43) * 1.6 : (bx + 0.7 * (rand(ly * 9 + bx + 44) - 0.5)) / nb", cut1="bx == nb - 1 ? 1 - (0.03 + 0.11 * ly / nl) * rand(ly * 3 + 45) * 1.6 : (bx + 1 + 0.7 * (rand(ly * 9 + bx + 45) - 0.5)) / nb",
-             x0="-w / 2 + w * cut0 + 0.004", x1="-w / 2 + w * cut1 - 0.004", zf="d / 2 - lean_ * (ly + 0.5) / nl - d * rough * (0.30 * rand(ly * 5 + 7) + 0.16 * rand(sd + 1))", dp="d * (0.03 + 0.26 * rough)", warp="0.55 + 1.1 * rand(ly * 5 + bx + 9)")
-FRONT_ = [(0, 0), (0.03, 0.55), (0.09, 0.8), (0.13, 0.35), (0.2, 0.95), (0.29, 1), (0.33, 0.6), (0.4, 0.8), (0.46, 0.25), (0.5, 0.9), (0.6, 1), (0.67, 0.7), (0.71, 0.15), (0.77, 0.9), (0.88, 1), (0.93, 0.6), (0.97, 0.75), (1, 0)]
-FALLEN = dict(sx_="(0.05 + 0.07 * rand(k + 51)) * min(5, min(w, 2.4 * h))", sz_="sx_ * (0.7 + 0.4 * rand(k + 52))", sy_="sx_ * (0.6 + 0.3 * rand(k + 53))", oy="sy_ * 0.45", ox="(w - 2 * sx_) * ((k + 0.5 + 0.8 * (rand(k + 54) - 0.5)) / max(1, fallen) - 0.5)", oz="d / 2 + sz_ * (0.3 + 0.8 * rand(k + 55))", yaw_="360 * rand(k + 56)", sd="1000 * (k + 5)")
-rock_wall = recipe("rock_wall", "Rock face", M + "sandstone cliff in layers 10 to 60 cm thick, tilted 2 to 6 degrees, some projecting and others recessed, 2 to 10 m high; fallen blocks at the foot", ["w", "h", "d"],
-    [W(4.2, 1.5, 14), H(3, 1, 10), length("d", "Profundidade", "Depth", 1.3, 0.6, 4, "z"), length("bed", "Espessura das camadas", "Layer thickness", 0.24, 0.12, 0.8), ratio("rough", "Saliências", "Roughness", 0.6), ratio("batter", "Recuo no alto", "Setback at the top", 0.35), count("fallen", "Blocos caídos", "Fallen blocks", 5, 0, 7), GRASS(), ROCK("rock_ochre"), ROCK("rock_brown", "Camadas intercaladas", "Layers between", "band"), BLADE()],
-    [prism("y1 - y0 - 0.008", [*[[f"x0 + (x1 - x0) * pow({t}, warp)", f"min(d / 2 - 0.1 - 0.12 * d * rough, dp * {1 - o:.2f} * (0.3 + 1.6 * rand(sd + {j + 2})) - zf)"] for j, (t, o) in enumerate(FRONT_)], ["x1", "d / 2 - 0.06"], *[[f"x1 + (x0 - x1) * {t}", f"d / 2 - 0.02 - 0.12 * d * rough * rand(sd + {60 + j})"] for j, t in enumerate((0.12, 0.31, 0.45, 0.64, 0.8, 0.93))], ["x0", "d / 2 - 0.06"]], [0, "(y0 + y1) / 2", 0], ["rock", "band"], MID, let=LAYER, count="nl * nb", turn=[-90, 0, "dip"], round="min(0.03, (y1 - y0) * 0.2)", pick="rand(ly + 60) < 0.3 ? 1 : 0"),
-     box("x1 - x0", "y1 - y0", "max(0.1, zf + d / 2 - 0.02 - 0.5 * dp)", ["(x0 + x1) / 2 * cos(dip)", "(y0 + y1) / 2 + (x0 + x1) / 2 * sin(dip) - (y1 - y0) / 2", "(zf - d / 2 - 0.5 * dp) / 2"], ["rock", "band"], FAR, let=LAYER, count="nl * nb", turn=[0, 0, "dip"], pick="rand(ly + 60) < 0.3 ? 1 : 0", hide="back bottom left right"),
-     box("w * 0.70", "h * 0.86", "d * 0.2", [0, 0, "-d * 0.2"], "rock", ALL, hide="bottom", turn=[0, 0, "dip"]), stone("rock", MID, "fallen", FALLEN, 6, 3), stone("rock", FAR, "fallen", FALLEN, 4, 1, rough="0"),
-     rising("arching", "leaf", "round(grass * 9 * min(w, 8))", dict(gx="(i + rand(i + 71)) / n - 0.5", gl="(0.18 + 0.2 * rand(i + 72)) * min(1.3, 0.6 + 0.2 * h)"), ["gx * w * 0.66", "h - 0.06 + gx * w * 0.66 * tan(dip)", "d * (-0.4 + 0.55 * rand(i + 73)) - lean_ * 0.6"], "10 + 30 * rand(i + 74)", "300 * (rand(i + 75) - 0.5)", "gl * 1.2", "gl", ALL),
-     rising("arching", "leaf", "round(grass * nl * 1.2)", dict(ly="1 + floor(rand(i + 80) * (nl - 1.01))", gl="0.14 + 0.16 * rand(i + 81)"), ["w * 0.9 * (rand(i + 82) - 0.5)", LAYER["y0"], "d / 2 - lean_ * ly / nl - 0.2 * d * rough"], "40 + 30 * rand(i + 83)", "90 * (rand(i + 84) - 0.5)", "gl * 1.3", "gl", MID),
+# ------------------------------------------------------------------ a face of living rock against a slope: measured, set side by side, every second one seen in a mirror
+FALLEN = dict(sx_="(0.05 + 0.07 * rand(k + 51)) * min(5, min(w, 2.4 * h))", sz_="sx_ * (0.7 + 0.4 * rand(k + 52))", sy_="sx_ * (0.6 + 0.3 * rand(k + 53))", oy="sy_ * 0.45", ox="(w - 2 * sx_) * ((k + 0.5 + 0.8 * (rand(k + 54) - 0.5)) / max(1, fallen) - 0.5)", oz="d / 2 + sz_ * (0.1 + 0.8 * rand(k + 55))", yaw_="360 * rand(k + 56)", sd="1000 * (k + 5)")
+FACES = ("cliff_strata", "cliff_blocks")
+PANEL = dict(px="-w / 2 + each * (k + 0.5)")
+rock_wall = recipe("rock_wall", "Rock face", M + "natural rock face 2 to 10 m high against a slope, with fallen blocks at its foot; measured on " + source_of(*FACES), ["w", "h", "d"],
+    [W(4.2, 1.5, 14), H(3, 1, 10), length("d", "Profundidade", "Depth", 1.6, 0.6, 6, "z"), choice("form", "Rocha", "Rock form", "strata", ("strata", "Em camadas", "Strata"), ("blocks", "Em blocos redondos", "Rounded blocks")), count("fallen", "Blocos caídos", "Fallen blocks", 5, 0, 7), MOSS(0.3), GRASS(), ROCK("rock_ochre"), BLADE()],
+    [*[[rock(face, "rock", f"{'floor(n_ / 2)' if odd else 'ceil(n_ / 2)'}", {"k": f"2 * i + {odd}", **PANEL}, ("each / 2", "h * 1.05", "d / 2"), ["px", "-0.05 * h", 0], None, use=(0, 1, 2), when=f"form == {n}", mirror=bool(odd)) for odd in (0, 1)] for n, face in enumerate(FACES)],
+     mossed("cliff_strata", "moss", "ceil(n_ / 2)", {"k": "2 * i", **PANEL}, ("each / 2", "h * 1.05", "d / 2"), ["px", "-0.05 * h", 0], None, when="form == 0"), mossed("cliff_blocks", "moss", "ceil(n_ / 2)", {"k": "2 * i", **PANEL}, ("each / 2", "h * 1.05", "d / 2"), ["px", "-0.05 * h", 0], None, when="form == 1"),
+     prism("w * 0.97", [["d / 2", "0.90 * h"], ["0.40 * d", "0.86 * h"], ["-0.22 * d", 0], ["d / 2", 0]], [0, 0, 0], "rock", ALL, turn=[0, 90, 0]),
+     true_stones("rock", "fallen", FALLEN, FORMS[1:4], "floor(rand(sd + 91) * 3)", (2, 3, 3), MID),
+     *[rising("arching", "leaf", f"round(grass * {many} * n_)", {"k": f"floor(i / {many})", **PANEL, "j_": f"(i % {many} * 5 + 3 * k) % {len(p)}", "gl": f"(0.16 + 0.2 * rand(i + {72 + n})) * min(1.5, 0.6 + 0.2 * h)"}, [f"px + (k % 2 == 0 ? 1 : -1) * {listed('j_', [q[0] for q in p])} * each / 2", f"{listed('j_', [q[1] for q in p])} * h - 0.03", f"{listed('j_', [q[2] for q in p])} * d / 2"], "10 + 30 * rand(i + 74)", "300 * (rand(i + 75) - 0.5)", "gl * 1.2", "gl", ALL, when=f"form == {n}") for many in (7,) for n, p in enumerate(ledges(face, 13, 0.6, 0.12) for face in FACES)],
      rising("arching", "leaf", "round(grass * 8 * min(w, 8))", dict(gx="(floor(i / 2) + rand(floor(i / 2) + 91)) / ceil(n / 2) - 0.5", gl="0.12 + 0.18 * rand(i + 92)"), ["gx * w", -0.02, "d / 2 + 0.3 * rand(floor(i / 2) + 93) - 0.02"], "4 + 20 * rand(i + 94)", "90 * i + 60 * (rand(i + 95) - 0.5)", "gl * 1.4", "gl", ALL)],
-    dict(dip="(rand(3) > 0.5 ? 1 : -1) * min(6, atan2(0.25 * h, w))", nl="clamp(round(h / bed), 4, 24)", nb="clamp(round(w / 5), 1, 3)", lean_="batter * d * 0.5"), over="0.45 + 0.12 * d + 0.17 * min(5, min(w, 2.4 * h))", loose=True, below="0.3 + 0.5 * w * abs(tan(dip))", facts=[fact("layers", "Camadas", "Layers", "nl")])
+    dict(n_="max(1, round(w / (1.35 * h)))", each="w / n_"), over="0.45 + 0.12 * d + 0.17 * min(5, min(w, 2.4 * h)) + 0.08 * w", loose=True, below="0.3", facts=[fact("area", "Área da face", "Area of the face", "w * h", "m2")])
 
 # ------------------------------------------------------------------ pebbles, gravel, leaves: what covers the ground
 TONES = ["pebble_grey", "pebble_brown", "pebble_pale", "pebble_ochre", "marble_white", "pebble_pale", "marble_warm", "marble_white", "pebble_dark", "granite_black", "pebble_dark", "marble_black"]
@@ -259,56 +277,18 @@ sand_dune = recipe("sand_dune", "Sand dune", M + "windward side of 10 to 15 degr
      *[rising(p, "leaf", many, dict(gc="i % 9", ru="0.9 * (rand(gc + 71) * 2 - 1)", rv="gc % 3 == 0 ? 0.15 + 0.5 * rand(gc + 72) : 1.75 + 0.3 * rand(gc + 73)", gl="(0.35 + 0.35 * rand(i + 74)) * clamp(0.5 + 0.35 * h, 0.4, 1.2)"), [dune_at("ru", "rv")[0] + " + 0.3 * gl * sin(i * 80)", f"max(-0.01, {dune_at('ru', 'rv')[1]}) - 0.02", dune_at("ru", "rv")[2] + " + 0.3 * gl * cos(i * 80)"], "10 + 26 * rand(i + 75)", "i * 137.5", "gl", "gl", lv) for p, many, lv in (("arching", "round(grass * 36)", ALL), ("arching", "round(grass * 27)", MID), ("tuft", "round(grass * 17)", NEAR))]],
     dict(hs="min(h, 0.27 * d)"), over="0.3 * hs + 0.6", loose=True, below=0.05, facts=[fact("volume", "Areia, cerca de", "Sand, about", "round(w * d * hs * 0.3 * 10) / 10", "m3")])
 
-# ------------------------------------------------------------------ cliff
-SCREE = dict(sx_="(0.05 + 0.08 * rand(k + 51)) * min(w, 1.6 * h)", sz_="sx_ * (0.7 + 0.4 * rand(k + 52))", sy_="sx_ * (0.7 + 0.3 * rand(k + 53))", oy="sy_ * 0.42", ox="(w - 2 * sx_) * ((k + 0.5 + 0.8 * (rand(k + 54) - 0.5)) / 6 - 0.5)", oz="d * 0.5 - sz_ * (0.2 + 0.5 * rand(k + 55))", yaw_="360 * rand(k + 56)", sd="1000 * (k + 9)")
-ROUND = lambda a, r: [f"(w / 2 * ({r}) * (({a}) < 0 ? -1 : 1) * pow(abs(sin({a})), 0.85))", f"(0.18 * d + ({r}) * (abs({a}) < 90 ? 0.32 * d : -0.68 * d) * pow(abs(cos({a})), 0.85))"]  # (x, z)
-
-
-def eased_rim(a):
-    """How high the rock's edge stands at the angle a from the front: it dies away into the hill behind."""
-    t = f"clamp((116 - abs({a})) / 50, 0, 1)"
-    return f"(0.90 * h * {t} * {t} * (3 - 2 * {t}) * (1 + 0.04 * sin(3 * ({a}) + 360 * rand(3))))"
-
-
-CRACK = lambda e, C: f"(128 * (2 * ({e}) / {C} - 1) + (({e}) > 0.5 && ({e}) < {C} - 0.5 ? 130 / {C} * (rand(({e}) * 13 + 20) - 0.5) : 0))"  # the angle of crack e
-BED = lambda l, S: f"(({l}) < 0.5 ? -0.04 : ({l}) > {S} - 0.5 ? 1 : (({l}) + 0.7 * (rand(({l}) * 7 + 60) - 0.5)) / {S})"  # the share of the height at which bed l ends
-OUT = lambda c, s, S: f"(1 - 0.13 * ({s}) / {S} - (0.07 + 0.21 * sharp) * (({s}) > {S} - 1.5 ? 0.35 : 1) * (0.55 * rand(({c}) * 31 + ({s}) * 7 + 100) + 0.2 * rand(({c}) * 11 + 400) + 0.25 * rand(({s}) * 17 + 500)))"  # how far out the block in column c and bed s stands
-
-
-def crag(C, S, lv):
-    """One closed face of blocks: every bed and every column stands at its own depth, and what lies between two of them is a ledge or the side of a crack."""
-    let, points = dict(qa=f"i % (2 * {C} - 1)", qb=f"floor(i / (2 * {C} - 1))"), []
-    for k, (da, db) in enumerate(((0, 0), (0, 1), (1, 1), (1, 0))):
-        let |= {f"a{k}": f"qa + {da}", f"b{k}": f"qb + {db}", f"c{k}": f"floor(a{k} / 2)", f"s{k}": f"min(floor(b{k} / 2), {S} - 1)", f"g{k}": CRACK(f"(c{k} + a{k} % 2)", C) + f" + (a{k} % 2 ? -0.7 : 0.7)",  # a crack is a hand wide
-                
-                f"r{k}": f"b{k} > 2 * {S} - 0.5 ? 0.6 : {OUT(f'c{k}', f's{k}', S)} + 0.04 * (rand(a{k} * 9 + b{k} * 41 + 700) - 0.5)", f"y{k}": f"max({eased_rim(f'g{k}')}, 0.05 * h) * {BED(f'min(s{k} + b{k} % 2 + (b{k} > 2 * {S} - 0.5 ? 1 : 0), {S})', S)} + 0.02 * h * (rand(floor((a{k} + 1) / 2) * 5 + floor((b{k} + 1) / 2) * 23 + 900) - 0.5) + (b{k} % 2 ? -0.008 : 0.008) * h - 0.02"}
-        x, z = ROUND(f"g{k}", f"r{k}")
-        points.append([x, f"y{k}", z])
-    return sheet(0.003, points, [0, 0, 0], "rock", lv, let=let, count=f"(2 * {C} - 1) * 2 * {S}", joined=True)
-
-
-def on_hill(a, q):
-    """A point of the turf: q from the top (0) to its edge (1), which lies on the rock in front and on the ground behind."""
-    rim = f"({eased_rim(a)})"
-    return [ROUND(a, f"({q}) * (1 - 0.24 * min(1, {rim} / (0.15 * h)))")[0], f"({rim} + (0.98 * h - {rim}) * (0.5 + 0.5 * cos(180 * clamp((({q}) - 0.04) / 0.96, 0, 1))) + (({q}) > 0.99 ? -0.05 - {rim} * ({rim} < 0.35 * h ? 1 : 0.1) : 0.05 * ({q}) * min(1, {rim} / (0.5 * h))))", ROUND(a, f"({q}) * (1 - 0.24 * min(1, {rim} / (0.15 * h)))")[1]]
-
-
-def turf(A, rows, lv):
-    let, points, share = dict(qa=f"i % {A}", qb=f"floor(i / {A})"), [], lambda b: " : ".join(f"({b}) < {k + 0.5} ? {q}" for k, q in enumerate(rows[:-1])) + f" : {rows[-1]}"
-    for k, (da, db) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
-        let |= {f"g{k}": f"360 * (qa + {da}) / {A} - 180", f"q{k}": share(f"qb + {db}")}
-        points.append(on_hill(f"g{k}", f"q{k}"))
-    return sheet(0.004, points, [0, 0, 0], ["grass", "earth"], lv, let=let, count=A * (len(rows) - 1), joined=True, pick=f"grass < 0.2 || qb > {len(rows) - 2.5} && abs(g0 + {180 / A}) < 125 ? 1 : 0")  # a lip of bare earth over the rock
-
-
-cliff_piece = recipe("cliff_piece", "Cliff", M + "crag of 3 to 20 m in beds of 0.5 to 1.5 m with fractures every 1 to 3 m, top with soil and grass, blocks of 30 cm to 1.50 m fallen at the foot; hill behind that runs out into the terrain", ["w", "h", "d"],
-    [W(6.5, 2.5, 20), H(4.6, 1.5, 16), length("d", "Profundidade com a encosta", "Depth with its hill", 8, 2.5, 20, "z"), count("masses", "Fendas", "Cracks", 4, 2, 4), ratio("sharp", "Relevo da face", "Relief of the face", 0.6), switch("scree", "Pedras caídas", "Scree", True), GRASS(0.6), ROCK("rock_brown"), EARTH("clay_brown", "Terra", "Earth"), BLADE()],
-    [crag("cols", "beds_", MID), crag("7", "2", FAR), stone("rock", MID, "scree ? 6 : 0", SCREE, 5, 2), box("1.6 * sx_", "1.35 * sy_", "1.6 * sz_", ["ox", -0.05, "oz"], "rock", FAR, let=dict(k="i", **SCREE), count="scree ? 6 : 0", turn=[180, "yaw_", 0], taper=0.7, hide="top"), turf(22, (TIP, 0.22, 0.42, 0.6, 0.78, 0.93, 1), MID), turf(14, (TIP, 0.45, 0.93, 1), FAR),
-     *[rising(p, "leaf", many, dict(ga="i < n / 2 ? 230 * (rand(i * 5 + 71) - 0.5) : 360 * rand(i * 5 + 71) - 180", gq="i < n / 2 ? 0.93 : 0.2 + 0.7 * rand(i * 5 + 72)", gl="(0.2 + 0.2 * rand(i * 5 + 73)) * clamp(0.5 + 0.12 * h, 0.7, 1.6)"), [on_hill("ga", "gq")[0], on_hill("ga", "gq")[1] + " - 0.03", on_hill("ga", "gq")[2]], "4 + 20 * rand(i * 5 + 74)", "360 * rand(i * 5 + 75)", "gl * 1.15", "gl", lv) for p, many, lv in (("arching", "round(grass * 44)", MID), ("tuft", "round(grass * 26)", NEAR), ("arching", "round(grass * 10)", FAR))],
-     # and what has taken root on the ledges
-     rising("arching", "leaf", "round(grass * 22)", dict(c_="floor(cols * (0.12 + 0.76 * rand(i * 5 + 81)))", s_="floor((beds_ - 1) * 0.999 * rand(i * 5 + 82))", ga=CRACK("(c_ + 0.2 + 0.6 * rand(i * 5 + 83))", "cols"), gr=f"{OUT('c_', 's_', 'beds_')} - 0.025", gl="(0.14 + 0.16 * rand(i * 5 + 84)) * clamp(0.5 + 0.12 * h, 0.7, 1.6)"), [ROUND("ga", "gr")[0], f"{eased_rim('ga')} * {BED('(s_ + 1)', 'beds_')} - 0.05", ROUND("ga", "gr")[1]], "20 + 25 * rand(i * 5 + 85)", "ga + 60 * (rand(i * 5 + 86) - 0.5)", "gl * 1.2", "gl", MID, when=f"{OUT('c_', 's_', 'beds_')} > {OUT('c_', '(s_ + 1)', 'beds_')} + 0.03")],
-    dict(cols="2 * masses + 3", beds_="clamp(round(h / 0.95), 3, 5)"),
-    over="0.8 + 0.1 * h", loose=True, below="0.15 * h + 0.1", facts=[fact("drop", "Queda", "Drop", "round(h * 9) / 10", "m")], anchors=[anchor("view", "stand", [0, "h * 0.97", "0.18 * d"], 0)])
+# ------------------------------------------------------------------ a crag that stands free: great blocks behind, lower ones before them, as they broke off
+SCREE = dict(sx_="(0.04 + 0.05 * rand(k + 51)) * min(w, 1.6 * h)", sz_="sx_ * (0.7 + 0.4 * rand(k + 52))", sy_="sx_ * (0.7 + 0.3 * rand(k + 53))", oy="sy_ * 0.42", ox="(w - 2 * sx_) * ((k + 0.5 + 0.8 * (rand(k + 54) - 0.5)) / 6 - 0.5)", oz="d * 0.5 - sz_ * (0.2 + 0.5 * rand(k + 55))", yaw_="360 * rand(k + 56)", sd="1000 * (k + 40)")
+TALL = dict(px="w * ((k + 0.5) / tall_ - 0.5)", mid="1 - abs(2 * (k + 0.5) / tall_ - 1)", sx_="w / tall_ * (0.60 + 0.10 * rand(k + 1)) * (tall_ > 1 ? 1 : 0.82)", sz_="d * (0.36 + 0.06 * rand(k + 2))", top_="k == best_ ? h : h * (0.62 + 0.26 * mid + 0.12 * rand(k + 3))", ox="clamp(px, sx_ - w / 2, w / 2 - sx_)", oz="-d / 2 + sz_ + 0.04 * d * rand(k + 4)", yaw_="180 * (k % 2) + 10 * (rand(k + 5) - 0.5)", sd="1000 * (k + 1)")
+LOW_ = dict(sx_="w / low_ * (0.50 + 0.12 * rand(k + 11))", sz_="d * (0.22 + 0.07 * rand(k + 12))", top_="h * (0.26 + 0.26 * rand(k + 13))", ox="clamp(w * ((k + 0.5) / low_ - 0.5), sx_ - w / 2, w / 2 - sx_)", oz="d / 2 - sz_ - 0.06 * d * rand(k + 14)", yaw_="180 * (k % 2) + 16 * (rand(k + 15) - 0.5)", sd="1000 * (k + 20)")
+CUTS = "bed == 0 ? 0 : bed == 1 ? 1 : floor(rand(sd + 91) * 3)"
+cliff_piece = recipe("cliff_piece", "Cliff", M + "crag of 3 to 20 m, blocks of 2 to 6 m that broke along the fractures of the rock, grass on the ledges, scree at the foot; forms measured on " + source_of("rock_layered", "rock_block", "rock_split"), ["w", "h", "d"],
+    [W(5, 2.4, 16), H(4, 1.5, 14), D(3.4, 1.8, 12, "Profundidade", "Depth"), choice("bed", "Rocha", "Rock form", "layered", ("layered", "Em camadas", "Layered"), ("block", "Em blocos", "Blocks"), ("mixed", "Misturada", "Mixed")), switch("scree", "Pedras no pé", "Scree at the foot", True), MOSS(0.35), GRASS(0.6), ROCK("rock_brown"), BLADE("leaf_fresh")],
+    [true_stones("rock", "tall_", TALL, ("rock_layered", "rock_block", "rock_split"), CUTS, moss="moss", use=(0, 1, 3)), true_stones("rock", "low_", LOW_, ("rock_layered", "rock_block", "rock_wedge"), CUTS, moss="moss", use=(2, 2, 3)),
+     true_stones("rock", "scree ? 6 : 0", SCREE, FORMS[1:4], "floor(rand(sd + 91) * 3)", (2, 3, 3), MID),
+     rooted("arching", "leaf", "tall_", TALL, ("rock_layered", "rock_block", "rock_split"), CUTS, "round(grass * 9)", "0.34 * clamp(0.5 + 0.1 * h, 0.6, 1.6)", ALL, wide=1.2, high=(0.3, 1.0), places=14), rooted("arching", "leaf", "low_", LOW_, ("rock_layered", "rock_block", "rock_wedge"), CUTS, "round(grass * 5)", "0.3 * clamp(0.5 + 0.1 * h, 0.6, 1.6)", MID, wide=1.2, high=(0.3, 1.0), seed=60),
+     fringe("3 * round(16 * grass)", {}, "w * 0.5", "d * 0.5", "clamp(0.1 * h, 0.14, 0.5)", MID, spread="0.2")],
+    dict(tall_="clamp(round(w / ((bed == 1 ? 1.25 : 0.8) * h)), 1, 3)", low_="tall_ + 1", best_="floor(rand(7) * tall_)"), over="0.4 + 0.08 * max(w, d)", loose=True, below="0.12 * h + 0.05", facts=[fact("mass", "Peso, cerca de", "Weight, about", "round(w * h * d * 0.45 * 2.5)", "t")])
 
 # ------------------------------------------------------------------ stepping stones
 STEP = dict(sd="50 * (i + 2)", pz="-d / 2 + d * (i + 0.5) / ns", px="bend_ * sin(360 * (i + 0.5) / ns * 0.75 + 40) + 0.05 * (rand(sd + 41) - 0.5)")
@@ -331,7 +311,7 @@ pond = recipe("pond", "Garden pond", M + "small pond 40 to 90 cm deep (60 cm or 
     [upright(ring_(KP, "stone_ * 0.55"), 0.03, [0, -0.012, 0], "clay_dark", MID, holes=[ring_(KP)]),
      *[sheet(0.02, [["x1_", "y1_", "z1_"], ["x0_", "y1_", "z0_"], ["x0_ * s1_ / s0_", "y0_", "z0_ * s1_ / s0_"], ["x1_ * s1_ / s0_", "y0_", "z1_ * s1_ / s0_"]], [0, 0, 0], "clay_dark", MID, let=dict(ta=f"360 * i / {KP}", tb=f"360 * (i + 1) / {KP}", s0_=str(s0), s1_=str(s1), x0_=f"{EDGE('ta')[0]} * s0_", z0_=f"0 - {EDGE('ta')[1]} * s0_", x1_=f"{EDGE('tb')[0]} * s0_", z1_=f"0 - {EDGE('tb')[1]} * s0_", y1_=y1, y0_=y0), count=KP, joined=True) for s0, s1, y1, y0 in ((1.001, 0.86, "0.01", "-deep * 0.45"), (0.86, 0.6, "-deep * 0.45", "-deep"))],
      upright([[f"{x} * 0.62", f"{y} * 0.62"] for x, y in ring_(KP)], 0.02, [0, "-deep - 0.015", 0], "clay_dark", MID), upright(ring_(KP, "-0.004"), 0.004, [0, "-0.07 - 0.004", 0], "water", MID), upright(ring_(12), 0.02, [0, "-0.3 * deep", 0], "clay_dark", FAR), upright(ring_(12), 0.004, [0, "-0.074", 0], "water", FAR),
-     stone("rock", MID, "kerbs > 16 ? 0 : kerbs", KERBS, 6, 3, low=-50), stone("rock", MID, "kerbs > 16 ? kerbs : 0", KERBS, 5, 3, low=-50), on_stone("clump", "moss_rock", "kerbs", KERBS, "min(round(3 * moss), kerbs > 16 ? 1 : 3)", "0.4 * stone_", (45, 90), MID, tilt=10), upright(ring_(12, "stone_ * 0.55"), "stone_ * 0.3", [0, 0, 0], "rock", FAR, holes=[ring_(12, "-0.05 * stone_")]),
+     true_stones("rock", "kerbs", KERBS, FORMS[:4], "floor(rand(sd + 91) * 4)", (2, 3, 3), MID, moss="moss"), upright(ring_(12, "stone_ * 0.55"), "stone_ * 0.3", [0, 0, 0], "rock", FAR, holes=[ring_(12, "-0.05 * stone_")]),
      flagstone(6, "ps", "ps * 0.7", "ps * 0.5", ["0.5 * a * gt * sin(ga)", "tk * 0.4 - deep", "0.5 * b * gt * cos(ga)"], STONES, NEAR, 26, dict(OVER(5), sd="40 * i + 60000", ps="0.05 + 0.08 * rand(sd + 33)"), soft=None, pick="i"),
      card_("lily_pad", "leaf_fresh", "pr * 2", "pr * 2", "npads", {}, ["qx + pr * sin(ya)", "-0.0655 + 0.0006 * (i % 4)", "qz + pr * cos(ya)"], [-90, "ya", 0], ALL, more=dict(gc="i % 3", ga="rand(gc + 81) * 80 + 130 * gc + 60", pr="min(0.2, 0.13 * min(a, b)) * (0.6 + 0.7 * rand(i + 82))", ya="360 * rand(i + 83)", gp="floor(i / 3)", gt_="ga + 21 * (gp % 3 - 1) + 6 * (rand(i + 84) - 0.5)", gr_="0.6 + 0.19 * (floor(gp / 3) - 1) + 0.04 * (rand(i + 85) - 0.5)", qx=f"{EDGE('gt_')[0]} * gr_", qz=f"0 - {EDGE('gt_')[1]} * gr_")),
      card_("petal", "flower", "0.055", "0.1", "pads > 0 ? 3 * 14 : 0", {}, [f"{EDGE('ga')[0]} * 0.6 + 0.02 * sin(fa)", "-0.06", f"0 - {EDGE('ga')[1]} * 0.6 + 0.02 * cos(fa)"], ["q_ < 8 ? -52 : -22", "fa + 180", 0], MID, more=dict(gc="floor(i / 14)", q_="i % 14", ga="rand(gc + 81) * 80 + 130 * gc + 60", fa="q_ * 45 + (q_ < 8 ? 0 : 20)")), ball(0.016, [f"{EDGE('ga')[0]} * 0.6", "-0.03", f"0 - {EDGE('ga')[1]} * 0.6"], "flower_heart", NEAR, let=dict(ga="rand(i + 81) * 80 + 130 * i + 60"), count="pads > 0 ? 3 : 0"),
@@ -340,7 +320,8 @@ pond = recipe("pond", "Garden pond", M + "small pond 40 to 90 cm deep (60 cm or 
     cut=dict(w="2 * a", d="2 * b"), below="deep + 0.03", over="0.25 + stone_ * 0.5 + 0.05 * max(w, d) + 1.1 * step(0.01, rushes)", loose=True, fixed="y", facts=[fact("volume", "Água, cerca de", "Water, about", "round(pi * a * b * deep * 0.6 * 1000 / 100) * 100", "l")], anchors=[anchor("edge", "stand", [0, 0, "d / 2 + 0.4"], 180)])
 
 # ------------------------------------------------------------------ a waterfall: ledges of rock, sheets of water that run, a basin
-TIER = dict(tj="floor(k / 3)", side="k % 3 - 1", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", top_="side == 0 ? 1.1 * yl : yl + h * (0.10 + 0.12 * rand(k + 11)) * (1 + side * 0.3)", sx_="side == 0 ? fw * 0.62 : (w / 2 - fw * 0.44) * 0.66", sz_="side == 0 ? d * 0.19 : d * (0.24 + 0.05 * rand(k + 12))", oy="top_ * 0.42", sy_="top_ * 0.72", ox="side == 0 ? 0 : side * (w / 2 - sx_ * 0.92)", oz="side == 0 ? zl + 0.04 - sz_ * 1.03 : zl - sz_ * 0.45 + 0.05 * d * rand(k + 13)", yaw_="20 * (rand(k + 14) - 0.5)", sd="1000 * (k + 1)")
+TIER = dict(tj="floor(k / 3)", side="k % 3 - 1", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", top_="side == 0 ? 1.1 * yl : yl + h * (0.10 + 0.12 * rand(k + 11)) * (1 + side * 0.3)", sx_="side == 0 ? fw * 0.62 : (w / 2 - fw * 0.44) * 0.66", sz_="side == 0 ? d * 0.19 : d * (0.24 + 0.05 * rand(k + 12))", oy="side == 0 ? 0.40 * yl : top_ * 0.42", sy_="side == 0 ? 0.58 * yl : top_ * 0.6", ox="side == 0 ? 0 : side * (w / 2 - sx_ * 0.92)", oz="side == 0 ? zl + 0.04 - sz_ * 1.03 : zl - sz_ * 0.45 + 0.05 * d * rand(k + 13)", yaw_="20 * (rand(k + 14) - 0.5)", sd="1000 * (k + 1)")
+WALL = "side == 0 ? 0 : floor(rand(sd + 91) * 3)"
 BASIN = dict(tk_="-8 + 196 * k / 5", sx_="min(w, d) * 0.135 * (0.9 + 0.5 * rand(k + 31))", sz_="sx_ * (0.75 + 0.3 * rand(k + 32))", sy_="min(sx_ * (0.65 + 0.3 * rand(k + 33)), 0.3 * h)", oy="sy_ * 0.42", ox="(w / 2 - sx_ * 0.9) * cos(tk_)", oz="zp + (d / 2 - zp - sz_ * 0.9) * sin(tk_)", yaw_="tk_ + 90", sd="1000 * (k + 20)")
 SIDE = {"kt": "floor(k / 2) * 3 + (k % 2) * 2", **{a: re.sub(r"\bk\b", "kt", b) for a, b in TIER.items()}}
 JET = dict(tj="floor(i / 10)", cj="i % 10", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", yn="tj + 1 < tiers ? h * (0.86 - 0.62 * (tj + 1) / tiers) : wl", hw="fw * (0.007 + 0.022 * pow(rand(i + 45), 2))")
@@ -351,7 +332,7 @@ STREAK = dict(tj="floor(i / (rows_ * 5))", cj="i % 5", rj="floor((i % (rows_ * 5
 BOWL = [[f"0 - (w / 2 - bs) * {cos(pi * k / 10):.4f}", f"0 - (zp + (d / 2 - zp - bs) * {sin(pi * k / 10):.4f})"] for k in range(11)]
 waterfall = recipe("waterfall", "Waterfall", M + "garden cascade of 1 to 4 m and waterfall of 3 to 12 m; sheet of water of 5 to 20 mm, steps of 60 cm to 2 m, basin of 30 to 60 cm at the foot", ["w", "h", "d"],
     [W(3.8, 1.6, 12), H(2.7, 1, 10), D(3.6, 1.8, 10, "Profundidade", "Depth"), count("tiers", "Quedas", "Falls", 2, 1, 3), ratio("flow", "Largura da água", "Width of the water", 0.5), MOSS(0.45), ratio("ferns", "Plantas", "Plants", 0.6), ROCK("rock_dark"), WATER("water_clear")],
-    [stone("rock", MID, "3 * tiers", TIER, 6, 4, sharp="0.34", rough="0.06"), stone("rock", FAR, "3 * tiers", TIER, 4, 2, sharp="0.34", rough="0"), stone("rock", MID, 6, BASIN, 5, 3), stone("rock", FAR, 6, BASIN, 4, 1, rough="0"),
+    [true_stones("rock", "3 * tiers", TIER, FORMS[1:4], WALL, (1, 2, 3), moss="moss"), true_stones("rock", "6", BASIN, FORMS[:4], "floor(rand(sd + 91) * 4)", (2, 3, 3), MID, moss="moss"),
      upright(BOWL, "wl - 0.01", [0, 0, 0], "rock", ALL), upright(BOWL, 0.006, [0, "wl - 0.004", 0], "water", ALL),
      # over the ledge and down in one bend: a broad sheet and two veils before it; then what breaks white, and the froth where it lands
      *[part("tube", m, lv, at, points=[[f"0 - ({x})", y] for x, y in line][::-1], path=[[0, "yl + 0.016", "0 - d * 0.1"], [0, "yl + 0.012", 0.09], [0, "yn - 0.03", 0.15]], let=let, count=n, bend="min(0.07, 0.2 * (yl - yn))")
@@ -362,7 +343,7 @@ waterfall = recipe("waterfall", "Waterfall", M + "garden cascade of 1 to 4 m and
      prism(0.004, [[0, "0 - sl_ * 0.96"], ["sw_ * 0.5", "0 - sl_ * 0.6"], ["sw_ * 0.4", "0 - sl_ * 0.2"], [0, 0], ["0 - sw_ * 0.4", "0 - sl_ * 0.3"], ["0 - sw_ * 0.5", "0 - sl_ * 0.7"]], ["xs", "yt_", "zs"], "water_white", NEAR, let=STREAK, count="tiers * rows_ * 5", turn=[-2, 0, 0], moves="flow"),
      card_("foam_run", "foam_white", "fw * (i + 1 < tiers ? 0.9 : 1.2)", "run_", "tiers", {}, [0, "yn + (i + 1 < tiers ? 0.02 : 0.012)", "zl + 0.1 + run_"], [-90, 0, 0], ALL, more={**JET, "tj": "i", "run_": "i + 1 < tiers ? min(0.45, 0.24 * d / tiers) : 0.62 * (d / 2 - zp)"}),
      card_("foam_patch", "foam_white", "ps", "ps", 4, {}, ["(i % 2 ? 1 : -1) * fw * (0.25 + 0.25 * rand(i + 71)) + ps / 2 * sin(ya)", "wl + 0.016 + 0.002 * i", "zp + (d / 2 - zp) * (0.42 + 0.1 * i) + ps / 2 * cos(ya)"], [-90, "ya", 0], MID, more=dict(ps="fw * (0.45 + 0.25 * rand(i + 72))", ya="360 * rand(i + 73)")),
-     *[grown(p, "leaf_fresh", "2 * tiers", SIDE, f"round(ferns * {each})", long, (52, 86), lv, seed=q, sharp="0.34", wide=wide) for p, each, long, lv, q, wide in (("arching", 4, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", ALL, 0, 1.2), ("fern_3", 3, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", MID, 40, 0.42))], on_face("clump", "moss_rock", "2 * tiers", SIDE, "round(6 * moss)", "min(0.6, 0.1 * min(w, 1.6 * h))", MID, 6, 4, sharp="0.34", rough="0.06"),
+     *[rooted(p, "leaf_fresh", "3 * tiers", TIER, FORMS[1:4], WALL, f"round(ferns * {each})", long, lv, wide=wide, seed=q, when="side != 0") for p, each, long, lv, wide, q in (("arching", 5, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", ALL, 1.2, 0), ("fern_3", 3, "0.32 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", MID, 0.42, 40))],
      fringe("3 * round(ferns * 5)", {}, "w * 0.5", "d * 0.5", "0.22", MID, m="leaf_hedge", spread="0.12")],
     dict(fw="w * (0.22 + 0.26 * flow)", wl="0.09 + 0.02 * min(w, d)", bs="min(w, d) * 0.07", zp="-d / 2 + d * (0.24 + 0.42 * (tiers - 1) / tiers)", rows_="clamp(round(h / tiers / 0.45), 2, tiers == 1 ? 8 : tiers == 2 ? 5 : 2)"),
     moving=[dict(id="flow", name=two("Água", "Water"), kind="slide", axis=[0, -1, 0], at=[0, 0, 0], each="tiers", open="(i + 1 < tiers ? 0.62 * h / tiers : h * (0.86 - 0.62 * i / tiers) - wl) / rows_", seconds=0.35, loop=True, say=dict(pt=["Correr", "Parar"], en=["Run", "Stop"]))], over="0.3 + 0.21 * max(w, max(d, h)) + 0.1 * tiers * h", loose=True, below="0.2 * h + 0.1", facts=[fact("falls", "Quedas", "Falls", "tiers"), fact("drop", "Altura da maior queda", "Highest fall", "0.62 * h / tiers + (tiers == 1 ? 0.24 * h : 0)", "m")], anchors=[anchor("basin", "water", [0, "wl", "d * 0.3"], 180)])
@@ -398,7 +379,7 @@ stream_bed = recipe("stream_bed", "Stream bed", M + "stream 60 cm to 3 m wide wi
     [W(2.8, 1.2, 8, pt="Largura com as margens", en="Width with its banks"), D(5, 2, 16), length("wet_w", "Largura da água", "Width of the water", 1.2, 0.4, 4, step=0.05), length("deep", "Profundidade do leito", "Depth of the bed", 0.4, 0.2, 1), ratio("bend", "Curvas", "Bends", 0.6), length("size", "Tamanho das pedras", "Stone size", 0.36, 0.15, 0.8), GRASS(0.6), ROCK("rock_grey"), SAND("dune_grey"), WATER("water_clear")],
     [bed(10, MID), bed(4, FAR), box("w", "deep * 1.1", 0.03, [0, "-deep * 1.1 - 0.004", "(i == 0 ? -1 : 1) * (d / 2 + 0.016)"], "clay_brown", ALL, count=2, hide="bottom"),
      *[sheet(0.004, [WATER_AT(-1, "za"), WATER_AT(-1, "zb"), WATER_AT(1, "zb"), WATER_AT(1, "za")][::-1], [0, 0, 0], "water", lv, let=dict(za=f"-d / 2 + d * i / {r}", zb=f"-d / 2 + d * (i + 1) / {r}"), count=r, joined=True) for r, lv in ((10, MID), (4, FAR))],
-     stone("rock", MID, "num", BANKS, 5, 3), stone("rock", FAR, "num", BANKS, 4, 1, rough="0"),
+     true_stones("rock", "num", BANKS, FORMS[:4], "floor(rand(sd + 91) * 4)", (2, 3, 3), MID),
      *[flagstone(6, "ps", "ps * 0.72", "ps * 0.5", ["px", "0 - deep * (abs(pq) > 0.8 ? 0.55 - 0.1 * (abs(pq) - 0.8) : 0.94 - 0.42 * pow(abs(pq), 1.5)) + tk * 0.3", "pz"], TONES, lv, many, dict(sd=f"40 * i + {s}", pz="d * 0.97 * ((i + rand(sd + 31)) / n - 0.5)", pq="2.5 * (rand(sd + 32) - 0.5)", px=f"{MEANDER('pz')} + pq * {WET('pz', 1)}", ps="(0.03 + 0.06 * rand(sd + 33)) * (0.7 + 0.8 * size)"), soft=soft, tilt="24", pick="floor(rand(sd + 34) * 3.99)") for lv, many, s, soft in ((MID, 17, 50000, None), (NEAR, 56, 80000, 0.4))],
      # white water behind the stones and in the narrows, carried along
      card_("foam_run", "water_foam", "fw_", "fl_", "num", {}, ["fx + fl_ * sin(way_)", "wl + 0.012 + 0.0008 * (i % 5)", "fz + fl_ * cos(way_)"], [-90, "way_", 0], ALL, moves="flow", when=f"reach_ > 0.35 * sx_ && abs(fx - ox) + 0.5 * fw_ < 0.9 * sx_ && fz + fl_ < d / 2 - 0.24 && abs(fx + fl_ * sin(way_) - {MEANDER('(fz + fl_)')}) + 0.4 * fw_ < 0.5 * wet",
@@ -478,12 +459,13 @@ def far_limb(at, thin, own, many, m="root_m"):
     return tube(thin("0.6"), [at("0"), at("0.5"), at("1")], [0, 0, 0], m, FAR, let={"r_": "i", **own}, count=many)
 
 
-driftwood = recipe("driftwood", "Driftwood", M + "trunk with its root carried by the river or the sea, of 80 cm to 6 m, 12 to 60 cm thick, without bark, silver-grey, cracks along the grain, roots of 2 to 12 cm broken to a blunt end, half buried", ["l", "h", "d"],
-    [length("l", "Comprimento", "Length", 2.6, 0.7, 6, "x"), H(1, 0.25, 2.4), D(1.4, 0.4, 3, "Largura", "Width"), length("thick", "Grossura do tronco", "Thickness of the trunk", 0.34, 0.08, 0.7), count("arms", "Galhos quebrados", "Broken limbs", 2, 0, 6), switch("roots", "Raízes", "Roots", True), ratio("lift", "Ponta erguida", "Raised end", 0), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood"), only("roots", stuff("root_m", "Madeira das raízes", "Wood of the roots", "drift_root", "bark wood"))],
-    [trunk(20, RINGS, NEAR), trunk(10, RINGS[:2] + RINGS[3:], [1, 1]), splits(20, 6),
+driftwood = recipe("driftwood", "Driftwood", M + "trunk with its root carried by the river or the sea, of 80 cm to 6 m, 12 to 60 cm thick, without bark, silver-grey, cracks along the grain, roots of 2 to 12 cm broken to a blunt end, half buried; the forked trunk measured on " + source_of("trunk_dry"), ["l", "form == 0 ? 0.26 * l * stout_ : h", "form == 0 ? 0.27 * l * stout_ : d"],
+    [length("l", "Comprimento", "Length", 2.6, 0.7, 6, "x"), choice("form", "Forma", "Form", "forked", ("forked", "Tronco com galhos", "Forked trunk"), ("rooted", "Com raízes", "With its roots")), only("form == 1", H(1, 0.25, 2.4)), only("form == 1", D(1.4, 0.4, 3, "Largura", "Width")), length("thick", "Grossura do tronco", "Thickness of the trunk", 0.34, 0.08, 0.7), only("form == 1", count("arms", "Galhos quebrados", "Broken limbs", 2, 0, 6)), only("form == 1", switch("roots", "Raízes", "Roots", True)), only("form == 1", ratio("lift", "Ponta erguida", "Raised end", 0)), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood"), only("form == 1 && roots", stuff("root_m", "Madeira das raízes", "Wood of the roots", "drift_root", "bark wood"))],
+    [on("form == 1", [trunk(20, RINGS, NEAR), trunk(10, RINGS[:2] + RINGS[3:], [1, 1]), splits(20, 6),
      *[[limb(ROOT_AT, THIN, ROOT, "roots ? 11 : 0", a, lv), limb(FORK_AT, FORK_R, FORK, f"roots ? {f} : 0", b, lv), limb(LIMB_AT, LIMB_R, LIMB, "arms", c, lv, "bark")] for a, b, c, f, lv in ((5, 3, 4, 8, NEAR), (3, 2, 2, 5, [1, 1]))],
-     wood(*AXIS("ta"), *AXIS("tb"), f"0.92 * {RAD('ta')}", f"0.92 * {RAD('tb')}", "bark", FAR, 3, dict(ta="i / 3", tb="(i + 1) / 3"), lap=0.1), far_limb(ROOT_AT, THIN, ROOT, "roots ? 11 : 0"), far_limb(LIMB_AT, LIMB_R, LIMB, "arms", "bark")],
-    dict(thk="min(thick, min(0.55 * h, 0.3 * l))", l_="max(0.3, l - (roots ? 1.1 : 0.1) * thk)", shift_="roots ? 0.55 * thk : 0"), over="0.15 + 0.9 * thk", loose=True, below="0.05 + 0.75 * thk", anchors=[anchor("seat", "sit", ["0", "thk * 0.65", 0], when="thk > 0.4")])
+     wood(*AXIS("ta"), *AXIS("tb"), f"0.92 * {RAD('ta')}", f"0.92 * {RAD('tb')}", "bark", FAR, 3, dict(ta="i / 3", tb="(i + 1) / 3"), lap=0.1), far_limb(ROOT_AT, THIN, ROOT, "roots ? 11 : 0"), far_limb(LIMB_AT, LIMB_R, LIMB, "arms", "bark")]),
+     rock("trunk_dry", "bark", 1, {}, ("l / 2", "0.26 * l * stout_", "0.133 * l * stout_"), [0, "-0.057 * l * stout_", 0], [0, 0, -9.5], when="form == 0")],
+    dict(stout_="clamp(thick / (0.13 * l), 0.6, 1.5)", thk="min(thick, min(0.55 * h, 0.3 * l))", l_="max(0.3, l - (roots ? 1.1 : 0.1) * thk)", shift_="roots ? 0.55 * thk : 0"), over="0.15 + 0.9 * thk", loose=True, below="0.05 + 0.75 * thk", anchors=[anchor("seat", "sit", ["0", "thk * 0.65", 0], when="thk > 0.4")])
 
 # ------------------------------------------------------------------ termite mound
 SPIRE = ((1.0, -0.02), (0.88, 0.09), (0.79, 0.24), (0.72, 0.42), (0.64, 0.6), (0.52, 0.77), (0.36, 0.9), (0.17, 0.98), (0, 1))

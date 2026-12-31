@@ -1191,5 +1191,15 @@
    560,
    90
   ]
- }
+ },
+ "rock_split": {"grain": 0.006, "stout": 0.01, "asset": "boulder_01", "turn": 0, "quads": [1150, 300, 90, 28], "reach": 0.05, "shade": 0.8, "pictured": 3},
+ "rock_block": {"grain": 0.006, "stout": 0.01, "asset": "namaqualand_boulder_03", "turn": 0, "quads": [1000, 290, 90, 28], "pictured": 3, "reach": 0.05, "shade": 0.8},
+ "rock_round": {"grain": 0.006, "stout": 0.01, "asset": "namaqualand_boulder_04", "turn": 0, "quads": [1000, 290, 90, 28], "pictured": 3, "reach": 0.05, "shade": 0.8},
+ "rock_flat": {"grain": 0.006, "stout": 0.01, "asset": "namaqualand_boulder_05", "turn": 0, "quads": [950, 280, 90, 28], "pictured": 3, "reach": 0.06, "shade": 0.8},
+ "rock_layered": {"grain": 0.006, "stout": 0.01, "asset": "namaqualand_boulder_06", "turn": 0, "quads": [1000, 290, 90, 28], "pictured": 3, "reach": 0.05, "shade": 0.8},
+ "rock_wedge": {"grain": 0.006, "stout": 0.01, "asset": "rock_07", "turn": 0, "quads": [850, 260, 90, 28], "pictured": 3, "reach": 0.05, "shade": 0.8},
+ "cliff_strata": {"asset": "rock_face_01", "turn": 0, "face": 45, "trim": [0.12, 0.93, 0.04, 0.95], "nets": [[37, 41], [17, 19], [7, 8]]},
+ "cliff_blocks": {"asset": "namaqualand_cliff_01", "turn": 0, "face": 35, "trim": [0.06, 0.82, 0.05, 0.9], "nets": [[41, 37], [19, 17], [8, 7]]},
+ "trunk_dry": {"asset": "dead_tree_trunk_02", "turn": 0, "quads": [1900, 480, 90], "reach": 0.08, "shade": 0.8, "stout": 0.02},
+ "trunk_rotten": {"grain": 0.03, "asset": "dead_tree_trunk", "turn": 0, "quads": [1300, 380, 80], "reach": 0.15, "shade": 0.8, "stout": 0.04, "side": 512, "work": 30000}
 }

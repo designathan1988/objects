@@ -79,7 +79,7 @@ def choices(built, level):
         if n - 2 >= least:
             deep = max([q[3] for q in built["points"] if len(q) > 3] or [0]) if folds else 0
             yield wide * (math.cos(math.pi / n) - math.cos(math.pi / (n - 2))) * (1 + 6 * deep), with_(around=n - 2)
-    if shape == "shell":
+    if shape == "shell" and not (built.get("points") and str(built.get("picture", "")).startswith("carved_")):  # one field of a measured body fits its neighbours point by point: it is never cut
         n, path, steps = int(built["across"]), numbers(built, "path"), 1 if built.get("flat") else int(built.get("steps", 4) or 4)
         m, at, part_of = len(path) // n, lambda r, c: path[r * n + c], 1 if steps == 1 else 0.5
         row = [max(off(at(r - 1, c), at(r, c), at(r + 1, c)) for c in range(n)) for r in range(1, m - 1)]

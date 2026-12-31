@@ -46,7 +46,7 @@ def palm(*, stems="1", trunk, foot=1.35, belly=0, pieces=10, rings=0.16, relief=
 
 def grown(id, en, source, params, made, parts=(), **more):
     own, body = made
-    return recipe(id, en, source, ["w + 2 * abs(tan(lean)) * h", "h", "w"], params, [body, list(parts)], own, **{**dict(over="0.15 + 0.07 * w", loose=True, below=0.06, facts=[TRUNK, SHADE]), **more})
+    return recipe(id, en, source, ["w + 2 * abs(tan(lean)) * h", "h", "w"], params, [body, list(parts)], own, **{**dict(over="0.15 + 0.13 * w", loose=True, below=0.06, facts=[TRUNK, SHADE]), **more})
 
 
 THICK = lambda d, a, b: length("d", "Diâmetro do tronco", "Trunk diameter", d, a, b, step=0.01)

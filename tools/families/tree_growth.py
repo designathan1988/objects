@@ -15,7 +15,7 @@ LAYERS = {
     "plate": ([plate(3), plate(11)], [plate(5, 4, 1, bent=False, size=0.62), plate(17, 4, 1, bent=False, size=0.62)]),
     "full": ([plate(19, 7, 6, size=0.56, lift=34), plate(23, 7, 6, size=0.56, lift=34)], [plate(29, 4, 3, bent=False, size=0.68, lift=34), plate(31, 4, 3, bent=False, size=0.68, lift=34)]),
     "airy": ([plate(37, 5, 2, size=0.56), plate(41, 5, 2, size=0.56)], [plate(43, 3, 1, bent=False, size=0.66), plate(47, 3, 1, bent=False, size=0.66)]),
-    "fringe": ([fringe(53), fringe(59)], [fringe(61, 4, rows=3, wide=0.62), fringe(67, 4, rows=3, wide=0.62)]),
+    "fringe": ([fringe(53), fringe(59)], [fringe(61, 3, rows=3, wide=0.72), fringe(67, 3, rows=3, wide=0.72)]),
     "fir": ([fir_bough(73), fir_bough(79)], [fir_bough(83, 2, 3, bent=False), fir_bough(89, 2, 3, bent=False)]),
     "flat": ([fir_bough(97, 4, 0), fir_bough(101, 4, 0)], [fir_bough(103, 2, 0, bent=False), fir_bough(107, 2, 0, bent=False)])}
 

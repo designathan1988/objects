@@ -1,0 +1,6 @@
+{"materials": [
+ ["straw_ripe", "none", "#c9a255", "foliage", 0.78, 0, "leaf", ["Dourado maduro", "Ripe gold"]],
+ ["fruit_purple", "none", "#3b2440", null, 0.42, 0, "fruit", ["Roxo escuro", "Dark purple"], {"vary": 0.2}],
+ ["gravel_white", "stone", "#cfc9bb", "gravel", 0.95, 0, "ground", ["Brita clara", "Pale gravel"], {"vary": 0.1}],
+ ["gravel_warm", "stone", "#b99f78", "gravel", 0.95, 0, "ground", ["Saibro", "Warm gravel"], {"vary": 0.1}]
+]}

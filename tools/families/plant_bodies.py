@@ -55,9 +55,9 @@ def blade(bend, rows, fold=22):
 NETS = {  # near, medium; from afar the flat card serves
     "pad": (pad(3), pad(5, 4, size=0.66)), "head": (dish(0.40, 2.6, n=7, rim=0.16), dish(0.40, 2.6, n=4, rim=0.16)), "mound": (dish(0.16, 2.0, n=5), dish(0.16, 2.0, n=3)), "cup": (dish(-0.26, 1.5, n=7, sink=0.26, rim=0.12), dish(-0.26, 1.5, n=4, sink=0.26, rim=0.12)),
     "blade": (blade(46, 6), blade(46, 3)), "thin_pad": (pad(31, 5, size=0.64), pad(33, 3, size=0.74)), "loose": (pad(21, 6, size=0.42, deep=0.26), pad(23, 4, size=0.52, deep=0.24)), "field": (pad(25, 11, size=0.30, deep=0.22), pad(27, 6, size=0.38, deep=0.20)), "ear": (sheaf(15, 3, lean=2), sheaf(17, 2, lean=2, bent=False)),
-    "sheaf": (sheaf(7, lean=5), sheaf(9, 2, lean=5, bent=False)), "fan": (sheaf(11, 2, lean=14), sheaf(13, 2, lean=14, bent=False))}
+    "sheaf": (sheaf(7, lean=5), sheaf(9, 2, lean=5, bent=False)), "stand": (sheaf(15, 3, lean=9), sheaf(17, 2, lean=9, bent=False)), "fan": (sheaf(11, 2, lean=14), sheaf(13, 2, lean=14, bent=False))}
 BODY = {"leaf": "blade", "fig_leaf": "blade", "clovers": "pad", "bush": "pad", "bush_fine": "pad", "bush_long": "pad", "clump": "pad", "ivy": "pad", "vine": "pad", "posy": "head", "pompom": "head", "hibiscus": "cup", "daisies": "mound", "daisies_heart": "mound",
-        "arching": "sheaf", "turf": "sheaf", "reed": "sheaf", "tuft": "sheaf", "crown_smallleaf": "fan", "bamboo": "fan", "panicle": "ear", "corn": "fan", "corn_one": "fan", "cane": "fan", "coffee": "fan"}
+        "arching": "sheaf", "wheat": "stand", "rice": "stand", "lavender": "stand", "rose": "head", "turf": "sheaf", "reed": "sheaf", "tuft": "sheaf", "crown_smallleaf": "fan", "bamboo": "fan", "panicle": "ear", "corn": "fan", "corn_one": "fan", "cane": "fan", "coffee": "fan"}
 
 
 fewer = lambda count, share: count if share == 1 else f"ceil(({count}) * {share})"

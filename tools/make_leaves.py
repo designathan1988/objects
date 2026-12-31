@@ -623,6 +623,28 @@ def twigs(name, seed=15):
     p.save()
 
 
+def moss(name, share):
+    """Moss as it creeps over a stone: cushions that join, with a frayed edge. `share`: how much of the stone it covers. The three pictures come from one field, so that more of it holds what less of it held."""
+    from scipy import ndimage as nd
+    n, r = 512, np.random.default_rng(71)
+    field = np.zeros((n, n))
+    for cells, much in ((3, 1.0), (7, 0.8), (17, 0.55), (41, 0.35), (97, 0.34), (230, 0.30)):
+        g = r.normal(size=(cells + 3, cells + 3))
+        at = np.linspace(1, cells + 1, n, endpoint=False)
+        field += much * nd.map_coordinates(g, np.meshgrid(at, at, indexing="ij"), order=3)
+    y, x = np.mgrid[0:n, 0:n] * 2.0 / n - 1
+    field -= 3.0 * np.maximum(0, np.hypot(x, y) - 0.50) + 40 * np.maximum(0, np.hypot(x, y) - 0.80)  # it thins out towards the sides, where a stone falls away
+    field = (field.argsort(axis=None).argsort().reshape(n, n) + 0.5) / n / n
+    a = np.clip((field - (1 - share)) * 9 + 0.5, 0, 1)
+    look = np.asarray(Image.open(os.path.join(OUT, "moss_colour.jpg")).convert("L").resize((n, n)), float) / 255
+    l = lin(look)
+    l = l / l.mean() * (0.72 + 0.5 * np.clip((field - (1 - share)) * 5, 0, 1))  # darker where it is thin
+    l *= 0.5 / l[a > 0.5].mean()
+    g = (srgb(np.clip(l, 0, 1)) * 255).astype(np.uint8)
+    Image.fromarray(np.dstack([g, g, g, (a * 255).astype(np.uint8)]), "RGBA").save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+    print(f"card_{name} covers {(a > 0.5).mean():.2f}")
+
+
 DRAWN = {
     "crown_bough": lambda n: spray(n, 0.072, 0.040),
     "crown_leafy": lambda n: mass(n, 0.066, 0.032, clumps=26, each=15, size=0.095, fan=4.2, seed=5),
@@ -679,6 +701,9 @@ DRAWN = {
     "hibiscus": open_flower,
     "leaf": lambda n: one_leaf(n, "heart", 1, 512, 640),
     "fig_leaf": lambda n: one_leaf(n, "ovate", 1, 512, 768),
+    "moss_1": lambda n: moss(n, 0.17),
+    "moss_2": lambda n: moss(n, 0.31),
+    "moss_3": lambda n: moss(n, 0.45),
     "thorn_row": thorns,
     "agave_saw": saw,
     "agave_margin": margin,

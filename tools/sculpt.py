@@ -5,18 +5,19 @@ One piece of tools/sculpt.json:
   "asset"    folder of the model; "from": its page, its holder and its licence
   "turn"     degrees about y so that it looks along +z, "tip" degrees about x after it (90: what was up looks along +z);  "cut": [low, high] in shares of its height: what is measured
   "axis"     [[share of the height, x, z, tilt] ...]: a line inside the body, from its foot to its crown, and how far the feelers point up (90: straight up) from there
+  "face"     degrees from which an open face, a cliff, is looked at (45: half from above), and "trim" [left, right, low, high]: the shares of it that are measured
   "front"    how much denser the columns stand in front than behind;  "nets": [[columns, rows] ...] for near, medium and far
   "rings"    [[columns, rows] ...] for a fish: its body in rings, its fins in a picture of its side, card_<name>.png
   "each"     [share, share, null]: every body by itself (the bones of a skeleton), but for those with less than this share of the surface; null: all as one. "quads" then says how many triangles;  "skin": bodies with more than this share are covered evenly all the same
   "side"     size of the relief picture
-  "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
+  "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "pictured": 3 where the far net has the relief too, because it serves near for small ones;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
   "floor"    a shell that stands open below: how high its foot is looked at, to close it with a floor of that shape
   "eighth"   1 or -1: a capital made whole from the right or the left half of the face that looks along +z
   "sorts"    [[bodies of the first material], [of the second] ...]: all measured as one, each mesh then of the material of what lies nearest
   "shade"    how much of the darkness in the hollows is kept (1: all)
   "grow"     what is worn over the body: the same body so much stouter (shares of the height)
   "paint"    true: its own colours too, as <name>_colour, _normal and _orm; "tones" and "looks" paint it anew
-  "quads"    [near, medium, far]: how many four-sided meshes. Then the body is covered with even nets that fit together, whatever its limbs, wings and folds, and needs no axis"""
+  "quads"    [near, medium, far]: how many four-sided meshes (a fourth number: for small ones seen from afar). Then the body is covered with even nets that fit together, whatever its limbs, wings and folds, and needs no axis"""
 import json, math, os, sys
 import numpy as np
 
@@ -168,6 +169,27 @@ def feel(m, plan, columns, rows):
     if axis[-1, 3] >= 89:
         grid[-1] = grid[-1].mean(0)
     return grid
+
+
+def face_of(m, plan, columns, rows):
+    """An open face, a cliff: looked at along its own slope, on an even grid. Its sides are straight, so that the next one, seen in a mirror, joins it."""
+    from scipy import ndimage as nd
+    t = math.radians(plan["face"])
+    n, up = np.array([0, math.sin(t), math.cos(t)]), np.array([0, math.cos(t), -math.sin(t)])
+    u0, u1, v0, v1 = plan.get("trim", [0.05, 0.95, 0.03, 0.97])
+    x, y, far = m.vertices[:, 0], m.vertices @ up, (m.vertices @ n).max() + 0.1
+    U, V = np.meshgrid(x.min() + (x.max() - x.min()) * np.linspace(u0, u1, 400), y.min() + (y.max() - y.min()) * np.linspace(v0, v1, 400))
+    start = U.reshape(-1, 1) * [1, 0, 0] + V.reshape(-1, 1) * up + n * far
+    at, ray, _ = m.ray.intersects_location(start, np.tile(-n, (len(start), 1)), multiple_hits=False)
+    high = np.full(len(start), np.nan)
+    high[ray] = at @ n
+    high = high.reshape(U.shape)
+    gap = np.isnan(high)
+    high = high[tuple(nd.distance_transform_edt(gap, return_distances=False, return_indices=True))]
+    high = np.where(nd.binary_dilation(gap, iterations=6), nd.gaussian_filter(high, 5), nd.median_filter(high, 5))
+    r, c = np.meshgrid(np.linspace(0, 399, rows), np.linspace(0, 399, columns), indexing="ij")
+    take = lambda a: nd.map_coordinates(a, [r, c], order=1)
+    return take(U)[..., None] * [1, 0, 0] + take(V)[..., None] * up + take(high)[..., None] * n
 
 
 def smooth_net(grid, wide, high, closed=True, chain=False):
@@ -624,6 +646,9 @@ def side_card(m, uv, name, side=512):
     Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(ROOT, "objects", "textures", f"card_{name}.png"), optimize=True)
 
 
+each_of = lambda plan, k: (plan.get("each") or [None])[min(k, len(plan.get("each") or [None]) - 1)]
+
+
 def nets_of(m, uv, own_pic, plan, name):
     """All of a body: its nets for the three levels, and one picture for the finest of what the nets of the first two leave out."""
     import trimesh
@@ -638,11 +663,11 @@ def nets_of(m, uv, own_pic, plan, name):
         for q in [q for l in levels for q in l]:
             q["sort"] = 0
     for k, many in enumerate(plan.get("quads", [])):
-        v, f = quads_of(w, many, plan, on) if not plan.get("each", [None] * 3)[k] else bone_by_bone(m, many, plan["each"][k], plan)
-        together = plan.get("together", [8, 8, 40])[k]  # fields of fewer meshes than this go as single strips into one chain
+        v, f = quads_of(w, many, plan, on) if not each_of(plan, k) else bone_by_bone(m, many, each_of(plan, k), plan)
+        together = plan.get("together", [8, 8, 40])[min(k, 2)]  # fields of fewer meshes than this go as single strips into one chain
         out = []
         kind = np.zeros(len(f), int)
-        if "_sorts" in plan and plan.get("each", [None] * 3)[k]:
+        if "_sorts" in plan and each_of(plan, k):
             sort_of = {b: n for n, group in enumerate(plan["sorts"]) for b in group}
             kind = np.array([sort_of.get(b, 0) for b in bone_by_bone.which])
         elif "_sorts" in plan:
@@ -677,7 +702,7 @@ def nets_of(m, uv, own_pic, plan, name):
     for q in [q for l in levels for q in l]:  # each field lies down, so that they share a picture well
         if not q.get("strip") and "rings" not in plan and span(q["points"])[1] > span(q["points"])[0]:
             q["points"] = np.rot90(q["points"]).copy()
-    fields = [q for l in levels[:2] for q in l]
+    fields = [q for l in levels[:plan.get("pictured", 2)] for q in l]
 
     def pack(scale):
         x = y = row = 0
@@ -836,8 +861,12 @@ def measure(name):
         json.dump(dict(source=plan.get("from") or json.load(open(os.path.join(KEPT, plan["asset"], "source.json")))["source"], unit=10000, painted=bool(plan.get("paint")), patches=[[dict(across=q["points"].shape[1], points=whole(q["points"]), **({"sort": q["sort"]} if q.get("sort") else {}), **({"laid": whole(q["laid"])} if "laid" in q else {})) for q in l] for l in levels]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
         print(f"{name}: {len(m.faces)} triangles measured; fields {[len(l) for l in levels]}, triangles {[sum(2 * (q['points'].shape[0] - 1) * (q['points'].shape[1] - 1) for q in l) for l in levels]}, {dots:.0f} dots to its height")
         return
-    nets = [feel(m, plan, *n) for n in plan["nets"]]
+    nets = [(face_of if "face" in plan else feel)(m, plan, *n) for n in plan["nets"]]
     off, blind = relief(m, uv, own, nets[0], plan.get("side", 1024), name)
+    if "face" in plan:  # what was trimmed is one high again, and stands in the middle
+        low, tall = nets[0].reshape(-1, 3).min(0), np.ptp(nets[0][..., 1])
+        middle = (low + nets[0].reshape(-1, 3).max(0)) / 2
+        nets = [(g - [middle[0], low[1], middle[2]]) / tall for g in nets]
     os.makedirs(OUT, exist_ok=True)
     json.dump(dict(source=plan.get("from") or json.load(open(os.path.join(KEPT, plan["asset"], "source.json")))["source"], unit=10000, nets=[dict(across=g.shape[1], points=np.round(g * 10000).astype(int).reshape(-1, 3).tolist()) for g in nets]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
     print(f"{name}: {len(m.faces)} triangles measured; nets {[g.shape[:2] for g in nets]}; the net lies {off * 1000:.2f} thousandths of the height off, {blind:.1%} of the picture felt nothing")
