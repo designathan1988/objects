@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Usual sizes: garden shrub 0.50 to 3.00 m high and about as wide, leaves of 2 to 8 cm, branches from the ground up",
  "box": ["w", "h", "d"],
- "over": "0.05 + max(0.7 * big, 0.9 * cs)",
+ "over": "0.08 + max(0.7 * big, 1.1 * cs)",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 4, "step": 0.001, "default": 1.4, "handle": {"axis": "x", "still": "middle"}},
@@ -24,7 +24,7 @@
   {"id": "bo", "is": "min(bole, 0.6 * ht)"},
   {"id": "cr", "is": "w / 2"},
   {"id": "tall", "is": "ht - bo"},
-  {"id": "cs", "is": "min(0.62, 0.40 * tall, 0.6 * cr, 0.46 * min(1, cr / 0.9) + 0.16 * cr + 0.05 * tall)"},
+  {"id": "cs", "is": "min(min(0.62, 0.40 * tall, 0.6 * cr, 0.46 * min(1, cr / 0.9) + 0.16 * cr + 0.05 * tall), 0.42 * d)"},
   {"id": "r0", "is": "min(0.0062 * (ht + 0.8 * w) * (0.5 + age), 0.15 * w)"},
   {"id": "off", "is": "tan(lean) * ht"},
   {"id": "yt", "is": "bo + 0.015 * tall"},

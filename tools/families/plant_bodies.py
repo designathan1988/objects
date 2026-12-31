@@ -58,7 +58,7 @@ def body(picture, m, wide, long, count, let, at, turn, levels=NEAR, more=None, f
     """As `card_`, with the net that belongs to the picture where it is seen from near (`as_`: another one of NETS); `flat_`: the picture that serves from afar."""
     kind = as_ or BODY.get(picture)
     if not kind or (levels[0] == 2):
-        return card_(picture, m, wide, long, count, let, at, turn, levels, more=more, **k)
+        return card_(picture, m, wide, long, count, let, at, turn, levels, more=more, plain=True, **k)
     out, own = [], {**(more or {}), **(let or {})}
     square = wide == long
     own_ = {**own, "kw": f"({wide}) / {UNIT}", **({} if square else {"kl": f"({long}) / {UNIT}"})}
@@ -67,7 +67,7 @@ def body(picture, m, wide, long, count, let, at, turn, levels=NEAR, more=None, f
         if levels[0] <= lv <= levels[1]:
             out.append(shell(across, [[say(p[0], "kw"), say(p[1], "kw" if square else "kl"), say(p[2], "kw")] for p in path], 0.0012, at, m, (lv, lv), points=[[round(float(u), 3), round(float(v), 3)] for u, v in laid], picture=picture, steps=1, hide="back left right top bottom", let=own_, count=count, turn=turn, **k))
     if levels[1] == 2:
-        out.append(card_(flat_ or picture, m, wide, long, count, let, at, turn, FAR, more=more, **k))
+        out.append(card_(flat_ or picture, m, wide, long, count, let, at, turn, FAR, more=more, plain=True, **k))
     return out
 
 

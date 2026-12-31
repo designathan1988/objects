@@ -85,7 +85,7 @@ def grown_shrub(leaves_, when, deep, **shape):
     let, made = None, []
     for n, (picture, asked) in enumerate(leaves_):
         own, parts = limbed(picture, first=dict(bole="0.012 * h", age="0.5", lean="0"), **shape)
-        let = own
+        let = {**own, "cs": f"min({own['cs']}, 0.42 * d)"}  # a thin one has shorter twigs
         wood_ = [p for p in parts if not p.get("picture")]
         for p in (wood_ if n == 0 else []) + [p for p in parts if p.get("picture")]:
             p = dict(p)
@@ -105,7 +105,7 @@ NATURAL, NATURAL_PARTS = grown_shrub([("leafy", "foliage == 0"), ("tiny", "folia
 only = lambda parts: [{**p, "when": f"form == 1 && ({p['when']})" if p.get("when") else "form == 1"} for p in flat_list(parts)]
 shrub = recipe("shrub", "Shrub", M + "garden shrub 0.50 to 3.00 m high and about as wide, leaves of 2 to 8 cm, branches from the ground up", ["w", "h", "d"],
     [W(1.4, 0.4, 4), D(1.4, 0.4, 4), H(1.2, 0.3, 3.5), FOLIAGE(), choice("form", "Poda", "Trim", "natural", ("natural", "Natural", "Natural"), ("rounded", "Arredondada", "Rounded")), DENSE(), LEAF()],
-    [NATURAL_PARTS, only([HEART, STEMS, LEAVES])], {**NATURAL, **EGG("20 + 16 * dense", 140, lumps="0.03")}, over="0.05 + max(0.7 * big, 0.9 * cs)", loose=True)
+    [NATURAL_PARTS, only([HEART, STEMS, LEAVES])], {**NATURAL, **EGG("20 + 16 * dense", 140, lumps="0.03")}, over="0.08 + max(0.7 * big, 1.1 * cs)", loose=True)
 
 PROUD = lambda k, out: dict(radii=[f"min({q} * {k}, {q} + {out})" for q in ("rx", "ry", "rz")])  # flowers stand a little out of the crown
 TOP_DROP = " - 0.05 * max(0, rise_)"  # the leaves close flat at the top: a head there sits lower, or it hovers

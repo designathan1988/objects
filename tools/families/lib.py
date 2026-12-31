@@ -96,8 +96,12 @@ shell = lambda across, path, thick, at, material, levels=MID, **k: part("shell",
 bar = lambda r, path, at, material, levels=MID, **k: tube(r, path, at, material, levels, section="square", **k)
 
 
-def card_(picture, m, w, h, count, let, at, turn, levels=NEAR, more=None, **k):
-    """Leaves: a picture, `count` times, each one leaning its own way."""
+def card_(picture, m, w, h, count, let, at, turn, levels=NEAR, more=None, plain=False, **k):
+    """Leaves: a picture, `count` times, each one leaning its own way. A picture that has a body of its own (plant_bodies.py) stands there as one, unless it is asked for `plain`."""
+    if not plain:
+        import plant_bodies
+        if picture in plant_bodies.BODY or "as_" in k:
+            return plant_bodies.body(picture, m, w, h, count, let, at, turn, levels, more=more, **k)
     return part("card", m, levels, at, size=[w, h], let={**(more or {}), **let} or None, count=count, turn=turn, picture=picture, **k)
 
 

@@ -20,9 +20,9 @@
   {"id": "rows", "is": "max(1, round(d / row))"},
   {"id": "gap", "is": "d / rows"},
   {"id": "ridge", "is": "0.09"},
-  {"id": "per", "is": "max(1, min(floor(94 / rows), round(w / 0.32)))"},
+  {"id": "per", "is": "max(1, min(floor(88 / rows), round(w / 0.32)))"},
   {"id": "slots", "is": "rows * per"},
-  {"id": "each", "is": "clamp(floor(424 / slots), 4, 10)"},
+  {"id": "each", "is": "clamp(floor(410 / slots), 4, 10)"},
   {"id": "vines", "is": "max(2, each - 4)"}
  ],
  "parts": [

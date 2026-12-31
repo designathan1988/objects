@@ -88,6 +88,6 @@ garden = recipe("vegetable_rows", "Vegetable garden", M + "beds with 30 to 50 cm
      [lying("tomato", "leaf", many, own, ["x_ + 0.1 * sin(tz_)", "y_", "z_ + 0.1 * cos(tz_)"], "28 + 26 * rand(i * 5 + 11)", "tz_", "0.42 * big", lv, spin="180 + 60 * (rand(i * 5 + 12) - 0.5)", when="kind_ == 3") for many, own, lv in (("slots * min(5, vines)", VINE, ALL), ("slots * max(0, vines - 5)", {**VINE, "k_": "floor(i / slots) + 5"}, MID))],
      lying("tomatoes", "fruit", "slots * (each > 7 ? 2 : 1)", VINE, ["x_ + 0.14 * sin(tz_ + 60)", "0.16 + ridge + (h - ridge - 0.5) * (k_ + rand(i * 5 + 16)) / 2", "z_ + 0.14 * cos(tz_ + 60)"], "30", "tz_ + 60", 0.25, MID, spin="180 + 40 * (rand(i * 5 + 17) - 0.5)", as_="head", when="kind_ == 3"),
      ball("0.028 + 0.01 * rand(i * 5 + 13)", ["x_ + 0.15 * sin(tz_)", "0.14 + ridge + (h - ridge - 0.42) * rand(i * 5 + 14)", "z_ + 0.15 * cos(tz_)"], "fruit", NEAR, let=dict(PLANT, tz_="k_ * 100 + s_ * 77 + 40 * rand(i * 5 + 15)"), count="slots", when="kind_ == 3")],
-    dict(ROWS, ridge="0.09", per="max(1, min(floor(94 / rows), round(w / 0.32)))", slots="rows * per", each="clamp(floor(424 / slots), 4, 10)", vines="max(2, each - 4)"), over=0.25, loose=True, facts=FACT + [fact("plants", "Mudas", "Seedlings", "slots")])
+    dict(ROWS, ridge="0.09", per="max(1, min(floor(88 / rows), round(w / 0.32)))", slots="rows * per", each="clamp(floor(410 / slots), 4, 10)", vines="max(2, each - 4)"), over=0.25, loose=True, facts=FACT + [fact("plants", "Mudas", "Seedlings", "slots")])
 
 CROPS = [corn, soy, cane, coffee, garden]
