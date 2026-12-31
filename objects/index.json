@@ -362,6 +362,22 @@
    "sheltered": true
   },
   {
+   "id": "cave_wall",
+   "name": {
+    "pt": "Parede e teto de caverna",
+    "en": "Cave wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/cave_wall.json",
+   "picture": "objects/pictures/cave_wall.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "cobogo_wall",
    "name": {
     "pt": "Parede de cobogó",
@@ -513,6 +529,22 @@
    "sheltered": true
   },
   {
+   "id": "printed_wall",
+   "name": {
+    "pt": "Parede impressa em 3D",
+    "en": "Printed wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/printed_wall.json",
+   "picture": "objects/pictures/printed_wall.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "skirting",
    "name": {
     "pt": "Rodapé",
@@ -596,6 +628,22 @@
    ]
   },
   {
+   "id": "wall_azulejo",
+   "name": {
+    "pt": "Painel de azulejo pintado ou zellige",
+    "en": "Painted tile wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_azulejo.json",
+   "picture": "objects/pictures/wall_azulejo.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "wall_bamboo",
    "name": {
     "pt": "Parede de bambu",
@@ -628,6 +676,22 @@
    ]
   },
   {
+   "id": "wall_brick_pattern",
+   "name": {
+    "pt": "Tijolo em desenho, saliente e vazado",
+    "en": "Patterned brick wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_brick_pattern.json",
+   "picture": "objects/pictures/wall_brick_pattern.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "wall_curved",
    "name": {
     "pt": "Parede curva",
@@ -644,6 +708,102 @@
    ]
   },
   {
+   "id": "wall_double_curve",
+   "name": {
+    "pt": "Parede de dupla curvatura",
+    "en": "Doubly curved wall"
+   },
+   "group": "build.walls",
+   "place": "structure",
+   "path": "objects/objects/build/wall_double_curve.json",
+   "picture": "objects/pictures/wall_double_curve.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_drystone",
+   "name": {
+    "pt": "Pedra seca",
+    "en": "Dry-stone wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_drystone.json",
+   "picture": "objects/pictures/wall_drystone.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_etfe",
+   "name": {
+    "pt": "Fachada de membrana ou coxim",
+    "en": "Film cushion wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_etfe.json",
+   "picture": "objects/pictures/wall_etfe.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_gable",
+   "name": {
+    "pt": "Parede com topo que segue o telhado",
+    "en": "Gable wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_gable.json",
+   "picture": "objects/pictures/wall_gable.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_lattice",
+   "name": {
+    "pt": "Treliça vazada",
+    "en": "Pierced lattice"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_lattice.json",
+   "picture": "objects/pictures/wall_lattice.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_leaning",
+   "name": {
+    "pt": "Parede inclinada ou em talude",
+    "en": "Leaning wall with glazing"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_leaning.json",
+   "picture": "objects/pictures/wall_leaning.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "wall_log",
    "name": {
     "pt": "Parede de toras",
@@ -653,6 +813,22 @@
    "place": "run",
    "path": "objects/objects/build/wall_log.json",
    "picture": "objects/pictures/wall_log.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_metal",
+   "name": {
+    "pt": "Painel metálico liso, perfurado ou em cassete",
+    "en": "Metal-clad wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_metal.json",
+   "picture": "objects/pictures/wall_metal.png",
    "most": [
     24000,
     6000,
@@ -709,6 +885,22 @@
    ]
   },
   {
+   "id": "wall_precast",
+   "name": {
+    "pt": "Painel pré-moldado de concreto",
+    "en": "Precast concrete wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_precast.json",
+   "picture": "objects/pictures/wall_precast.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "wall_rammed",
    "name": {
     "pt": "Parede de taipa de pilão",
@@ -718,6 +910,22 @@
    "place": "run",
    "path": "objects/objects/build/wall_rammed.json",
    "picture": "objects/pictures/wall_rammed.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_relief",
+   "name": {
+    "pt": "Parede com relevo, friso ou hieróglifos",
+    "en": "Carved wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_relief.json",
+   "picture": "objects/pictures/wall_relief.png",
    "most": [
     24000,
     6000,
@@ -766,6 +974,22 @@
    "place": "run",
    "path": "objects/objects/build/wall_timber_frame.json",
    "picture": "objects/pictures/wall_timber_frame.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_wattle",
+   "name": {
+    "pt": "Pau a pique",
+    "en": "Wattle and daub"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_wattle.json",
+   "picture": "objects/pictures/wall_wattle.png",
    "most": [
     24000,
     6000,

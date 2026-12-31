@@ -309,14 +309,20 @@ class Beast:
     def stroke(s, points, widths, colour, light=0.30, edge="#2a211c", hatch=0.0, open_=0.0):
         pts = smooth(points, 10) if len(points) > 2 else [(points[0][0] + (points[1][0] - points[0][0]) * t, points[0][1] + (points[1][1] - points[0][1]) * t) for t in (k / 10 for k in range(11))]
         n = len(pts)
-        best, at, off, far = np.full(s.x.shape, 9.0), np.zeros(s.x.shape), np.zeros(s.x.shape), np.zeros(s.x.shape)
         ws = [carve.curve(widths, k / (n - 1)) for k in range(n)]
+        g = max(ws) + 0.01  # only the part of the picture the stroke crosses
+        cut = lambda v, lo, hi: slice(max(0, int(lo * s.k)), max(0, min(v, int(hi * s.k) + 2)))
+        win = (cut(s.h, s.high - max(q[1] for q in pts) - g, s.high - min(q[1] for q in pts) + g), cut(s.w, min(q[0] for q in pts) - g, max(q[0] for q in pts) + g))
+        X, Y, old, was = s.x[win], s.y[win], s.c[win], s.a[win]
+        if not X.size:
+            return
+        best, at, off, far = np.full(X.shape, 9.0), np.zeros(X.shape), np.zeros(X.shape), np.zeros(X.shape)
         for k in range(n - 1):
             (x0, y0), (x1, y1) = pts[k], pts[k + 1]
             l = math.hypot(x1 - x0, y1 - y0) + 1e-9
             ux, uy = (x1 - x0) / l, (y1 - y0) / l
-            t = np.clip((s.x - x0) * ux + (s.y - y0) * uy, 0, l)
-            dx, dy = s.x - x0 - t * ux, s.y - y0 - t * uy
+            t = np.clip((X - x0) * ux + (Y - y0) * uy, 0, l)
+            dx, dy = X - x0 - t * ux, Y - y0 - t * uy
             w = ws[k] + (ws[k + 1] - ws[k]) * t / l
             q = np.hypot(dx, dy) / np.maximum(w, 1e-4)
             m = q < best
@@ -325,12 +331,12 @@ class Beast:
         step = np.round(np.clip(at, -1, 1) * 3) / 3  # the weaver has a few shades, no more
         c = lin(colour) * (1 + light * step)[..., None]
         if hatch:
-            c = c * (1 - hatch * (np.sin((s.x * 0.6 + s.y) * 170) > 0.55))[..., None]
+            c = c * (1 - hatch * (np.sin((X * 0.6 + Y) * 170) > 0.55))[..., None]
         c = np.where(((off < 0.0065) & (far >= open_))[..., None], lin(edge), c)
         if open_:  # where a limb grows out of the body its shade runs into the body's
             soft = np.clip(1 - far / open_, 0, 1) * np.clip(1 - off / (max(widths) * 0.8), 0, 1)
-            c = np.where((s.a & m)[..., None], c * (1 - soft[..., None]) + s.c * soft[..., None], c)
-        s.c, s.a = np.where(m[..., None], c, s.c), s.a | m
+            c = np.where((was & m)[..., None], c * (1 - soft[..., None]) + old * soft[..., None], c)
+        s.c[win], s.a[win] = np.where(m[..., None], c, old), was | m
 
     def dot(s, x, y, r, colour):
         m = np.hypot(s.x - x, s.y - y) < r

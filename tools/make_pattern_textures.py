@@ -493,6 +493,8 @@ if __name__ == "__main__":
     try:
         from make_wall_prints import MORE
         ALL.update(MORE)
+        from make_wall_skins import SKINS
+        ALL.update(SKINS)
     except ImportError:
         pass
     for name in sys.argv[1:] or ALL:

@@ -169,7 +169,7 @@ func join(places: Array[ObjectRecipe.Place], parts: Array[Array], level: int, me
 		var buckets: Array[ObjectMesher.Bucket] = meshers[k].fill(mine, level, {}, own)
 		var led: Dictionary[int, bool] = {}
 		for p: ObjectRecipe.Part in mine:
-			if p.common.joined or (p.common.shape == &"shell" and p.form.points.size() > 0):
+			if p.common.joined or (p.common.shape == &"shell" and p.form.points.size() > 0 and p.common.picture.is_empty() and not p.common.fit):
 				led[p.common.part] = true
 		var here: Array[Bite] = []
 		for b: Bite in bites:

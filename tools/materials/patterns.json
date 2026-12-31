@@ -1116,6 +1116,386 @@ null,
 null,
 null,
 {}
+],
+[
+"brick_flemish",
+"none",
+"#bcbcbc",
+"brick_flemish",
+0.9,
+0,
+"masonry",
+[
+"Tijolo flamengo",
+"Flemish bond"
+],
+{
+"tile_m": 1.5
+}
+],
+[
+"brick_diamonds",
+"none",
+"#bcbcbc",
+"brick_diamonds",
+0.9,
+0,
+"masonry",
+[
+"Tijolo com losangos",
+"Brick, diamonds"
+],
+{
+"tile_m": 1.5
+}
+],
+[
+"brick_bands",
+"none",
+"#bcbcbc",
+"brick_bands",
+0.9,
+0,
+"masonry",
+[
+"Tijolo em faixas",
+"Brick, bands"
+],
+{
+"tile_m": 1.5
+}
+],
+[
+"brick_zigzag",
+"none",
+"#bcbcbc",
+"brick_zigzag",
+0.9,
+0,
+"masonry",
+[
+"Tijolo em zigue-zague",
+"Brick, zigzag"
+],
+{
+"tile_m": 1.5
+}
+],
+[
+"brick_basket",
+"none",
+"#bcbcbc",
+"brick_basket",
+0.9,
+0,
+"masonry",
+[
+"Tijolo em trama",
+"Brick, basket weave"
+],
+{
+"tile_m": 1.5
+}
+],
+[
+"printed_ribbons",
+"none",
+"#bcbcbc",
+"printed_ribbons",
+0.93,
+0,
+"wall",
+[
+"Concreto impresso",
+"Printed concrete"
+],
+{
+"tile_m": 1.0
+}
+],
+[
+"pebbles_set",
+"none",
+"#bcbcbc",
+"pebbles_set",
+0.8,
+0,
+"wall",
+[
+"Seixo aparente",
+"Exposed pebbles"
+],
+{
+"tile_m": 0.8
+}
+],
+[
+"azulejo_vase",
+"none",
+"#bcbcbc",
+"azulejo_vase",
+0.13,
+0,
+null,
+null,
+{
+"tile_m": 1.68,
+"coat": 0.6
+}
+],
+[
+"printed_earth",
+"none",
+"#e0b48a",
+"printed_ribbons",
+0.95,
+0,
+"wall",
+[
+"Terra impressa",
+"Printed earth"
+],
+{
+"tile_m": 1.0
+}
+],
+[
+"printed_white",
+"none",
+"#f4f2ec",
+"printed_ribbons",
+0.9,
+0,
+"wall",
+[
+"Concreto branco impresso",
+"Printed white concrete"
+],
+{
+"tile_m": 1.0
+}
+],
+[
+"titan_1",
+"none",
+"#a59c92",
+null,
+0.3,
+1,
+null,
+null,
+{}
+],
+[
+"titan_2",
+"none",
+"#938b83",
+null,
+0.34,
+1,
+"metal",
+[
+"Titânio",
+"Titanium"
+],
+{}
+],
+[
+"titan_3",
+"none",
+"#b3a99c",
+null,
+0.27,
+1,
+null,
+null,
+{}
+],
+[
+"etfe_clear",
+"glass",
+"#e6eef2",
+null,
+0.12,
+0,
+"film",
+[
+"Película clara",
+"Clear film"
+],
+{
+"alpha": 0.34
+}
+],
+[
+"etfe_white",
+"glass",
+"#f2f5f7",
+null,
+0.3,
+0,
+"film",
+[
+"Película branca",
+"White film"
+],
+{
+"alpha": 0.72
+}
+],
+[
+"etfe_blue",
+"none",
+"#3b7bd8",
+null,
+0.25,
+0,
+"film",
+[
+"Película azul acesa",
+"Blue film, lit"
+],
+{
+"glow": 0.5
+}
+],
+[
+"etfe_red",
+"none",
+"#d2402f",
+null,
+0.25,
+0,
+"film",
+[
+"Película vermelha acesa",
+"Red film, lit"
+],
+{
+"glow": 0.5
+}
+],
+[
+"etfe_warm",
+"none",
+"#f3d9a6",
+null,
+0.25,
+0,
+"film",
+[
+"Película quente acesa",
+"Warm film, lit"
+],
+{
+"glow": 0.6
+}
+],
+[
+"etfe_lit",
+"none",
+"#dfeaf4",
+null,
+0.25,
+0,
+"film",
+[
+"Película branca acesa",
+"White film, lit"
+],
+{
+"glow": 0.6
+}
+],
+[
+"ice_wall",
+"glass",
+"#cfe6f2",
+null,
+0.06,
+0,
+"ice",
+[
+"Gelo",
+"Ice"
+],
+{
+"alpha": 0.8
+}
+],
+[
+"dripstone",
+"stone",
+"#efe0c4",
+"scan_stone_fine",
+0.38,
+0,
+"rock",
+[
+"Calcita",
+"Dripstone"
+],
+{}
+],
+[
+"dripstone_rust",
+"stone",
+"#dba56c",
+"scan_stone_fine",
+0.38,
+0,
+"rock",
+[
+"Calcita ferrugem",
+"Rusty dripstone"
+],
+{}
+],
+[
+"brick_flat",
+"plaster",
+"#8a4a37",
+null,
+0.9,
+0,
+null,
+null,
+{}
+],
+[
+"mud_dark",
+"plaster",
+"#a3764d",
+null,
+0.95,
+0,
+null,
+null,
+{}
+],
+[
+"steel_gap",
+"metal",
+"#3c3e40",
+null,
+0.55,
+1,
+null,
+null,
+{}
+],
+[
+"window_dark",
+"none",
+"#1d252c",
+null,
+0.07,
+0,
+null,
+null,
+{
+"coat": 0.5
+}
 ]
 ]
 }

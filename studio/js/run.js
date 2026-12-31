@@ -30,7 +30,7 @@ export function assemble(places, level, each, kept = new Map(), spans = [], bite
     const straight = place.which === 'parts', L = straight ? place.extra.len / 2 : 0, from = (place.from ?? 0) + L, tilt = straight ? place.bend.map(q => Math.tan(Math.sign(q) * Math.min(Math.abs(q), 150) / 2 * RAD)) : [0, 0], a = (place.extra.turn ?? 0) * RAD, next = place.which === 'corner' ? [Math.cos(a), -Math.sin(a)] : null;
     const sides = []; if (tilt[1]) sides.push(q => L + q[2] * tilt[1] - q[0]); if (tilt[0]) sides.push(q => L + q[2] * tilt[0] + q[0]); const mine = straight ? bites.filter(b => b.straight === which) : [], walls = mine.map(b => b.outline.map(() => []));
     for (const span of own) {
-      const part = place.parts.find(p => (p.part ?? 0) === span.part) ?? {}, led = part.joined || part.shape === 'shell' && part.points, kin = { ...span, spans: [] };
+      const part = place.parts.find(p => (p.part ?? 0) === span.part) ?? {}, led = part.joined || part.shape === 'shell' && part.points && !part.picture && !part.fit, /* a picture, and what is "fit", stays where the recipe lays it */ kin = { ...span, spans: [] };
       for (const { key, b, i0, i1 } of span.spans) {
         let to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); const start = to.indices, known = new Map();
         const corner = k => [b.position[k * 3], b.position[k * 3 + 1], b.position[k * 3 + 2], b.normal[k * 3], b.normal[k * 3 + 1], b.normal[k * 3 + 2], b.uv[k * 2], b.uv[k * 2 + 1]];

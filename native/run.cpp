@@ -217,7 +217,7 @@ class Run::Work {
     std::vector<char> led;
     for (const Part& p : built_.parts) {
       if (static_cast<std::size_t>(p.part) >= led.size()) led.resize(static_cast<std::size_t>(p.part) + 1, 0);
-      if (p.joined || (p.shape == Shape::shell && !p.points.empty())) led[static_cast<std::size_t>(p.part)] = 1;
+      if (p.joined || (p.shape == Shape::shell && !p.points.empty() && p.picture.empty() && !p.fit)) led[static_cast<std::size_t>(p.part)] = 1;
     }
     std::vector<Piece> left, kept;
     Piece yes, no, rest;

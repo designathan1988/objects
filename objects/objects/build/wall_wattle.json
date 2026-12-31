@@ -1,0 +1,55 @@
+{
+ "id": "wall_wattle",
+ "name": {"pt": "Pau a pique", "en": "Wattle and daub"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: upright poles of 6 to 10 cm every 40 to 70 cm, level sticks of 3 to 4 cm tied on both faces every 12 to 20 cm, clay pressed in by hand to 14 to 20 cm, lime or clay plaster over it",
+ "box": ["len", "h", "t + 0.05"],
+ "over": 0.03,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 4, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.24, "step": 0.005, "default": 0.16},
+  {"id": "state", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "choice", "default": "fallen", "options": [{"id": "frame", "name": {"pt": "Só a trama", "en": "Frame alone"}}, {"id": "daub", "name": {"pt": "Barro à mostra", "en": "Bare clay"}}, {"id": "fallen", "name": {"pt": "Reboco com falha", "en": "Plaster with a patch gone"}}, {"id": "plaster", "name": {"pt": "Rebocada", "en": "Plastered"}}]},
+  {"id": "bay", "name": {"pt": "Distância entre esteios", "en": "Distance between uprights"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.9, "step": 0.05, "default": 0.55},
+  {"id": "rung", "name": {"pt": "Distância entre varas", "en": "Distance between sticks"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.3, "step": 0.01, "default": 0.17},
+  {"id": "plinth", "name": {"pt": "Altura da base de pedra (0 = sem)", "en": "Height of the stone base (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 1.2, "step": 0.05, "default": 0.25},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "bark_dry"},
+  {"id": "clay", "name": {"pt": "Barro", "en": "Clay"}, "type": "material", "kinds": ["earth", "wall", "plaster"], "default": "mud_plaster", "when": "state > 0"},
+  {"id": "front", "name": {"pt": "Reboco", "en": "Plaster"}, "type": "material", "kinds": ["plaster", "wall", "earth"], "default": "wall_white", "when": "state > 1"},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["masonry", "stone"], "default": "stone_rubble", "when": "plinth > 0"}
+ ],
+ "let": [
+  {"id": "pb", "is": "min(plinth, h - 0.6)"},
+  {"id": "nv", "is": "max(2, round(len / bay))"},
+  {"id": "nr", "is": "max(3, round((h - pb) / rung))"},
+  {"id": "q_", "is": "min(1.25, min(len * 0.55, (h - pb) * 0.55))"},
+  {"id": "rg_", "is": "(h - pb - 0.14) / (nr - 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "pb", "t + 0.04"], "at": [0, 0, 0], "joined": true, "hide": ["bottom"], "when": "pb > 0", "material": "base", "levels": [0, 2]},
+  {"shape": "box", "size": [0.11, "h - pb", 0.11], "at": ["(i == 0 ? -1 : 1) * (len / 2 - 0.055)", "pb", 0], "count": 2, "round": 0.02, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["0.030 + 0.008 * rand(i)", "h - pb", "0.026"], "at": ["-len / 2 + len * (i + 1) / nv + 0.05 * (rand(i + 4) - 0.5)", "pb", 0], "count": "nv - 1", "turn": ["1.0 * (rand(i + 9) - 0.5)", 0, "1.6 * (rand(i + 7) - 0.5)"], "material": "wood", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-len / 2 + 0.02", "0.02 * (rand(i) - 0.5)", 0], ["-len * 0.2", "0.03 * (rand(i + 11) - 0.5)", "0.006 * (rand(i + 1) - 0.5)"], ["len * 0.18", "0.03 * (rand(i + 21) - 0.5)", "0.006 * (rand(i + 3) - 0.5)"], ["len / 2 - 0.02", "0.02 * (rand(i + 31) - 0.5)", 0]], "at": [0, "pb + 0.07 + (h - pb - 0.14) * floor(i / 2) / (nr - 1)", "(i % 2 == 0 ? 1 : -1) * 0.050"], "radius": "0.016 + 0.004 * rand(i + 2)", "count": "2 * nr", "around": 7, "material": "wood", "levels": [0, 1]},
+  {"shape": "tube", "path": [["1 * 0.032", -0.028, 0.018], ["-1 * 0.032", 0.028, 0.018]], "at": ["-len / 2 + len * (i % (nv - 1) + 1) / nv", "pb + 0.07 + (h - pb - 0.14) * floor(i / (nv - 1)) / (nr - 1)", 0.05], "radius": 0.005, "section": "square", "count": "min(500, (nv - 1) * nr)", "when": "state < 3", "material": "coir", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-1 * 0.032", -0.028, 0.018], ["1 * 0.032", 0.028, 0.018]], "at": ["-len / 2 + len * (i % (nv - 1) + 1) / nv", "pb + 0.07 + (h - pb - 0.14) * floor(i / (nv - 1)) / (nr - 1)", 0.05], "radius": 0.005, "section": "square", "count": "min(500, (nv - 1) * nr)", "when": "state < 3", "material": "coir", "levels": [0, 0]},
+  {"shape": "box", "size": ["len - 0.12", "h - pb", 0.088], "at": [0, "pb", 0], "joined": true, "material": "clay", "levels": [0, 2], "when": "state > 0"},
+  {"shape": "skin", "let": [{"id": "lw_", "is": "0.12 + 0.16 * rand(i)"}], "points": [["rg_ * 0.12 * (0.8 + 0.5 * rand(i + 21))", "0.008 * (0.7 + 0.6 * rand(i + 30))"], ["rg_ * 0.34 * (0.8 + 0.5 * rand(i + 22))", "0.026 * (0.7 + 0.6 * rand(i + 31))"], ["rg_ * 0.38 * (0.8 + 0.5 * rand(i + 23))", "0.032 * (0.7 + 0.6 * rand(i + 32))"], ["rg_ * 0.33 * (0.8 + 0.5 * rand(i + 24))", "0.024 * (0.7 + 0.6 * rand(i + 33))"], ["rg_ * 0.1 * (0.8 + 0.5 * rand(i + 25))", "0.008 * (0.7 + 0.6 * rand(i + 34))"]], "path": [["-lw_ * 0.5", "0.03 * (rand(i + 41) - 0.5)", 0], ["-lw_ * 0.32", "0.03 * (rand(i + 42) - 0.5)", 0], ["-lw_ * 0.05", "0.03 * (rand(i + 43) - 0.5)", 0], ["lw_ * 0.3", "0.03 * (rand(i + 44) - 0.5)", 0], ["lw_ * 0.5", "0.03 * (rand(i + 45) - 0.5)", 0]], "at": ["-len / 2 + 0.14 + (len - 0.28) * rand(i + 8)", "pb + 0.07 + (h - pb - 0.14) * (floor(rand(i + 13) * (nr - 1)) + 0.5) / (nr - 1)", "(i % 2 == 0 ? 1 : -1) * 0.040"], "count": "state < 3 ? min(170, round(len * h * 20)) : 0", "steps": 1, "around": 9, "material": "mud_dark", "levels": [0, 0], "when": "state > 0"},
+  {"shape": "box", "size": ["len + 0.002", "h - pb", "t"], "at": [0, "pb", 0], "joined": true, "hide": ["bottom"], "material": "front", "levels": [0, 2], "when": "state == 3"},
+  {"shape": "box", "size": ["len + 0.002", "h - pb", "t / 2 - 0.030"], "at": [0, "pb", "-(t / 2 + 0.030) / 2"], "joined": true, "material": "front", "levels": [0, 2], "when": "state == 2"},
+  {"shape": "prism", "size": ["t / 2 - 0.044"], "points": [["-len / 2 - 0.001", "pb"], ["len / 2 + 0.001", "pb"], ["len / 2 + 0.001", "h"], ["-len / 2 - 0.001", "h"]], "at": [0, 0, "(t / 2 + 0.044) / 2"], "joined": true, "round": 0.006, "holes": [[["len * 0.08 + q_ * 0.54", "pb + (h - pb) * 0.56 + q_ * 0", 0.05], ["len * 0.08 + q_ * 0.5582", "pb + (h - pb) * 0.56 + q_ * 0.1543", 0.05], ["len * 0.08 + q_ * 0.364", "pb + (h - pb) * 0.56 + q_ * 0.2319", 0.05], ["len * 0.08 + q_ * 0.27", "pb + (h - pb) * 0.56 + q_ * 0.3551", 0.05], ["len * 0.08 + q_ * 0.1125", "pb + (h - pb) * 0.56 + q_ * 0.4845", 0.05], ["len * 0.08 + q_ * -0.0881", "pb + (h - pb) * 0.56 + q_ * 0.3795", 0.05], ["len * 0.08 + q_ * -0.2268", "pb + (h - pb) * 0.56 + q_ * 0.2983", 0.05], ["len * 0.08 + q_ * -0.4468", "pb + (h - pb) * 0.56 + q_ * 0.2846", 0.05], ["len * 0.08 + q_ * -0.4973", "pb + (h - pb) * 0.56 + q_ * 0.1374", 0.05], ["len * 0.08 + q_ * -0.6264", "pb + (h - pb) * 0.56 + q_ * 0", 0.05], ["len * 0.08 + q_ * -0.4668", "pb + (h - pb) * 0.56 + q_ * -0.129", 0.05], ["len * 0.08 + q_ * -0.4219", "pb + (h - pb) * 0.56 + q_ * -0.2688", 0.05], ["len * 0.08 + q_ * -0.3348", "pb + (h - pb) * 0.56 + q_ * -0.4403", 0.05], ["len * 0.08 + q_ * -0.0938", "pb + (h - pb) * 0.56 + q_ * -0.4038", 0.05], ["len * 0.08 + q_ * 0.0769", "pb + (h - pb) * 0.56 + q_ * -0.3311", 0.05], ["len * 0.08 + q_ * 0.297", "pb + (h - pb) * 0.56 + q_ * -0.3906", 0.05], ["len * 0.08 + q_ * 0.3888", "pb + (h - pb) * 0.56 + q_ * -0.2477", 0.05], ["len * 0.08 + q_ * 0.5379", "pb + (h - pb) * 0.56 + q_ * -0.1486", 0.05]]], "material": "front", "levels": [0, 2], "when": "state == 2"},
+  {"shape": "tube", "path": [[0, 0, 0], ["q_ * -0.1", "-q_ * 0.1", 0], ["q_ * -0.16", "-q_ * 0.24", 0], ["q_ * -0.3", "-q_ * 0.34", 0]], "at": ["len * 0.08 + q_ * -0.42", "pb + (h - pb) * 0.56 + q_ * -0.3", "t / 2 - 0.0015"], "radius": 0.0035, "around": 4, "material": "shadow_gap", "levels": [0, 0], "when": "state == 2"},
+  {"shape": "tube", "path": [[0, 0, 0], ["q_ * 0.13", "-q_ * -0.06", 0], ["q_ * 0.2", "-q_ * -0.17", 0], ["q_ * 0.34", "-q_ * -0.22", 0]], "at": ["len * 0.08 + q_ * 0.4", "pb + (h - pb) * 0.56 + q_ * 0.3", "t / 2 - 0.0015"], "radius": 0.0035, "around": 4, "material": "shadow_gap", "levels": [0, 0], "when": "state == 2"}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["pb"], "points": [[0, 0], [0, "-((t + 0.04) / 2)"], ["((t + 0.04) / 2) * tan(min(abs(turn), 150) / 2)", "-((t + 0.04) / 2)"], ["((t + 0.04) / 2) * sin(min(abs(turn), 150))", "-((t + 0.04) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (pb > 0)", "joined": true, "material": "base", "levels": [0, 2]},
+  {"shape": "prism", "size": ["pb"], "points": [[0, 0], ["((t + 0.04) / 2) * sin(min(abs(turn), 150))", "((t + 0.04) / 2) * cos(min(abs(turn), 150))"], ["((t + 0.04) / 2) * tan(min(abs(turn), 150) / 2)", "(t + 0.04) / 2"], [0, "(t + 0.04) / 2"]], "at": [0, "(pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (pb > 0)", "joined": true, "material": "base", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - pb"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "pb + (h - pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (state > 1)", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - pb"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "pb + (h - pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (state > 1)", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - pb"], "points": [[0, 0], [0, "-((0.1) / 2)"], ["((0.1) / 2) * tan(min(abs(turn), 150) / 2)", "-((0.1) / 2)"], ["((0.1) / 2) * sin(min(abs(turn), 150))", "-((0.1) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "pb + (h - pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (state == 1)", "joined": true, "material": "clay", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - pb"], "points": [[0, 0], ["((0.1) / 2) * sin(min(abs(turn), 150))", "((0.1) / 2) * cos(min(abs(turn), 150))"], ["((0.1) / 2) * tan(min(abs(turn), 150) / 2)", "(0.1) / 2"], [0, "(0.1) / 2"]], "at": [0, "pb + (h - pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (state == 1)", "joined": true, "material": "clay", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"},
+  {"id": "poles", "name": {"pt": "Esteios", "en": "Uprights"}, "is": "nv + 1", "unit": "count"}
+ ]
+}

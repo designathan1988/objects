@@ -1,0 +1,60 @@
+{
+ "id": "wall_precast",
+ "name": {"pt": "Painel pré-moldado de concreto", "en": "Precast concrete wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: panels of 1.50 to 3.60 m by one storey, 12 to 20 cm thick, frames 25 to 60 cm deep round the windows, joints of 10 to 20 mm with a gasket set back, ribs of 6 to 15 cm",
+ "box": ["len", "h", "t + dp_ + 0.02"],
+ "over": 0.03,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 5, "step": 0.001, "default": 3.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.3, "step": 0.005, "default": 0.18},
+  {"id": "form", "name": {"pt": "Tipo de painel", "en": "Kind of panel"}, "type": "choice", "default": "trays", "options": [{"id": "trays", "name": {"pt": "Bandeja com janela", "en": "Deep tray with a window"}}, {"id": "ribs", "name": {"pt": "Nervuras altas", "en": "Tall ribs"}}, {"id": "flat", "name": {"pt": "Liso com janela", "en": "Flat with a window"}}, {"id": "blank", "name": {"pt": "Liso cego", "en": "Flat, blank"}}]},
+  {"id": "panel", "name": {"pt": "Largura do painel", "en": "Width of a panel"}, "type": "length", "unit": "m", "min": 1.2, "max": 4, "step": 0.05, "default": 1.8},
+  {"id": "deep", "name": {"pt": "Profundidade da moldura", "en": "Depth of the frame"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.7, "step": 0.01, "default": 0.32, "when": "form < 2"},
+  {"id": "front", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["wall", "stone", "paint", "concrete"], "default": "concrete_white_smooth"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass_smoke", "when": "form != 1 && form < 3"},
+  {"id": "frame", "name": {"pt": "Caixilho", "en": "Window frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_bronze", "when": "form != 1 && form < 3"}
+ ],
+ "let": [
+  {"id": "np_", "is": "max(1, round(len / panel))"},
+  {"id": "pw_", "is": "len / np_"},
+  {"id": "dp_", "is": "form < 2 ? deep : 0"},
+  {"id": "gw_", "is": "form == 0 ? pw_ - 0.20 - min(0.5, deep * 1.1) : pw_ * 0.62"},
+  {"id": "gh_", "is": "form == 0 ? h - 0.40 - min(0.7, deep * 1.6) : h * 0.48"},
+  {"id": "gy_", "is": "form == 0 ? (h - gh_) / 2 + 0.04 : h * 0.28"},
+  {"id": "zf_", "is": "dp_ + t / 2 - 0.006"},
+  {"id": "zg_", "is": "form == 0 ? 0.0 : t / 2 - 0.06"},
+  {"id": "nr_", "is": "max(2, round(len / clamp(deep * 0.9, 0.12, 0.4)))"},
+  {"id": "rb_", "is": "len / nr_"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["dp_ + t"], "points": [["-pw_ / 2 + 0.007", "0.007"], ["pw_ / 2 - 0.007", "0.007"], ["pw_ / 2 - 0.007", "h - 0.007"], ["-pw_ / 2 + 0.007", "h - 0.007"]], "at": ["-len / 2 + pw_ * (i + 0.5)", 0, "(dp_) / 2 - dp_ / 2"], "count": "np_", "round": 0.012, "holes": [[["-pw_ / 2 + 0.10", "0.20"], ["pw_ / 2 - 0.10", "0.20"], ["pw_ / 2 - 0.10", "h - 0.20"], ["-pw_ / 2 + 0.10", "h - 0.20"]]], "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "shell", "size": [0.03], "path": [["-pw_ / 2 + 0.092", 0.192, "zf_"], ["-gw_ / 2", "gy_", "zg_"], ["-pw_ / 2 + 0.092", "h - 0.192", "zf_"], ["-gw_ / 2", "gy_ + gh_", "zg_"]], "at": ["-len / 2 + pw_ * (i + 0.5)", 0, "-dp_ / 2"], "across": 2, "count": "np_", "steps": 1, "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "shell", "size": [0.03], "path": [["gw_ / 2", "gy_", "zg_"], ["pw_ / 2 - 0.092", 0.192, "zf_"], ["gw_ / 2", "gy_ + gh_", "zg_"], ["pw_ / 2 - 0.092", "h - 0.192", "zf_"]], "at": ["-len / 2 + pw_ * (i + 0.5)", 0, "-dp_ / 2"], "across": 2, "count": "np_", "steps": 1, "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "shell", "size": [0.03], "path": [["-pw_ / 2 + 0.092", 0.192, "zf_"], ["pw_ / 2 - 0.092", 0.192, "zf_"], ["-gw_ / 2", "gy_", "zg_"], ["gw_ / 2", "gy_", "zg_"]], "at": ["-len / 2 + pw_ * (i + 0.5)", 0, "-dp_ / 2"], "across": 2, "count": "np_", "steps": 1, "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "shell", "size": [0.03], "path": [["-gw_ / 2", "gy_ + gh_", "zg_"], ["gw_ / 2", "gy_ + gh_", "zg_"], ["-pw_ / 2 + 0.092", "h - 0.192", "zf_"], ["pw_ / 2 - 0.092", "h - 0.192", "zf_"]], "at": ["-len / 2 + pw_ * (i + 0.5)", 0, "-dp_ / 2"], "across": 2, "count": "np_", "steps": 1, "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["pw_ - 0.014", "h - 0.014", "t"], "at": ["-len / 2 + pw_ * (i + 0.5)", 0.007, "-dp_ / 2"], "count": "np_", "round": 0.006, "material": "front", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "prism", "size": ["h - 0.014"], "points": [["-rb_ * 0.36", 0], ["rb_ * 0.36", 0], ["rb_ * 0.24", "dp_", "rb_ * 0.08"], ["-rb_ * 0.24", "dp_", "rb_ * 0.08"]], "at": ["-len / 2 + rb_ * (i + 0.5)", "h / 2", "t / 2 - 0.002 - dp_ / 2"], "count": "nr_", "turn": [90, 0, 0], "material": "front", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["len", "h", "dp_ * 0.5"], "at": [0, 0, "t / 2 + dp_ * 0.25 - dp_ / 2"], "material": "front", "levels": [2, 2], "when": "form == 1"},
+  {"shape": "prism", "size": ["t"], "points": [["-pw_ / 2 + 0.007", "0.007"], ["pw_ / 2 - 0.007", "0.007"], ["pw_ / 2 - 0.007", "h - 0.007"], ["-pw_ / 2 + 0.007", "h - 0.007"]], "at": ["-len / 2 + pw_ * (i + 0.5)", 0, "-dp_ / 2"], "count": "np_", "round": 0.006, "holes": [[["-gw_ / 2", "gy_"], ["gw_ / 2", "gy_"], ["gw_ / 2", "gy_ + gh_"], ["-gw_ / 2", "gy_ + gh_"]]], "material": "front", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["pw_ - 0.014", "h - 0.014", "t"], "at": ["-len / 2 + pw_ * (i + 0.5)", 0.007, "-dp_ / 2"], "count": "np_", "round": 0.006, "material": "front", "levels": [0, 2], "when": "form == 3"},
+  {"shape": "cyl", "size": [0.014, 0.004, 0.014], "at": ["-len / 2 + pw_ * (floor(i / 4) + 0.5) + (i % 2 == 0 ? -1 : 1) * pw_ * 0.32", "(i % 4 < 2 ? 0.24 : 0.76) * h", "t / 2 - 0.0035 - dp_ / 2"], "count": "4 * np_", "turn": [90, 0, 0], "material": "shadow_gap", "levels": [0, 0], "when": "form == 3"},
+  {"shape": "box", "size": ["gw_ + 0.01", "gh_ + 0.01", 0.02], "at": ["-len / 2 + pw_ * (i + 0.5)", "gy_ - 0.005", "zg_ - 0.05 - dp_ / 2"], "count": "np_", "material": "glass", "levels": [0, 2], "when": "form == 0 || form == 2"},
+  {"shape": "box", "size": ["gw_ + 0.02", 0.05, 0.07], "at": ["-len / 2 + pw_ * (i + 0.5)", "gy_ - 0.01", "zg_ - 0.045 - dp_ / 2"], "count": "np_", "round": 0.003, "material": "frame", "levels": [0, 1], "when": "form == 0 || form == 2"},
+  {"shape": "box", "size": ["gw_ + 0.02", 0.05, 0.07], "at": ["-len / 2 + pw_ * (i + 0.5)", "gy_ + gh_ - 0.04", "zg_ - 0.045 - dp_ / 2"], "count": "np_", "round": 0.003, "material": "frame", "levels": [0, 1], "when": "form == 0 || form == 2"},
+  {"shape": "box", "size": [0.05, "gh_", 0.07], "at": ["-len / 2 + pw_ * (i + 0.5) + (-1) * (gw_ / 2 - 0.02)", "gy_", "zg_ - 0.045 - dp_ / 2"], "count": "np_", "round": 0.003, "material": "frame", "levels": [0, 1], "when": "form == 0 || form == 2"},
+  {"shape": "box", "size": [0.05, "gh_", 0.07], "at": ["-len / 2 + pw_ * (i + 0.5) + (1) * (gw_ / 2 - 0.02)", "gy_", "zg_ - 0.045 - dp_ / 2"], "count": "np_", "round": 0.003, "material": "frame", "levels": [0, 1], "when": "form == 0 || form == 2"},
+  {"shape": "box", "size": ["gw_ + 0.06", 0.025, "0.10"], "at": ["-len / 2 + pw_ * (i + 0.5)", "gy_ - 0.022", "zg_ + 0.01 - dp_ / 2"], "count": "np_", "turn": [8, 0, 0], "round": 0.004, "material": "frame", "levels": [0, 1], "when": "form == 0 || form == 2"},
+  {"shape": "box", "size": [0.016, "h", "t * 0.7"], "at": ["-len / 2 + pw_ * i", 0, "-t * 0.10 - dp_ / 2"], "count": "np_ + 1", "material": "gasket", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", 0.01, "t * 0.7"], "at": [0, "i * (h - 0.010)", "-t * 0.10 - dp_ / 2"], "count": 2, "material": "gasket", "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-((t + dp_ - 0.004) / 2)"], ["((t + dp_ - 0.004) / 2) * tan(min(abs(turn), 150) / 2)", "-((t + dp_ - 0.004) / 2)"], ["((t + dp_ - 0.004) / 2) * sin(min(abs(turn), 150))", "-((t + dp_ - 0.004) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["((t + dp_ - 0.004) / 2) * sin(min(abs(turn), 150))", "((t + dp_ - 0.004) / 2) * cos(min(abs(turn), 150))"], ["((t + dp_ - 0.004) / 2) * tan(min(abs(turn), 150) / 2)", "(t + dp_ - 0.004) / 2"], [0, "(t + dp_ - 0.004) / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "front", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"},
+  {"id": "panels", "name": {"pt": "Painéis", "en": "Panels"}, "is": "np_", "unit": "count"}
+ ]
+}

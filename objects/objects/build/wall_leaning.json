@@ -1,0 +1,48 @@
+{
+ "id": "wall_leaning",
+ "name": {"pt": "Parede inclinada ou em talude", "en": "Leaning wall with glazing"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: walls that lean 5 to 25 degrees, glazing grids of 1.20 to 1.80 m by 80 cm to 1.50 m, mullions of 5 to 8 cm by 12 to 20 cm, frames of 40 to 90 cm",
+ "box": ["len", "h", "t + abs(tan(lean)) * h + 0.1"],
+ "over": 0.05,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.9, "step": 0.01, "default": 0.35},
+  {"id": "lean", "name": {"pt": "Inclinação (para fora + / para dentro -)", "en": "Lean (outward + / inward -)"}, "type": "angle", "unit": "deg", "min": -30, "max": 30, "step": 1, "default": 15},
+  {"id": "skin", "name": {"pt": "Fechamento", "en": "Face"}, "type": "choice", "default": "glazed", "options": [{"id": "glazed", "name": {"pt": "Vidro em grelha", "en": "Glazed grid"}}, {"id": "panels", "name": {"pt": "Painéis lisos", "en": "Smooth panels"}}, {"id": "solid", "name": {"pt": "Maciço", "en": "Solid"}}]},
+  {"id": "bay", "name": {"pt": "Módulo na largura", "en": "Bay"}, "type": "length", "unit": "m", "min": 0.8, "max": 3, "step": 0.05, "default": 1.35, "when": "skin < 2"},
+  {"id": "tier", "name": {"pt": "Módulo na altura", "en": "Tier"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.05, "default": 1.1, "when": "skin < 2"},
+  {"id": "edge", "name": {"pt": "Moldura em volta", "en": "Frame around"}, "type": "length", "unit": "m", "min": 0.1, "max": 1.2, "step": 0.05, "default": 0.35, "when": "skin < 2"},
+  {"id": "stripes", "name": {"pt": "Linhas de cor", "en": "Coloured lines"}, "type": "switch", "default": true, "when": "skin == 0"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass_smoke", "when": "skin == 0"},
+  {"id": "metal", "name": {"pt": "Moldura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_satin"},
+  {"id": "front", "name": {"pt": "Painéis ou parede", "en": "Panels or wall"}, "type": "material", "kinds": ["metal", "paint", "stone", "wall", "concrete", "plaster"], "default": "concrete_white_smooth", "when": "skin > 0"},
+  {"id": "accent", "name": {"pt": "Linhas", "en": "Lines"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_vermilion", "when": "skin == 0 && stripes"}
+ ],
+ "let": [
+  {"id": "zh_", "is": "tan(lean) * h"},
+  {"id": "zo_", "is": "-zh_ / 2"},
+  {"id": "ed_", "is": "min(edge, h * 0.2)"},
+  {"id": "cols", "is": "max(1, min(30, round((len - 2 * ed_) / bay)))"},
+  {"id": "rows", "is": "max(1, min(floor(500 / cols), round((h - 2 * ed_) / tier)))"},
+  {"id": "bw_", "is": "(len - 2 * ed_) / cols"},
+  {"id": "th_", "is": "(h - 2 * ed_) / rows"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2 + zo_", 0], ["t / 2 + zo_", 0], ["t / 2 + zo_ + zh_", "h"], ["-t / 2 + zo_ + zh_", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "front", "levels": [0, 2], "when": "skin == 2"},
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2 + zo_ + zh_ * (0) / h", "0"], ["t / 2 + zo_ + zh_ * (0) / h", "0"], ["t / 2 + zo_ + zh_ * (ed_) / h", "ed_"], ["-t / 2 + zo_ + zh_ * (ed_) / h", "ed_"]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "metal", "levels": [0, 2], "when": "skin < 2"},
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2 + zo_ + zh_ * (h - ed_) / h", "h - ed_"], ["t / 2 + zo_ + zh_ * (h - ed_) / h", "h - ed_"], ["t / 2 + zo_ + zh_ * (h) / h", "h"], ["-t / 2 + zo_ + zh_ * (h) / h", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "metal", "levels": [0, 2], "when": "skin < 2"},
+  {"shape": "prism", "size": ["ed_"], "points": [["-t / 2 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 + zo_ + zh_ * (h - ed_) / h", "h - ed_"], ["-t / 2 + zo_ + zh_ * (h - ed_) / h", "h - ed_"]], "at": ["(i == 0 ? -1 : 1) * (len / 2 - ed_ / 2)", 0, 0], "count": 2, "turn": [0, -90, 0], "joined": true, "material": "metal", "levels": [0, 2], "when": "skin < 2"},
+  {"shape": "prism", "let": [{"id": "ya_", "is": "ed_ + th_ * floor(i / cols) + (skin == 0 ? 0.012 : 0.009)"}, {"id": "yb_", "is": "ed_ + th_ * (floor(i / cols) + 1) - (skin == 0 ? 0.012 : 0.009)"}, {"id": "zk_", "is": "t / 2 - 0.10"}, {"id": "zg_", "is": "skin == 0 ? 0.024 : 0.06"}], "size": ["bw_ - (skin == 0 ? 0.03 : 0.018)"], "points": [["zk_ + zo_ + zh_ * ya_ / h", "ya_"], ["zk_ + zg_ + zo_ + zh_ * ya_ / h", "ya_"], ["zk_ + zg_ + zo_ + zh_ * yb_ / h", "yb_"], ["zk_ + zo_ + zh_ * yb_ / h", "yb_"]], "at": ["-len / 2 + ed_ + bw_ * (i % cols + 0.5)", 0, 0], "pick": "skin", "count": "cols * rows", "turn": [0, -90, 0], "material": ["glass", "front"], "levels": [0, 1], "when": "skin < 2"},
+  {"shape": "prism", "size": ["len - 2 * ed_"], "points": [["t / 2 - 0.10 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 - 0.076 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 - 0.076 + zo_ + zh_ * (h - ed_) / h", "h - ed_"], ["t / 2 - 0.10 + zo_ + zh_ * (h - ed_) / h", "h - ed_"]], "at": [0, 0, 0], "turn": [0, -90, 0], "pick": "skin", "material": ["glass", "front"], "levels": [2, 2], "when": "skin < 2"},
+  {"shape": "prism", "size": [0.06], "points": [["-t / 2 + 0.05 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 - 0.02 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 - 0.02 + zo_ + zh_ * (h - ed_) / h", "h - ed_"], ["-t / 2 + 0.05 + zo_ + zh_ * (h - ed_) / h", "h - ed_"]], "at": ["-len / 2 + ed_ + bw_ * (i + 1)", 0, 0], "count": "cols - 1", "turn": [0, -90, 0], "material": "metal", "levels": [0, 1], "when": "skin == 0"},
+  {"shape": "box", "size": ["len - 2 * ed_", 0.05, "t * 0.55"], "at": [0, "ed_ + th_ * (i + 1) - 0.025", "zo_ + zh_ * (ed_ + th_ * (i + 1)) / h + t * 0.14"], "count": "rows - 1", "turn": ["lean", 0, 0], "material": "metal", "levels": [0, 1], "when": "skin == 0"},
+  {"shape": "box", "size": ["len - 2 * ed_", 0.035, 0.03], "at": [0, "ed_ + th_ * (i + 1) - 0.0175", "zo_ + zh_ * (ed_ + th_ * (i + 1)) / h + t / 2 - 0.01"], "count": "stripes ? rows - 1 : 0", "turn": ["lean", 0, 0], "material": "accent", "levels": [0, 1], "when": "skin == 0"},
+  {"shape": "prism", "size": ["len - 2 * ed_"], "points": [["-t / 2 + 0.02 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 - 0.09 + zo_ + zh_ * ed_ / h", "ed_"], ["t / 2 - 0.09 + zo_ + zh_ * (h - ed_) / h", "h - ed_"], ["-t / 2 + 0.02 + zo_ + zh_ * (h - ed_) / h", "h - ed_"]], "at": [0, 0, 0], "turn": [0, -90, 0], "material": "steel_gap", "levels": [0, 2], "when": "skin == 1"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"},
+  {"id": "out", "name": {"pt": "Balanço no topo", "en": "Overhang at the top"}, "is": "abs(zh_)", "unit": "m"}
+ ]
+}
