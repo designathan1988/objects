@@ -220,11 +220,11 @@
  },
  "carousel_horse": {
   "asset": "carousel_horse",
-  "turn": 0,
+  "turn": 180,
   "quads": [
-   2600,
-   800,
-   180
+   720,
+   220,
+   34
   ],
   "cut": [
    0.225,
@@ -232,39 +232,80 @@
   ],
   "without": [
    [
-    -0.034,
+    -0.007,
     -1,
-    -0.016,
-    0.007,
+    -0.026,
+    0.034,
     0.485,
-    0.026
+    0.016
    ],
    [
-    -0.03,
-    0.695,
     -0.012,
-    0.012,
+    0.695,
+    -0.03,
+    0.03,
     2,
-    0.03
+    0.012
    ],
    [
-    -0.08,
+    -0.06,
     0.86,
     -0.03,
-    0.06,
+    0.08,
     2,
     0.03
    ]
   ],
-  "alone": true
+  "alone": true,
+  "paint": true,
+  "ball": 0.04,
+  "side": 1024,
+  "tones": [
+   "#1f1d18",
+   "#84673f",
+   "#6b675d",
+   "#a39f94"
+  ],
+  "looks": {
+   "cream": [
+    "#c9973a",
+    "#f1e8d4",
+    "#b3202c",
+    "#f0d58a"
+   ],
+   "black": [
+    "#d9b04a",
+    "#2a2624",
+    "#1f6fb0",
+    "#f2e2b0"
+   ],
+   "grey": [
+    "#efe9dc",
+    "#a9aeb2",
+    "#1b7a58",
+    "#f0d58a"
+   ],
+   "bay": [
+    "#1c1512",
+    "#8a4a22",
+    "#d8a832",
+    "#f4ead2"
+   ]
+  },
+  "soft": 2.0,
+  "together": [
+   13,
+   13,
+   60
+  ]
  },
  "elephant": {
   "asset": "elephant_statue",
   "turn": 0,
   "quads": [
-   520,
-   160,
-   36
+   300,
+   90,
+   20
   ],
   "side": 512,
   "without": [
@@ -285,7 +326,9 @@
     1
    ]
   ],
-  "alone": true
+  "alone": true,
+  "stout": 0,
+  "open": true
  },
  "corinth_capital": {
   "asset": "capital_corinth",
@@ -320,7 +363,7 @@
   "quads": [
    5000,
    1600,
-   280
+   170
   ]
  },
  "spout_beast": {
@@ -344,7 +387,9 @@
    600,
    100
   ],
-  "side": 512
+  "side": 512,
+  "stout": 0,
+  "open": true
  },
  "mask_b": {
   "asset": "mascaron_b",
@@ -354,7 +399,9 @@
    600,
    100
   ],
-  "side": 512
+  "side": 512,
+  "stout": 0,
+  "open": true
  },
  "mask_c": {
   "asset": "mascaron_c",
@@ -364,7 +411,9 @@
    600,
    100
   ],
-  "side": 512
+  "side": 512,
+  "stout": 0,
+  "open": true
  },
  "venus": {
   "asset": "venus_smk",
@@ -388,7 +437,9 @@
    0.335,
    2
   ],
-  "alone": true
+  "alone": true,
+  "stout": 0,
+  "open": true
  },
  "rider": {
   "asset": "napoleon_horse",
@@ -396,13 +447,14 @@
   "quads": [
    5600,
    1800,
-   320
+   170
   ],
   "cut": [
    0.05,
    2
   ],
-  "alone": true
+  "alone": true,
+  "ball": 0.02
  },
  "crouching_beast": {
   "asset": "gargoyle_d",

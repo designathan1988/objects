@@ -7,6 +7,7 @@ from lib import *
 from parts import on
 from ride_chair_swing import R4, bulbs, circle, co, leafwork, oval, ring, rod, scaled, si
 import ride_carousel_horse as H
+from sculpted import measured, source_of
 from ride_letters import letter, plate, spread
 
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
@@ -34,7 +35,7 @@ def horse(*parts, when=None):
         q, (x, y, z) = dict(p), p["at"]
         q["at"] = ["px" + (f" + {z} * sa" if z != 0 else "") + (f" + {x} * ca" if x != 0 else ""), f"py + {y}" if y != 0 else "py", "pz" + (f" + {z} * ca" if z != 0 else "") + (f" - {x} * sa" if x != 0 else "")]
         tilt, yaw, _ = p.get("turn", [0, 0, 0])
-        q["turn"], q["let"], q["count"], q["moves"] = [tilt, f"a_ + {yaw}" if yaw else "a_", 0], lets(**HORSE), "nh", "horse"
+        q["turn"], q["let"], q["count"], q["moves"] = [tilt, f"a_ + {yaw}" if yaw else "a_", 0], lets(**HORSE) + list(p.get("let", [])), "nh", "horse"
         if when:
             q["when"] = when
         out.append(q)
@@ -62,13 +63,9 @@ def galloper(n, curls, locks, streams, soft=2):
 
 
 animals = [
-    horse(galloper(7, 6, range(5), range(3)), part("tube", "fair_gold", NEAR, (0, -0.002, 0), points=H.arc(0.21, 1, 179, 6) + H.arc(0.18, 170, 10, 3), path=[[0.012, 0, 0], [0.308, 0, 0]]), lathe(H.TRUNK, [0, 0, 0], SKINS, NEAR, turn=[90, 90, 0], pick="i"), *[lathe([[0.029, 0], [0.0, 0.125]], [-0.172, 0.575, z], SKINS, NEAR, oval=1.4, turn=[-14, 90, 0], pick="i") for z in (0.048, -0.048)],
-          painted(0.139, H.LID, round=0.008), hair(0.12, H.FORELOCK, 2, grain="x"), through(0.35, H.ROLL, "saddle_leather", round=0.025), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
-    horse(galloper(6, 5, (0, 2, 3), (0,), 1), when="row == 1"), horse(galloper(4, 5, (1, 3), (0,), 0), when="row > 1"),
-    horse(prism(0.33, H.evened(H.TORSO, 11), [0, 0, 0], SKINS, NEAR, round=0.1, pick="i"), prism(0.12, [[-0.026, 0], [0.026, 0], [0.0, 0.13]], [-0.175, 0.47, 0], SKINS, NEAR, pick="i"), when="row > 0"),
-    horse(part("tube", CLOTHS, MID, (0, 0, 0), points=H.BARREL, path=[[x, 0, 0] for x in H.CLOTHED], fit=True, pick="i")),
+    horse([{**p, "pick": "i"} for p in measured("carousel_horse", "1.36", [0.03, -0.735, 0], ["gallop_cream", "gallop_black", "gallop_grey", "gallop_cream", "gallop_bay"])]),
     # its pole up to the crank, the rod below into the slot of the deck, the plank for the feet
-    horse(part("tube", "twist_brass", MID, (0, 0, 0), points=eight(0, 0, 0.02874, 8), path=[[0, 0.14, 0], [0, "yk - hb", 0]], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR, hide="bottom"), painted(0.26, H.SHAPE, [1, 1]), painted(0.3, H.SHADE, FAR))]
+    horse(part("tube", "twist_brass", MID, (0, 0, 0), points=eight(0, 0, 0.02874, 8), path=[[0, 0.14, 0], [0, "yk - hb", 0]], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR, hide="bottom"))]
 
 # ------------------------------------------------------------------ round the ride, one thing to a section
 bays = lambda parts, r, y, off=0.0, many=1, id="spin": ring(f"{many} * ns", f"(k + {off}) * 360 / ({many} * ns)", r, y, parts, id)

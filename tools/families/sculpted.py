@@ -17,7 +17,7 @@ def measured(name, size, at=(0, 0, 0), m="stone", levels=(0, 1, 2), **k):
     if "patches" in book:  # many small reliefs
         for lv in levels:
             for q in book["patches"][lv]:
-                skin_ = dict(points=[[u / 1e4, v / 1e4] for u, v in q["laid"]], picture="carved_" + name) if "laid" in q else {}
+                skin_ = dict(points=[[u / 1e4, v / 1e4] for u, v in q["laid"]], **({} if book.get("painted") else dict(picture="carved_" + name))) if "laid" in q else {}
                 out.append(shell(q["across"], [[f"{n_}*{v}" if v else 0 for v in p] for p in q["points"]], 0.002, list(at), m, (lv, lv), steps=1, hide="back left right top bottom", let=let, **skin_, **k))
         return out
     for lv in levels:
@@ -35,7 +35,7 @@ def source_of(*names):
 def reach_of(name):
     """How far a measured body reaches sideways (left, right) and back and forth (back, front), in shares of its height."""
     net = json.load(open(os.path.join(MEASURES, name + ".json")))
-    points = [p for q in (net["patches"][0] if "patches" in net else [net["nets"][0]]) for p in q["points"]]
+    points = [p for q in (sum(net["patches"], []) if "patches" in net else net["nets"]) for p in q["points"]]
     x, z = [p[0] / net["unit"] for p in points], [p[2] / net["unit"] for p in points]
     return min(x), max(x), min(z), max(z)
 

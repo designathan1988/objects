@@ -1,0 +1,80 @@
+{
+ "materials": [
+  [
+   "gallop_cream",
+   "paint",
+   "#ffffff",
+   "carousel_horse_cream",
+   0.28,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "coat": 0.4,
+    "maps": {
+     "color": "textures/carousel_horse_cream_colour.jpg",
+     "normal": "textures/carousel_horse_normal.jpg",
+     "orm": "textures/carousel_horse_orm.jpg"
+    }
+   }
+  ],
+  [
+   "gallop_black",
+   "paint",
+   "#ffffff",
+   "carousel_horse_black",
+   0.28,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "coat": 0.4,
+    "maps": {
+     "color": "textures/carousel_horse_black_colour.jpg",
+     "normal": "textures/carousel_horse_normal.jpg",
+     "orm": "textures/carousel_horse_orm.jpg"
+    }
+   }
+  ],
+  [
+   "gallop_grey",
+   "paint",
+   "#ffffff",
+   "carousel_horse_grey",
+   0.28,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "coat": 0.4,
+    "maps": {
+     "color": "textures/carousel_horse_grey_colour.jpg",
+     "normal": "textures/carousel_horse_normal.jpg",
+     "orm": "textures/carousel_horse_orm.jpg"
+    }
+   }
+  ],
+  [
+   "gallop_bay",
+   "paint",
+   "#ffffff",
+   "carousel_horse_bay",
+   0.28,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "coat": 0.4,
+    "maps": {
+     "color": "textures/carousel_horse_bay_colour.jpg",
+     "normal": "textures/carousel_horse_normal.jpg",
+     "orm": "textures/carousel_horse_orm.jpg"
+    }
+   }
+  ]
+ ]
+}

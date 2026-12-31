@@ -139,6 +139,8 @@ def lighter(recipe, chosen, level, most, worst):
         ways[k] = []
 
     def find(k):
+        if any(l["id"] == "v" for l in raws[k].get("let", [])):  # a body measured by tools/sculpt.py has its own nets for each level, and pictures that fit them
+            return
         for error, change in choices(made[k][0], level) if now[k] else []:
             saved = now[k] - (sum(R.triangles(change(p), level) for p in made[k]) if change else 0)
             if saved > 0:

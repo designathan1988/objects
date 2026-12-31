@@ -7,6 +7,8 @@ One piece of tools/sculpt.json:
   "axis"     [[share of the height, x, z, tilt] ...]: a line inside the body, from its foot to its crown, and how far the feelers point up (90: straight up) from there
   "front"    how much denser the columns stand in front than behind;  "nets": [[columns, rows] ...] for near, medium and far
   "side"     size of the relief picture
+  "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
+  "paint"    true: its own colours too, as <name>_colour, _normal and _orm; "tones" and "looks" paint it anew
   "quads"    [near, medium, far]: how many four-sided meshes. Then the body is covered with even nets that fit together, whatever its limbs, wings and folds, and needs no axis"""
 import json, math, os, sys
 import numpy as np
@@ -32,6 +34,7 @@ def model(asset, turn=0.0, keep=None):
     relief = [os.path.join(folder, "textures", f) for f in os.listdir(os.path.join(folder, "textures"))] if os.path.isdir(os.path.join(folder, "textures")) else []
     relief = next((f for f in relief if "nor_gl" in f), None)
     mat = getattr(m.visual, "material", None)
+    model.paint = getattr(mat, "baseColorTexture", None) or getattr(mat, "image", None)  # its colours, where a recipe asks for them
     if relief is None and getattr(mat, "normalTexture", None) is not None:
         relief = mat.normalTexture
     return out, uv, relief
@@ -124,14 +127,15 @@ def feel(m, plan, columns, rows):
     return grid
 
 
-def smooth_net(grid, wide, high, closed=True):
+def smooth_net(grid, wide, high, closed=True, chain=False):
     """The net as the engine draws it: flat between its points, its normals those of recipe.py `shelled`, melting from point to point."""
     from scipy import ndimage as nd
     sys.path.insert(0, ROOT)
     from recipe import shelled
     rows, columns = grid.shape[:2]
-    made = shelled(dict(part=0, shape="shell", size=[0.002], path=np.round(grid, 4).reshape(-1, 3).tolist(), across=columns, steps=1), 0)
-    normal = np.array(made[5], float).reshape(rows, columns, 3)
+    said = np.concatenate([grid[:1], grid, grid[-1:]]) if columns == 2 and chain else grid  # as it stands among others in one chain (chained)
+    made = shelled(dict(part=0, shape="shell", size=[0.002], path=np.round(said, 4).reshape(-1, 3).tolist(), across=columns, steps=1), 0)
+    normal = np.array(made[5], float).reshape(len(said), columns, 3)[1 if len(said) > rows else 0:][:rows]
     v, u = np.meshgrid((np.arange(high) + 0.5) / high * (rows - 1), (np.arange(wide) + 0.5) / wide * (columns - 1), indexing="ij")
     at = lambda f: np.stack([nd.map_coordinates(f[..., k], [v, u], order=1, mode="nearest") for k in range(3)], -1)
     r, c = np.minimum(v.astype(int), rows - 2), np.minimum(u.astype(int), columns - 2)
@@ -237,6 +241,9 @@ def stout(w, plan):
     full[tuple(((dots - low) / pitch).astype(int).T)] = True
     far = nd.distance_transform_edt(~full) * pitch
     body = far <= more
+    for x0, y0, z0, x1, y1, z1 in plan.get("lid", []):  # a board over a large opening
+        a, b = (np.clip(((np.array(q) - low) / pitch).astype(int), 0, size) for q in ((x0, y0, z0), (x1, y1, z1)))
+        body[a[0]:b[0], a[1]:b[1], a[2]:b[2]] = True
     if plan.get("closed", True):  # hollow scans stand open below, or behind: a board closes them while they are filled
         k = int(round((more + 5 * pitch) / pitch))
         for axis, end in ((1, 0),) + (((2, 0),) if plan.get("back") else ()):
@@ -247,7 +254,17 @@ def stout(w, plan):
             board[tuple(at)] = nd.binary_fill_holes(nd.binary_closing(shade, iterations=6))
             body = nd.binary_fill_holes(body | board) & ~(board & ~body)
         body = nd.binary_opening(body, iterations=1) | (far <= more)
-    field = nd.gaussian_filter(nd.distance_transform_edt(body) - nd.distance_transform_edt(~body), 0.9)
+        ball = plan.get("ball", 0.016)  # what a ball of this size cannot reach from outside lies within: a hollow cast with holes for a pole or a bolt
+        clear = far > more + ball
+        named, _ = nd.label(clear)
+        rim = np.unique(np.concatenate([named[k].ravel() for k in (0, -1)] + [named[:, k].ravel() for k in (0, -1)] + [named[:, :, k].ravel() for k in (0, -1)]))
+        outside = np.isin(named, rim[rim > 0])
+        shut, many = nd.label((nd.distance_transform_edt(~outside) * pitch > ball + 1.5 * pitch) & ~body)
+        if many:
+            deep = nd.maximum(far, shut, np.arange(1, many + 1))
+            body |= np.isin(shut, np.nonzero(deep > more + 0.6 * ball)[0] + 1)
+            body = nd.binary_fill_holes(body)
+    field = nd.gaussian_filter(nd.distance_transform_edt(body) - nd.distance_transform_edt(~body), plan.get("soft", 0.9))
     v, f, _, _ = marching_cubes(field.astype(np.float32), 0.0)
     out = trimesh.Trimesh(v * pitch + low + pitch / 2, f[:, ::-1], process=True)
     if out.volume < 0:
@@ -295,7 +312,7 @@ def patches_of(f):
         other, e = hit
         return other, (e - (side + 2)) % 4  # its opposite side lies against ours
 
-    def grow(seed, most=28):
+    def grow(seed, most=40):
         cells, used = [[(seed, 0)]], {seed}
         ok = lambda n: n is not None and free[n[0]] and n[0] not in used
         stuck = set()
@@ -330,7 +347,7 @@ def patches_of(f):
     rng, out, left = np.random.default_rng(3), [], list(range(len(f)))
     while free.any():
         left = [q for q in left if free[q]]
-        tries = [left[k] for k in rng.integers(0, len(left), min(24, len(left)))]
+        tries = left if len(left) < 1200 else [left[k] for k in rng.integers(0, len(left), 60)]
         cells = max((grow(q) for q in tries), key=lambda c: len(c) * len(c[0]) * (1 + 0.05 * min(len(c), len(c[0]))))
         for r in cells:
             for q, _ in r:
@@ -340,6 +357,25 @@ def patches_of(f):
         rows.append([corner(c, 3) for c in cells[-1]] + [corner(cells[-1][-1], 2)])
         out.append(np.array(rows))
     return out
+
+
+def chained(fields):
+    """All strips of a level in one net two points wide, one after another. Between two of them the net draws together in a point and opens again: what lies there has no width, and the doubled ends leave the normals as they are."""
+    out = [q for q in fields if not q.get("strip")]
+    strips = [q for q in fields if q.get("strip")]
+    if not strips:
+        return out
+    left, start = [(q["points"], q.get("laid")) for q in strips], np.zeros(3)
+    points, laid = [], []
+    while left:  # each time the one that begins nearest to where the last one ended
+        k = min(range(len(left)), key=lambda k: np.linalg.norm(left[k][0][0].mean(0) - start))
+        p, l = left.pop(k)
+        first, last = np.repeat(p[:1, :1], 2, 1), np.repeat(p[-1:, 1:], 2, 1)
+        points += ([first] if points else []) + [p[:1], p, p[-1:]] + ([last] if left else [])
+        if l is not None:
+            laid += ([np.repeat(l[:1, :1], 2, 1)] if laid else []) + [l[:1], l, l[-1:]] + ([np.repeat(l[-1:, 1:], 2, 1)] if left else [])
+        start = p[-1].mean(0)
+    return out + [dict(points=np.concatenate(points), **({"laid": np.concatenate(laid)} if laid else {}))]
 
 
 def nets_of(m, uv, own_pic, plan, name):
@@ -352,8 +388,20 @@ def nets_of(m, uv, own_pic, plan, name):
     on = stout(w, plan) if plan.get("stout", 0.006) else None
     for k, many in enumerate(plan["quads"]):
         v, f = quads_of(w, many, plan, on)
-        levels.append([dict(points=v[p], level=k) for p in patches_of(f)])
+        together = plan.get("together", [8, 8, 40])[k]  # fields of fewer meshes than this go as single strips into one chain
+        out = []
+        for p in patches_of(f):
+            r, c = p.shape[0] - 1, p.shape[1] - 1
+            if r * c >= together:
+                out.append(dict(points=v[p], level=k))
+                continue
+            p = p if r >= c else np.rot90(p)
+            out += [dict(points=v[p[:, q:q + 2]], level=k, strip=True) for q in range(p.shape[1] - 1)]
+        levels.append(out)
     span = lambda g: (np.linalg.norm(np.diff(g, axis=1), axis=2).mean(0).sum(), np.linalg.norm(np.diff(g, axis=0), axis=2).mean(1).sum())
+    for q in [q for l in levels for q in l]:  # each field lies down, so that they share a picture well
+        if not q.get("strip") and span(q["points"])[1] > span(q["points"])[0]:
+            q["points"] = np.rot90(q["points"]).copy()
     fields = [q for l in levels[:2] for q in l]
 
     def pack(scale):
@@ -382,7 +430,7 @@ def nets_of(m, uv, own_pic, plan, name):
     P, N, T, slot = [], [], [], []
     for q in fields:
         pw, ph = q["px"]
-        p, du, dv, n = smooth_net(q["points"], pw, ph)
+        p, du, dv, n = smooth_net(q["points"], pw, ph, chain=q.get("strip", False))
         P.append(p.reshape(-1, 3)); N.append(n.reshape(-1, 3)); T.append(du.reshape(-1, 3)); slot.append((q, pw * ph))
     P, N, T = map(np.concatenate, (P, N, T))
     T = unit(T - N * (T * N).sum(-1, keepdims=True)); B = np.cross(N, T)
@@ -400,6 +448,18 @@ def nets_of(m, uv, own_pic, plan, name):
     look[ray[good]], where[ray[good]] = true[good], at[good]
     q3 = np.stack([(look * T).sum(-1), (look * B).sum(-1), (look * N).sum(-1)], -1)
     q3[:, 2] = np.maximum(q3[:, 2], 0.2); q3 = unit(q3)
+    colour = None
+    if plan.get("paint"):  # its own colours, as they were seen
+        from PIL import Image as I
+        pic = np.asarray(model.paint.convert("RGB"), np.float32)
+        st = (uv[m.faces[hit]] * bary[..., None]).sum(1)
+        hh, ww = pic.shape[:2]
+        colour = np.full((len(P), 3), np.nan)
+        colour[ray] = np.stack([nd.map_coordinates(pic[..., k], [(1 - st[:, 1]) % 1 * hh - 0.5, st[:, 0] % 1 * ww - 0.5], order=1, mode="wrap") for k in range(3)], -1)
+        lost = np.isnan(colour[:, 0])
+        if lost.any():
+            from scipy.spatial import cKDTree as Tree
+            colour[lost] = colour[~lost][Tree(P[~lost]).query(P[lost])[1]]
     # how open the body lies, felt from its own corners
     rays = unit(np.random.default_rng(7).normal(size=(96, 3)))
     wn = w.vertex_normals
@@ -414,17 +474,46 @@ def nets_of(m, uv, own_pic, plan, name):
     d, k = cKDTree(w.vertices).query(where, 4)
     d = 1 / (d + 1e-5)
     ao = (lit[k] * d).sum(1) / d.sum(1)
-    start = 0
+    start, seen = 0, np.zeros((side, side, 3), np.float32) + 128
     for q, many in slot:
         pw, ph = q["px"]; x0, y0 = q["at"]
         part = slice(start, start + many); start += many
         put = np.dstack([(q3[part, 0] * 0.5 + 0.5).reshape(ph, pw), (q3[part, 1] * 0.5 + 0.5).reshape(ph, pw), ao[part].reshape(ph, pw), np.ones((ph, pw))])
+        if colour is not None:
+            seen[y0 - 2:y0 + ph + 2, x0 - 2:x0 + pw + 2] = np.pad(colour[part].reshape(ph, pw, 3), ((2, 2), (2, 2), (0, 0)), mode="edge")
         picture[y0 - 2:y0 + ph + 2, x0 - 2:x0 + pw + 2] = np.pad(put, ((2, 2), (2, 2), (0, 0)), mode="edge")
         rows, columns = q["points"].shape[:2]
         fu, fv = np.meshgrid(np.linspace(0, 1, columns), np.linspace(0, 1, rows))
         q["laid"] = np.stack([(x0 + fu * pw) / side, (y0 + fv * ph) / side], -1)
-    Image.fromarray((np.clip(picture[::-1], 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA").save(os.path.join(ROOT, "objects", "textures", f"carved_{name}.png"), optimize=True)
+    levels = [chained(l) for l in levels]
+    byte = lambda a: (np.clip(a[::-1], 0, 1) * 255 + 0.5).astype(np.uint8)
+    to = lambda end: os.path.join(ROOT, "objects", "textures", name + end)
+    if colour is None:
+        Image.fromarray(byte(picture), "RGBA").save(os.path.join(ROOT, "objects", "textures", f"carved_{name}.png"), optimize=True)
+        return levels, lo
+    z = np.sqrt(np.clip(1 - ((picture[..., :2] * 2 - 1) ** 2).sum(-1), 0.04, 1))
+    Image.fromarray(byte(np.dstack([picture[..., :2], z * 0.5 + 0.5]))).save(to("_normal.jpg"), quality=88)
+    Image.fromarray(byte(np.dstack([picture[..., 2], np.full((side, side), 0.5), np.zeros((side, side))]))).save(to("_orm.jpg"), quality=85)
+    for end, look in painted(seen, picture[..., 2], plan).items():
+        Image.fromarray(byte(look)).save(to(end + "_colour.jpg"), quality=88)
     return levels, lo
+
+
+def painted(seen, open_, plan):
+    """The colours of the model, evened and brought to life: {"": as they are} or, with "looks", painted anew. A look names the paint of each of the "tones" the model shows, from the darkest to the lightest; its shades stay."""
+    c = np.clip(seen / 255, 0, 1)
+    if plan.get("light"):
+        c = np.clip(c * plan["light"], 0, 1)
+    if "looks" not in plan:
+        return {"": c}
+    hexa = lambda t: np.array([int(t[k:k + 2], 16) / 255 for k in (1, 3, 5)])
+    tones = np.array([hexa(t) for t in plan["tones"]])
+    to = lambda a: np.concatenate([a.mean(-1, keepdims=True) * 0.55, (a - a.mean(-1, keepdims=True)) * 3.2], -1)
+    far = np.linalg.norm(to(c)[..., None, :] - to(tones), axis=-1)
+    share = np.exp(-(far / 0.045) ** 2) + 1e-9
+    share /= share.sum(-1, keepdims=True)
+    shade = np.clip(c.mean(-1, keepdims=True) / np.maximum((share[..., None] * tones).sum(-2).mean(-1, keepdims=True), 0.05), 0.55, 1.35)
+    return {"_" + key: np.clip((share[..., None] * np.array([hexa(t) for t in paints])).sum(-2) * shade, 0, 1) for key, paints in plan["looks"].items()}
 
 
 def own_relief(m, uv, own, tris, bary, true):
@@ -455,7 +544,7 @@ def measure(name):
         levels, dots = nets_of(m, uv, own, plan, name)
         os.makedirs(OUT, exist_ok=True)
         whole = lambda x: np.round(x * 10000).astype(int).reshape(-1, len(x.shape) and x.shape[-1]).tolist()
-        json.dump(dict(source=plan.get("from") or json.load(open(os.path.join(KEPT, plan["asset"], "source.json")))["source"], unit=10000, patches=[[dict(across=q["points"].shape[1], points=whole(q["points"]), **({"laid": whole(q["laid"])} if "laid" in q else {})) for q in l] for l in levels]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
+        json.dump(dict(source=plan.get("from") or json.load(open(os.path.join(KEPT, plan["asset"], "source.json")))["source"], unit=10000, painted=bool(plan.get("paint")), patches=[[dict(across=q["points"].shape[1], points=whole(q["points"]), **({"laid": whole(q["laid"])} if "laid" in q else {})) for q in l] for l in levels]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
         print(f"{name}: {len(m.faces)} triangles measured; fields {[len(l) for l in levels]}, triangles {[sum(2 * (q['points'].shape[0] - 1) * (q['points'].shape[1] - 1) for q in l) for l in levels]}, {dots:.0f} dots to its height")
         return
     nets = [feel(m, plan, *n) for n in plan["nets"]]
