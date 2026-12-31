@@ -1,0 +1,57 @@
+{
+ "id": "ceiling_coffered",
+ "name": {"pt": "Teto em caixotões", "en": "Coffered ceiling"},
+ "group": "build.finishes",
+ "place": "ceiling",
+ "source": "Market sizes: coffers of 60 cm to 1.50 m between beams of 10 to 30 cm, 10 to 45 cm deep, going in by one to four steps; a rose or a star in each",
+ "box": ["w", "h", "d"],
+ "mount": 2.5,
+ "rest": "ceiling",
+ "over": 0.012,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 16, "step": 0.001, "default": 4.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.2, "max": 16, "step": 0.001, "default": 3.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do forro", "en": "Depth of the ceiling"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.9, "step": 0.001, "default": 0.24, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Tamanho do caixotão", "en": "Size of a coffer"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.4, "step": 0.05, "default": 0.95},
+  {"id": "beam", "name": {"pt": "Largura da viga", "en": "Width of the beams"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.5, "step": 0.005, "default": 0.16},
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 3},
+  {"id": "motif", "name": {"pt": "Ornamento", "en": "Ornament"}, "type": "choice", "default": "rose", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "rose", "name": {"pt": "Rosa", "en": "Rose"}}, {"id": "wreath", "name": {"pt": "Coroa", "en": "Wreath"}}, {"id": "shield", "name": {"pt": "Brasão", "en": "Shield"}}]},
+  {"id": "beads", "name": {"pt": "Fio de pérolas nas vigas", "en": "Bead line on the beams"}, "type": "switch", "default": true, "when": "motif > 0"},
+  {"id": "body", "name": {"pt": "Gesso", "en": "Plaster"}, "type": "material", "kinds": ["wall", "plaster", "paint", "wood", "stone"], "default": "wall_white"},
+  {"id": "field", "name": {"pt": "Fundo", "en": "Ground"}, "type": "material", "kinds": ["wall", "plaster", "paint", "wood", "stone"], "default": "painted_navy"},
+  {"id": "gilt", "name": {"pt": "Ornamentos", "en": "Ornament"}, "type": "material", "kinds": ["metal", "wall", "plaster", "paint", "wood", "stone"], "default": "gold", "when": "motif > 0"}
+ ],
+ "let": [
+  {"id": "k0", "is": "max(1, sqrt(w * d / (size * size) / 90))"},
+  {"id": "nx", "is": "max(1, round((w - beam) / (size * k0 + beam)))"},
+  {"id": "nz", "is": "max(1, round((d - beam) / (size * k0 + beam)))"},
+  {"id": "bw", "is": "min(beam, min(w / (nx + 1), d / (nz + 1)) * 0.45)"},
+  {"id": "ox_", "is": "(w - bw * (nx + 1)) / nx"},
+  {"id": "oz_", "is": "(d - bw * (nz + 1)) / nz"},
+  {"id": "ns_", "is": "steps"},
+  {"id": "low_", "is": "h * 0.22"},
+  {"id": "dh_", "is": "h - 0.018 - low_"},
+  {"id": "tr_", "is": "min(ox_, oz_) * 0.24 / ns_"},
+  {"id": "mo_", "is": "(min(ox_, oz_) - 2 * tr_ * ns_) * 0.86"},
+  {"id": "px", "is": "ox_"},
+  {"id": "pz", "is": "oz_"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.02, "d"], "at": [0, "h - 0.02", 0], "hide": ["top"], "material": "field", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw", "h - 0.018", "d"], "at": ["-w / 2 + bw / 2 + (ox_ + bw) * i", 0, 0], "count": "nx + 1", "round": 0.006, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - 0.018", "bw - 0.0004"], "at": [0, 0.0004, "-d / 2 + bw / 2 + (oz_ + bw) * i"], "count": "nz + 1", "round": 0.006, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "c_", "is": "floor(i / ns_)"}, {"id": "k_", "is": "i % ns_"}, {"id": "ax", "is": "ox_ / 2 + 0.002"}, {"id": "az", "is": "oz_ / 2 + 0.002"}, {"id": "iw_", "is": "tr_ * (k_ + 1)"}], "size": ["dh_ / ns_ + 0.002"], "points": [["-ax", "-az"], ["ax", "-az"], ["ax", "az"], ["-ax", "az"]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (c_ % nx)", "low_ + dh_ / ns_ * (k_ + 0.5)", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(c_ / nx)"], "count": "nx * nz * ns_", "holes": [[["-ax + iw_", "-az + iw_"], ["ax - iw_", "-az + iw_"], ["ax - iw_", "az - iw_"], ["-ax + iw_", "az - iw_"]]], "turn": [90, 0, 0], "round": 0.004, "material": "body", "levels": [0, 1]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 3)"}], "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(mo_) / 2", "-(mo_) / 2", 0], ["(mo_) / 2", "-(mo_) / 2", 0], ["-(mo_) / 2", "(mo_) / 2", 0], ["(mo_) / 2", "(mo_) / 2", 0]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (j_ % nx)", "(h - 0.02) - (min(0.05, mo_ * 0.10)) * (i % 3 + 1) / 3", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(j_ / nx)"], "across": 2, "picture": "carved_rosette", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 0, 0], "count": "3 * (nx * nz)", "when": "motif == 1", "material": "gilt", "levels": [0, 0]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 1)"}], "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(mo_) / 2", "-(mo_) / 2", 0], ["(mo_) / 2", "-(mo_) / 2", 0], ["-(mo_) / 2", "(mo_) / 2", 0], ["(mo_) / 2", "(mo_) / 2", 0]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (j_ % nx)", "(h - 0.02) - (min(0.05, mo_ * 0.10)) * 0.5", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(j_ / nx)"], "across": 2, "picture": "carved_rosette", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 0, 0], "count": "nx * nz", "when": "motif == 1", "material": "gilt", "levels": [1, 1]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 3)"}], "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(mo_) / 2", "-(mo_) / 2", 0], ["(mo_) / 2", "-(mo_) / 2", 0], ["-(mo_) / 2", "(mo_) / 2", 0], ["(mo_) / 2", "(mo_) / 2", 0]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (j_ % nx)", "(h - 0.02) - (min(0.05, mo_ * 0.10)) * (i % 3 + 1) / 3", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(j_ / nx)"], "across": 2, "picture": "carved_wreath", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 0, 0], "count": "3 * (nx * nz)", "when": "motif == 2", "material": "gilt", "levels": [0, 0]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 1)"}], "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(mo_) / 2", "-(mo_) / 2", 0], ["(mo_) / 2", "-(mo_) / 2", 0], ["-(mo_) / 2", "(mo_) / 2", 0], ["(mo_) / 2", "(mo_) / 2", 0]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (j_ % nx)", "(h - 0.02) - (min(0.05, mo_ * 0.10)) * 0.5", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(j_ / nx)"], "across": 2, "picture": "carved_wreath", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 0, 0], "count": "nx * nz", "when": "motif == 2", "material": "gilt", "levels": [1, 1]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 3)"}], "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(mo_) / 2", "-(mo_) / 2", 0], ["(mo_) / 2", "-(mo_) / 2", 0], ["-(mo_) / 2", "(mo_) / 2", 0], ["(mo_) / 2", "(mo_) / 2", 0]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (j_ % nx)", "(h - 0.02) - (min(0.05, mo_ * 0.10)) * (i % 3 + 1) / 3", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(j_ / nx)"], "across": 2, "picture": "carved_shield", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 0, 0], "count": "3 * (nx * nz)", "when": "motif == 3", "material": "gilt", "levels": [0, 0]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 1)"}], "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(mo_) / 2", "-(mo_) / 2", 0], ["(mo_) / 2", "-(mo_) / 2", 0], ["-(mo_) / 2", "(mo_) / 2", 0], ["(mo_) / 2", "(mo_) / 2", 0]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (j_ % nx)", "(h - 0.02) - (min(0.05, mo_ * 0.10)) * 0.5", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(j_ / nx)"], "across": 2, "picture": "carved_shield", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 0, 0], "count": "nx * nz", "when": "motif == 3", "material": "gilt", "levels": [1, 1]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 1)"}], "size": [0.002], "points": [[0, 0], ["max(1, round((ox_ + bw) / (bw * 0.34 * 6)))", 0], [0, 1], ["max(1, round((ox_ + bw) / (bw * 0.34 * 6)))", 1]], "path": [["-(ox_ + bw) / 2", "-(bw * 0.34) / 2", 0], ["(ox_ + bw) / 2", "-(bw * 0.34) / 2", 0], ["-(ox_ + bw) / 2", "(bw * 0.34) / 2", 0], ["(ox_ + bw) / 2", "(bw * 0.34) / 2", 0]], "at": ["-w / 2 + bw + ox_ / 2 + (ox_ + bw) * (j_ % nx)", "(0.0004) - (0.008) * (i % 1 + 1) / 1", "-d / 2 + bw / 2 + (oz_ + bw) * floor(j_ / nx)"], "across": 2, "picture": "carved_beads~", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 0, 0], "count": "1 * (nx * (nz + 1))", "when": "beads && motif > 0", "material": "gilt", "levels": [0, 0]},
+  {"shape": "shell", "let": [{"id": "j_", "is": "floor(i / 1)"}], "size": [0.002], "points": [[0, 0], ["max(1, round((oz_ + bw) / (bw * 0.34 * 6)))", 0], [0, 1], ["max(1, round((oz_ + bw) / (bw * 0.34 * 6)))", 1]], "path": [["-(oz_ + bw) / 2", "-(bw * 0.34) / 2", 0], ["(oz_ + bw) / 2", "-(bw * 0.34) / 2", 0], ["-(oz_ + bw) / 2", "(bw * 0.34) / 2", 0], ["(oz_ + bw) / 2", "(bw * 0.34) / 2", 0]], "at": ["-w / 2 + bw / 2 + (ox_ + bw) * (j_ % (nx + 1))", "(0.0004) - (0.008) * (i % 1 + 1) / 1", "-d / 2 + bw + oz_ / 2 + (oz_ + bw) * floor(j_ / (nx + 1))"], "across": 2, "picture": "carved_beads~", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [90, 90, 0], "count": "1 * (nz * (nx + 1))", "when": "beads && motif > 0", "material": "gilt", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "coffers", "name": {"pt": "Caixotões", "en": "Coffers"}, "is": "nx * nz", "unit": "count"}
+ ]
+}

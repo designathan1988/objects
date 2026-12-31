@@ -1,0 +1,681 @@
+{
+"materials": [
+[
+"hydraulic_star",
+"none",
+"#bcbcbc",
+"hydraulic_star",
+0.62,
+0,
+"hydraulic",
+[
+"Ladrilho hidráulico, estrela",
+"Cement tile, star"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"hydraulic_flower",
+"none",
+"#bcbcbc",
+"hydraulic_flower",
+0.62,
+0,
+"hydraulic",
+[
+"Ladrilho hidráulico, flor",
+"Cement tile, flower"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"hydraulic_circles",
+"none",
+"#bcbcbc",
+"hydraulic_circles",
+0.62,
+0,
+"hydraulic",
+[
+"Ladrilho hidráulico, círculos",
+"Cement tile, circles"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"hydraulic_lattice",
+"none",
+"#bcbcbc",
+"hydraulic_lattice",
+0.62,
+0,
+"hydraulic",
+[
+"Ladrilho hidráulico, treliça",
+"Cement tile, lattice"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"hydraulic_cubes",
+"none",
+"#bcbcbc",
+"hydraulic_cubes",
+0.62,
+0,
+"hydraulic",
+[
+"Ladrilho hidráulico, cubos",
+"Cement tile, cubes"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"hydraulic_fans",
+"none",
+"#bcbcbc",
+"hydraulic_fans",
+0.62,
+0,
+"hydraulic",
+[
+"Ladrilho hidráulico, leques",
+"Cement tile, fans"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"hydraulic_border",
+"none",
+"#bcbcbc",
+"hydraulic_border",
+0.62,
+0,
+null,
+[
+"Ladrilho hidráulico, faixa",
+"Cement tile, border"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"azulejo_star",
+"none",
+"#bcbcbc",
+"azulejo_star",
+0.1,
+0,
+"azulejo",
+[
+"Azulejo pintado, estrela",
+"Painted tile, star"
+],
+{
+"tile_m": 0.56,
+"normal": 1.0,
+"coat": 0.6
+}
+],
+[
+"azulejo_leaves",
+"none",
+"#bcbcbc",
+"azulejo_leaves",
+0.1,
+0,
+"azulejo",
+[
+"Azulejo pintado, folhas",
+"Painted tile, leaves"
+],
+{
+"tile_m": 0.56,
+"normal": 1.0,
+"coat": 0.6
+}
+],
+[
+"azulejo_points",
+"none",
+"#bcbcbc",
+"azulejo_points",
+0.1,
+0,
+"azulejo",
+[
+"Azulejo pintado, pontas",
+"Painted tile, points"
+],
+{
+"tile_m": 0.56,
+"normal": 1.0,
+"coat": 0.6
+}
+],
+[
+"mosaic_field",
+"none",
+"#bcbcbc",
+"mosaic_field",
+0.42,
+0,
+"mosaic",
+[
+"Mosaico claro",
+"Light mosaic"
+],
+{
+"tile_m": 0.72,
+"normal": 1.0
+}
+],
+[
+"mosaic_meander",
+"none",
+"#bcbcbc",
+"mosaic_meander",
+0.42,
+0,
+null,
+[
+"Mosaico, grega",
+"Mosaic, key pattern"
+],
+{
+"tile_m": 0.72,
+"normal": 1.0
+}
+],
+[
+"mosaic_plait",
+"none",
+"#bcbcbc",
+"mosaic_plait",
+0.42,
+0,
+null,
+[
+"Mosaico, trança",
+"Mosaic, plait"
+],
+{
+"tile_m": 0.72,
+"normal": 1.0
+}
+],
+[
+"mosaic_medallion",
+"none",
+"#bcbcbc",
+"mosaic_medallion",
+0.42,
+0,
+null,
+[
+"Mosaico, medalhão",
+"Mosaic, medallion"
+],
+{
+"tile_m": 2.0,
+"normal": 1.0
+}
+],
+[
+"inlay_squares",
+"none",
+"#bcbcbc",
+"inlay_squares",
+0.14,
+0,
+"inlay",
+[
+"Mármores embutidos, quadrados",
+"Inlaid marble, squares"
+],
+{
+"tile_m": 1.0,
+"normal": 1.0,
+"coat": 0.3
+}
+],
+[
+"inlay_loops",
+"none",
+"#bcbcbc",
+"inlay_loops",
+0.14,
+0,
+"inlay",
+[
+"Mármores embutidos, discos",
+"Inlaid marble, discs"
+],
+{
+"tile_m": 1.6,
+"normal": 1.0,
+"coat": 0.3
+}
+],
+[
+"inlay_lozenge",
+"none",
+"#bcbcbc",
+"inlay_lozenge",
+0.14,
+0,
+"inlay",
+[
+"Mármores embutidos, losangos",
+"Inlaid marble, lozenges"
+],
+{
+"tile_m": 1.2,
+"normal": 1.0,
+"coat": 0.3
+}
+],
+[
+"tatami_new",
+"none",
+"#b4bb9f",
+"tatami",
+0.72,
+0,
+"tatami",
+[
+"Palha nova",
+"New rush"
+],
+{
+"tile_m": 0.45,
+"normal": 1.0
+}
+],
+[
+"tatami_old",
+"none",
+"#c6b69a",
+"tatami",
+0.72,
+0,
+"tatami",
+[
+"Palha velha",
+"Old rush"
+],
+{
+"tile_m": 0.45,
+"normal": 1.0
+}
+],
+[
+"wallpaper_damask",
+"none",
+"#bcbcbc",
+"wallpaper_damask",
+0.8,
+0,
+"wallpaper",
+[
+"Papel, adamascado",
+"Paper, damask"
+],
+{
+"tile_m": 0.64,
+"normal": 1.0
+}
+],
+[
+"wallpaper_leaves",
+"none",
+"#bcbcbc",
+"wallpaper_leaves",
+0.8,
+0,
+"wallpaper",
+[
+"Papel, folhagem",
+"Paper, leaves"
+],
+{
+"tile_m": 0.53,
+"normal": 1.0
+}
+],
+[
+"wallpaper_sprig",
+"none",
+"#bcbcbc",
+"wallpaper_sprig",
+0.8,
+0,
+"wallpaper",
+[
+"Papel, raminhos",
+"Paper, sprigs"
+],
+{
+"tile_m": 0.53,
+"normal": 1.0
+}
+],
+[
+"wallpaper_stripe",
+"none",
+"#bcbcbc",
+"wallpaper_stripe",
+0.8,
+0,
+"wallpaper",
+[
+"Papel, listras",
+"Paper, stripes"
+],
+{
+"tile_m": 0.53,
+"normal": 1.0
+}
+],
+[
+"wallpaper_fans",
+"none",
+"#bcbcbc",
+"wallpaper_fans",
+0.8,
+0,
+"wallpaper",
+[
+"Papel, leques",
+"Paper, fans"
+],
+{
+"tile_m": 0.6,
+"normal": 1.0
+}
+],
+[
+"wallpaper_birds",
+"none",
+"#bcbcbc",
+"wallpaper_birds",
+0.8,
+0,
+"wallpaper",
+[
+"Papel, pássaros",
+"Paper, birds"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"damask_red",
+"none",
+"#ff6a55",
+"wallpaper_damask",
+0.6,
+0,
+"wallpaper",
+[
+"Seda vermelha adamascada",
+"Red damask silk"
+],
+{
+"tile_m": 0.64,
+"normal": 1.0,
+"sheen": 0.4
+}
+],
+[
+"damask_gold",
+"none",
+"#ffdf8e",
+"wallpaper_damask",
+0.6,
+0,
+"wallpaper",
+[
+"Seda dourada adamascada",
+"Gold damask silk"
+],
+{
+"tile_m": 0.64,
+"normal": 1.0,
+"sheen": 0.4
+}
+],
+[
+"millefleurs",
+"none",
+"#bcbcbc",
+"millefleurs",
+0.93,
+0,
+null,
+[
+"Lã florida",
+"Flowered wool"
+],
+{
+"tile_m": 1.0,
+"normal": 1.0
+}
+],
+[
+"tapestry_border",
+"none",
+"#bcbcbc",
+"tapestry_border",
+0.93,
+0,
+null,
+[
+"Barra da tapeçaria",
+"Tapestry border"
+],
+{
+"tile_m": 1.0,
+"normal": 1.0
+}
+],
+[
+"woven",
+"none",
+"#bcbcbc",
+null,
+0.93,
+0,
+null,
+[
+"Figura tecida",
+"Woven figure"
+],
+{
+"tile_m": 1.0,
+"normal": 1.0
+}
+],
+[
+"fresco_garden",
+"none",
+"#bcbcbc",
+"fresco_garden",
+0.9,
+0,
+null,
+[
+"Afresco, jardim",
+"Fresco, garden"
+],
+{
+"tile_m": 2.4,
+"normal": 1.0
+}
+],
+[
+"fresco_red",
+"none",
+"#bcbcbc",
+"fresco_red",
+0.9,
+0,
+"fresco",
+[
+"Afresco vermelho",
+"Red fresco"
+],
+{
+"tile_m": 1.2,
+"normal": 1.0
+}
+],
+[
+"fresco_ochre",
+"none",
+"#bcbcbc",
+"fresco_ochre",
+0.9,
+0,
+"fresco",
+[
+"Afresco ocre",
+"Ochre fresco"
+],
+{
+"tile_m": 1.2,
+"normal": 1.0
+}
+],
+[
+"fresco_black",
+"none",
+"#bcbcbc",
+"fresco_black",
+0.9,
+0,
+"fresco",
+[
+"Afresco preto",
+"Black fresco"
+],
+{
+"tile_m": 1.2,
+"normal": 1.0
+}
+],
+[
+"sky_painted",
+"none",
+"#bcbcbc",
+"sky_painted",
+0.88,
+0,
+null,
+[
+"Céu pintado",
+"Painted sky"
+],
+{
+"tile_m": 4.0,
+"normal": 1.0
+}
+],
+[
+"prayer_rug",
+"none",
+"#bcbcbc",
+"prayer_rug",
+0.95,
+0,
+null,
+[
+"Tapete de oração",
+"Prayer rug"
+],
+{
+"tile_m": 1.2,
+"normal": 1.0
+}
+],
+[
+"stretch_gloss",
+"paint",
+"#eef0ef",
+null,
+0.04,
+0,
+"stretch",
+[
+"Branco espelhado",
+"White mirror gloss"
+],
+{
+"coat": 1.0
+}
+],
+[
+"stretch_gloss_black",
+"paint",
+"#1b1d1f",
+null,
+0.04,
+0,
+"stretch",
+[
+"Preto espelhado",
+"Black mirror gloss"
+],
+{
+"coat": 1.0
+}
+],
+[
+"stretch_matt",
+"paint",
+"#efefeb",
+null,
+0.75,
+0,
+"stretch",
+[
+"Branco fosco",
+"Matt white"
+],
+{}
+],
+[
+"chalk_white",
+"none",
+"#e6dfce",
+null,
+0.92,
+0,
+null,
+null,
+{}
+]
+]
+}

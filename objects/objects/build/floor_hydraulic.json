@@ -1,0 +1,40 @@
+{
+ "id": "floor_hydraulic",
+ "name": {"pt": "Ladrilho hidráulico", "en": "Cement tile floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "ABNT NBR 9457 (hydraulic tile): tiles of 20 x 20 cm by 2 cm, joints of 1 to 2 mm; a carpet of pattern inside a border, plain tiles along the walls",
+ "box": ["w", "0.02", "d"],
+ "fixed": "y",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.8, "max": 16, "step": 0.001, "default": 3.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "stone", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "material", "kinds": ["hydraulic"], "default": "hydraulic_flower"},
+  {"id": "edge", "name": {"pt": "Tapete com barra", "en": "Carpet with a border"}, "type": "switch", "default": true},
+  {"id": "margin", "name": {"pt": "Faixa lisa junto à parede", "en": "Plain band at the wall"}, "type": "length", "unit": "m", "min": 0, "max": 1, "step": 0.05, "default": 0.2, "when": "edge"},
+  {"id": "plain_", "name": {"pt": "Ladrilho liso", "en": "Plain tile"}, "type": "material", "kinds": ["ceramic", "tile", "hydraulic", "stone"], "default": "ceramic_sand", "when": "edge && margin > 0"}
+ ],
+ "let": [
+  {"id": "mg", "is": "edge ? min(margin, min(w, d) * 0.2) : 0"},
+  {"id": "in_", "is": "edge ? mg + 0.2 : 0"},
+  {"id": "nm_", "is": "max(1, min(80, ceil(w / 0.2) - 1))"},
+  {"id": "nq_", "is": "max(1, min(80, ceil(d / 0.2) - 1))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 2 * in_", 0.02, "d - 2 * in_"], "at": [0, 0, 0], "hide": ["bottom"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["i < 2 ? w : mg", 0.02, "i < 2 ? mg : d - 2 * mg"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w - mg) / 2", 0, "i < 2 ? (i == 0 ? -1 : 1) * (d - mg) / 2 : 0"], "count": "edge && mg > 0.01 ? 4 : 0", "hide": ["bottom"], "joined": true, "material": "plain_", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.0016", 0.0006, "i < nm_ * 2 ? mg : 0.2"], "at": ["-w / 2 + 0.2 * (i % nm_ + 1)", 0.02, "(i < nm_ ? -1 : 1) * (d - mg) / 2"], "count": "edge && mg > 0.05 ? nm_ * 2 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "grout_grey", "levels": [0, 0]},
+  {"shape": "box", "size": ["mg", 0.0006, "0.0016"], "at": ["(i < nq_ ? -1 : 1) * (w - mg) / 2", 0.02, "-d / 2 + 0.2 * (i % nq_ + 1)"], "count": "edge && mg > 0.05 ? nq_ * 2 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "grout_grey", "levels": [0, 0]},
+  {"shape": "box", "size": ["i < 2 ? w - 2 * mg : 0.2", 0.019, "i < 2 ? 0.2 : d - 2 * mg - 0.4"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - mg - 0.1)", 0, "i < 2 ? (i == 0 ? -1 : 1) * (d / 2 - mg - 0.1) : 0"], "count": "edge ? 4 : 0", "hide": ["bottom"], "material": "plain_", "levels": [0, 2]},
+  {"shape": "shell", "size": [0.001], "points": [["-(w - 2 * (mg) - 2 * (0.2)) / 2", 0], ["(w - 2 * (mg) - 2 * (0.2)) / 2", 0], ["-(w - 2 * (mg) - 2 * (0.2)) / 2", "(0.2) * 1.0"], ["(w - 2 * (mg) - 2 * (0.2)) / 2", "(0.2) * 1.0"]], "path": [["-(w - 2 * (mg) - 2 * (0.2)) / 2", 0, "(0.2) / 2"], ["(w - 2 * (mg) - 2 * (0.2)) / 2", 0, "(0.2) / 2"], ["-(w - 2 * (mg) - 2 * (0.2)) / 2", 0, "-(0.2) / 2"], ["(w - 2 * (mg) - 2 * (0.2)) / 2", 0, "-(0.2) / 2"]], "at": [0, 0.0201, "(i == 0 ? 1 : -1) * (d / 2 - (mg) - (0.2) / 2)"], "across": 2, "steps": 1, "count": 2, "turn": [0, "i == 0 ? 180 : 0", 0], "hide": ["back", "left", "right", "top", "bottom"], "when": "edge", "material": "hydraulic_border", "levels": [0, 2]},
+  {"shape": "shell", "size": [0.001], "points": [["-(d - 2 * (mg) - 2 * (0.2)) / 2", 0], ["(d - 2 * (mg) - 2 * (0.2)) / 2", 0], ["-(d - 2 * (mg) - 2 * (0.2)) / 2", "(0.2) * 1.0"], ["(d - 2 * (mg) - 2 * (0.2)) / 2", "(0.2) * 1.0"]], "path": [["-(d - 2 * (mg) - 2 * (0.2)) / 2", 0, "(0.2) / 2"], ["(d - 2 * (mg) - 2 * (0.2)) / 2", 0, "(0.2) / 2"], ["-(d - 2 * (mg) - 2 * (0.2)) / 2", 0, "-(0.2) / 2"], ["(d - 2 * (mg) - 2 * (0.2)) / 2", 0, "-(0.2) / 2"]], "at": ["(i == 0 ? 1 : -1) * (w / 2 - (mg) - (0.2) / 2)", 0.0201, 0], "across": 2, "steps": 1, "count": 2, "turn": [0, "i == 0 ? -90 : 90", 0], "hide": ["back", "left", "right", "top", "bottom"], "when": "edge", "material": "hydraulic_border", "levels": [0, 2]},
+  {"shape": "box", "size": [0.198, 0.001, 0.198], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - mg - 0.1)", 0.0195, "(i < 2 ? -1 : 1) * (d / 2 - mg - 0.1)"], "count": "edge ? 4 : 0", "hide": ["bottom"], "material": "ceramic_terracotta", "levels": [0, 2]},
+  {"shape": "box", "size": [0.12, 0.0006, 0.12], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - mg - 0.1)", 0.0204, "(i < 2 ? -1 : 1) * (d / 2 - mg - 0.1)"], "count": "edge ? 4 : 0", "turn": [0, 45, 0], "hide": ["bottom"], "material": "ceramic_sand", "levels": [0, 1]},
+  {"shape": "box", "size": [0.075, 0.0006, 0.075], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - mg - 0.1)", 0.0209, "(i < 2 ? -1 : 1) * (d / 2 - mg - 0.1)"], "count": "edge ? 4 : 0", "hide": ["bottom"], "material": "ceramic_terracotta", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "pieces", "name": {"pt": "Ladrilhos", "en": "Tiles"}, "is": "ceil(w / 0.2) * ceil(d / 0.2)", "unit": "count"}
+ ]
+}

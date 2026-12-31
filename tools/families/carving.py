@@ -135,7 +135,7 @@ def raised(w, h, at, m, picture, deep, layers=4, u=(0, 1), v=(0, 1), lv=NEAR, **
 
 
 # picture: how many figures it holds, how many times one of them is as wide as the picture is high
-FIGURES = dict(rinceau=(2, 1.0), anthemion=(4, 0.80), swags=(2, 1.25), garlands=(4, 0.667), vine=(2, 2.0), guilloche=(4, 1.0), fret=(4, 0.833), interlace=(1, 3.0), arabesque=(1, 1.0), girih=(2, 0.5), diaper=(4, 0.25), clouds=(3, 1.111), lotus=(4, 0.833), egg_dart=(4, 0.833), beads=(6, 1.0))
+FIGURES = dict(rinceau=(2, 1.0), anthemion=(4, 0.80), swags=(2, 1.25), garlands=(4, 0.667), vine=(2, 2.0), guilloche=(4, 1.0), fret=(4, 0.833), interlace=(1, 3.0), arabesque=(1, 1.0), girih=(2, 0.5), diaper=(4, 0.25), clouds=(3, 1.111), lotus=(4, 0.833), egg_dart=(1, 3.333), beads=(1, 6.0))
 
 
 def running(long_, high, at, m, picture, deep="0", layers=4, each="1", ground=None, lv=MID, when=None):
@@ -187,4 +187,35 @@ def scroll_eye(x, y, z, r, m, count=2, lv=MID, **k):
         net = [[(-0.66, -0.66), (0, -0.86), (0.74, -0.70)], [(-0.74, 0.0), (0, 0.0), (0.96, 0.0)], [(-0.62, 0.64), (0, 1.0), (0.80, 0.80)]]
         net = [row if s > 0 else [(-a, b) for a, b in row[::-1]] for row in net]
         out.append(shell(3, [[f"{s} * ({x}) + ({r}) * {num(a)}", f"({r}) * {num(b)}", 0] for row in net for a, b in row], 0.002, [0, y, z], m, lv, points=[[round((a * s + 1) / 2, 4), round((b + 1) / 2, 4)] for row in net for a, b in row], picture="carved_volute", steps=1, hide="back left right top bottom", **k))
+    return out
+
+
+def hung(w, h, at, m, picture, deep, many="1", layers=3, let=None, when=None, turn=0, lv=NEAR, u=(0, 1), v=(0, 1)):
+    """Ornament on a ceiling: it looks down, `deep` out of the ground at `at`, `many` times (`j_` counts them, for `at` and `let`)."""
+    x, y, z = at
+    picture += "" if picture in CUT_OUT else "~"
+    own = lambda n: dict(j_=f"floor(i / {n})", **(let or {}))
+    out = [plaque(w, h, [x, f"({y}) - ({deep}) * (i % {layers} + 1) / {layers}", z], m, picture, turn=[90, turn, 0], count=f"{layers} * ({many})", let=own(layers), when=when, u=u, v=v)]
+    return out + ([plaque(w, h, [x, f"({y}) - ({deep}) * 0.5", z], m, picture, turn=[90, turn, 0], lv=[1, 1], count=many, let=own(1), when=when, u=u, v=v)] if lv != NEAR else [])
+
+
+def round_room(points, reach, high, m, w="w", d="d", y=0, lv=MID, **k):
+    """A moulding that goes round a room under its ceiling: `points` (in from the wall, up; the top of the wall is nought), `reach` in and `high` down in all."""
+    a, b = f"(({w}) - ({reach})) / 2", f"(({d}) - ({reach})) / 2"
+    path = [[f"-{a}", 0, f"-{b}"], [a, 0, f"-{b}"], [a, 0, b], [f"-{a}", 0, b], [f"-{a}", 0, f"-{b}"]]
+    return part("tube", m, lv, [0, f"({y}) - ({high}) / 2", 0], points=[[f"{p[0]} - ({reach}) / 2", f"{p[1]} + ({high}) / 2"] for p in points], path=path, **k)
+
+
+def edge_run(high, m, picture, inset, y, lean, deep="0.012", w="w", d="d", lv=NEAR, when=None, each="1", layers=2):
+    """Running ornament on the four sides of a room: a band `high`, its middle `inset` from the wall and at height y, leaning by `lean` degrees (0 upright, 90 it looks down)."""
+    many, wide = FIGURES[picture]
+    proud = picture + ("" if picture in CUT_OUT else "~")
+    out = []
+    for q, (long_, off) in enumerate(((f"({w}) - 2 * ({inset})", f"({d}) / 2 - ({inset})"), (f"({d}) - 2 * ({inset})", f"({w}) / 2 - ({inset})"))):
+        n = f"min({120 // layers}, max(1, round(({long_}) / (({high}) * {num(wide)} * ({each})))))"
+        let = dict(n_=n, s_="floor(i / n_) % 2 == 0 ? 1 : -1", l_="floor(i / (2 * n_))", j_="i % n_", x_=f"(j_ + 0.5 - n_ / 2) * ({long_}) / n_", o_=f"({off}) - ({deep}) * (l_ + 1) / {layers} * {num(c_(lean))}")
+        # it stands on the wall at o_ and looks into the room
+        at = [f"s_ * x_", f"({y}) - ({deep}) * (l_ + 1) / {layers} * {num(s_(lean))}", "-s_ * o_"] if q == 0 else ["-s_ * o_", f"({y}) - ({deep}) * (l_ + 1) / {layers} * {num(s_(lean))}", "-s_ * x_"]
+        turn = [lean, "s_ > 0 ? 0 : 180", 0] if q == 0 else [lean, "s_ > 0 ? 90 : -90", 0]
+        out.append(plaque(f"({long_}) / n_", high, at, m, proud, turn=turn, lv=lv, count=f"{2 * layers} * ({n})", let=let, when=when, u=(f"(j_ % {many}) / {many}", f"(j_ % {many} + 1) / {many}")))
     return out

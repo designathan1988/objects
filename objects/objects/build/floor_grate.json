@@ -1,0 +1,43 @@
+{
+ "id": "floor_grate",
+ "name": {"pt": "Piso de grade metálica", "en": "Steel grating floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Market sizes: panels of 1 m wide of bars 25 to 40 mm high by 3 to 5 mm every 30 mm, cross bars every 50 to 100 mm, clipped to beams every 1 to 1.50 m, a toe board of 10 cm",
+ "box": ["w", "h", "d"],
+ "fixed": "y",
+ "over": "toe ? 0.09 : 0.012",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 12, "step": 0.001, "default": 3.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 10, "step": 0.001, "default": 1.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura com as vigas", "en": "Depth with the beams"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.5, "step": 0.001, "default": 0.18, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bar_h", "name": {"pt": "Altura da barra", "en": "Height of a bar"}, "type": "length", "unit": "m", "min": 0.02, "max": 0.06, "step": 0.005, "default": 0.03},
+  {"id": "pitch", "name": {"pt": "Distância das barras", "en": "Distance of the bars"}, "type": "length", "unit": "m", "min": 0.025, "max": 0.1, "step": 0.005, "default": 0.034},
+  {"id": "toe", "name": {"pt": "Rodapé de proteção", "en": "Toe board"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Grade", "en": "Grating"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "beam_m", "name": {"pt": "Vigas", "en": "Beams"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "nb", "is": "max(3, min(260, round(w / pitch)))"},
+  {"id": "nc", "is": "max(2, min(80, round(d / 0.1)))"},
+  {"id": "np", "is": "max(1, round(w / 1))"},
+  {"id": "ns", "is": "max(2, round(d / 1.2) + 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["0.004", "bar_h", "d - 0.01"], "at": ["-w / 2 + 0.006 + (w - 0.012) * i / (nb - 1)", "h - bar_h", 0], "count": "nb", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-w / 2 + 0.004", 0, 0], ["w / 2 - 0.004", 0, 0]], "at": [0, "h - 0.004", "-d / 2 + 0.03 + (d - 0.06) * i / (nc - 1)"], "radius": 0.003, "count": "nc", "section": "square", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", "bar_h", 0.005], "at": [0, "h - bar_h", "(i == 0 ? -1 : 1) * (d / 2 - 0.0025)"], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "bar_h * 0.9", "d"], "at": [0, "h - bar_h", 0], "hide": ["bottom"], "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": ["0.005", "bar_h", "d"], "at": ["-w / 2 + w * (i + 1) / np", "h - bar_h", 0], "count": "np - 1", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.008, 0.07], "at": [0, 0, "-d / 2 + 0.05 + (d - 0.1) * i / (ns - 1)"], "count": "h > bar_h + 0.05 ? ns : 0", "material": "beam_m", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "h - bar_h - 0.016", 0.007], "at": [0, 0.008, "-d / 2 + 0.05 + (d - 0.1) * i / (ns - 1)"], "count": "h > bar_h + 0.05 ? ns : 0", "material": "beam_m", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.008, 0.07], "at": [0, "h - bar_h - 0.008", "-d / 2 + 0.05 + (d - 0.1) * i / (ns - 1)"], "count": "h > bar_h + 0.05 ? ns : 0", "material": "beam_m", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.1, 0.004], "at": [0, "h - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.002)"], "count": "toe ? 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.004, 0.05], "at": ["-w / 2 + w * (i % (2 * np) + 0.5) / (2 * np)", "h", "-d / 2 + 0.05 + (d - 0.1) * floor(i / (2 * np)) / (ns - 1)"], "count": "2 * np * ns", "round": 0.001, "material": "steel", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0.006], [0.006, 0.005], [0.007, 0]], "at": ["-w / 2 + w * (i % (2 * np) + 0.5) / (2 * np)", "h + 0.004", "-d / 2 + 0.05 + (d - 0.1) * floor(i / (2 * np)) / (ns - 1)"], "count": "2 * np * ns", "material": "steel", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "panels", "name": {"pt": "Painéis", "en": "Panels"}, "is": "np", "unit": "count"}
+ ]
+}

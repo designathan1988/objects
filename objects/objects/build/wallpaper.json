@@ -1,0 +1,48 @@
+{
+ "id": "wallpaper",
+ "name": {"pt": "Papel de parede e tecido", "en": "Wallpaper"},
+ "group": "build.finishes",
+ "place": "wall",
+ "source": "Market sizes: rolls of 53 cm by 10 m, repeat of 53 to 64 cm; a frieze of 10 to 30 cm above, a dado of 60 cm to 1 m below with its rail; or cloth stretched in panels of 60 cm to 1.40 m",
+ "box": ["w", "h", "0.03"],
+ "against": "inside",
+ "fixed": "z",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 14, "step": 0.001, "default": 3.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 6, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "paper", "name": {"pt": "Papel ou tecido", "en": "Paper or cloth"}, "type": "material", "kinds": ["wallpaper"], "default": "wallpaper_leaves"},
+  {"id": "form", "name": {"pt": "Aplicação", "en": "Laid"}, "type": "choice", "default": "rolls", "options": [{"id": "rolls", "name": {"pt": "Colado, de ponta a ponta", "en": "Pasted all over"}}, {"id": "panels", "name": {"pt": "Tecido em painéis", "en": "Cloth in panels"}}]},
+  {"id": "panel", "name": {"pt": "Largura do painel", "en": "Width of a panel"}, "type": "length", "unit": "m", "min": 0.4, "max": 2, "step": 0.05, "default": 0.9, "when": "form == 1"},
+  {"id": "dado", "name": {"pt": "Altura do barrado", "en": "Height of the dado"}, "type": "length", "unit": "m", "min": 0, "max": 1.4, "step": 0.05, "default": 0.8},
+  {"id": "frieze", "name": {"pt": "Altura do friso", "en": "Height of the frieze"}, "type": "length", "unit": "m", "min": 0, "max": 0.6, "step": 0.005, "default": 0.18},
+  {"id": "wood", "name": {"pt": "Barrado e molduras", "en": "Dado and mouldings"}, "type": "material", "kinds": ["wood", "paint", "wall", "stone"], "default": "painted_white"},
+  {"id": "top_", "name": {"pt": "Friso", "en": "Frieze"}, "type": "material", "kinds": ["wallpaper", "wall", "plaster", "paint"], "default": "wallpaper_damask", "when": "frieze > 0"}
+ ],
+ "let": [
+  {"id": "dd", "is": "min(dado, h * 0.5)"},
+  {"id": "fr_", "is": "min(frieze, h * 0.25)"},
+  {"id": "yd", "is": "dd"},
+  {"id": "yt", "is": "h - fr_"},
+  {"id": "np", "is": "max(1, round(w / panel))"},
+  {"id": "pw", "is": "w / np"},
+  {"id": "nd", "is": "max(1, round(w / 0.7))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "yt - yd", 0.003], "at": [0, "yd", "-0.0135"], "when": "form == 0", "hide": ["back"], "joined": true, "material": "paper", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "yt - yd", 0.004], "at": [0, "yd", "-0.013"], "when": "form == 1", "hide": ["back"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw - 0.09", "yt - yd - 0.09", 0.008], "at": ["-w / 2 + pw * (i + 0.5)", "yd + 0.045", "-0.007"], "count": "form == 1 ? np : 0", "round": 0.003, "hide": ["back"], "material": "paper", "levels": [0, 2]},
+  {"shape": "box", "size": [0.02, "yt - yd - 0.07", 0.014], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5) + ((pw - 0.09) / 2) * (i % 2 == 0 ? -1 : 1)", "yd + 0.035 + (0) * (i % 2 == 0 ? 0 : 1)", -0.004], "count": "form == 1 ? np * 2 : 0", "round": 0.005, "hide": ["back"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw - 0.07", 0.02, 0.014], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5) + (0) * (i % 2 == 0 ? -1 : 1)", "yd + 0.035 + (yt - yd - 0.09) * (i % 2 == 0 ? 0 : 1)", -0.004], "count": "form == 1 ? np * 2 : 0", "round": 0.005, "hide": ["back"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "dd", 0.012], "at": [0, 0, "-0.009"], "when": "dd > 0.05", "hide": ["back"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w / nd - 0.14", "dd - 0.34", 0.006], "at": ["-w / 2 + w / nd * (i + 0.5)", 0.2, 0], "count": "dd > 0.45 ? nd : 0", "round": 0.004, "hide": ["back"], "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": ["w"], "points": [[-0.015, 0], [0.004, 0], [0.013, 0.012], [0.015, 0.03], [0.01, 0.042], [-0.015, 0.045]], "at": [0, "dd - 0.045", 0], "turn": [0, -90, 0], "when": "dd > 0.1", "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": ["w"], "points": [[-0.015, 0], [0.014, 0], [0.014, 0.085], [0.008, 0.1], [0.0, 0.11], [-0.015, 0.11]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "dd > 0.2", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "fr_", 0.004], "at": [0, "yt", "-0.013"], "when": "fr_ > 0.02", "hide": ["back"], "material": "top_", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w"], "points": [[-0.015, 0], [0.002, 0], [0.012, 0.01], [0.012, 0.018], [0.004, 0.026], [-0.015, 0.028]], "at": [0, "yt - 0.014", 0], "turn": [0, -90, 0], "when": "fr_ > 0.02", "material": "wood", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de papel", "en": "Area of paper"}, "is": "w * (yt - yd)", "unit": "m2"},
+  {"id": "rolls", "name": {"pt": "Rolos", "en": "Rolls"}, "is": "ceil(w / 0.53 / max(1, floor(10 / (yt - yd))))", "unit": "count"}
+ ]
+}

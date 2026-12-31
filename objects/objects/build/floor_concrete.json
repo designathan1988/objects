@@ -1,0 +1,34 @@
+{
+ "id": "floor_concrete",
+ "name": {"pt": "Piso de concreto polido ou resina", "en": "Polished concrete floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Market sizes: slab of 10 to 15 cm, saw cuts of 3 to 5 mm every 3 to 5 m, a cut by each pillar; ground and polished, or a resin of 2 to 4 mm over it",
+ "box": ["w", "0.10", "d"],
+ "fixed": "y",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 20, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1, "max": 20, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "bay", "name": {"pt": "Distância das juntas", "en": "Distance of the joints"}, "type": "length", "unit": "m", "min": 1, "max": 6, "step": 0.1, "default": 2.5},
+  {"id": "finish", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "choice", "default": "clouded", "options": [{"id": "clouded", "name": {"pt": "Polido, com manchas", "en": "Polished, clouded"}}, {"id": "ground_", "name": {"pt": "Lapidado, com seixos", "en": "Ground, pebbles showing"}}, {"id": "resin", "name": {"pt": "Resina lisa", "en": "Even resin"}}]},
+  {"id": "brass_", "name": {"pt": "Juntas com filete de latão", "en": "Brass strips in the joints"}, "type": "switch", "default": false},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["concrete", "stone", "wall", "plaster"], "default": "concrete_fair", "when": "finish == 0"},
+  {"id": "resin_", "name": {"pt": "Cor da resina", "en": "Colour of the resin"}, "type": "material", "kinds": ["paint", "epoxy"], "default": "lacquer_graphite", "when": "finish == 2"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(1, round(w / bay))"},
+  {"id": "nz", "is": "max(1, round(d / bay))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.1, "d"], "at": [0, 0, 0], "pick": "finish", "hide": ["bottom"], "joined": true, "material": ["stone", "terrazzo_light", "resin_"], "levels": [0, 2]},
+  {"shape": "box", "size": ["0.004", 0.0006, "d"], "at": ["-w / 2 + w * (i + 1) / nx", 0.0999, 0], "count": "!brass_ && finish < 2 ? nx - 1 : 0", "hide": ["bottom", "front", "back"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.004", 0.0006, "d"], "at": ["-w / 2 + w * (i + 1) / nx", 0.0999, 0], "count": "brass_ && finish < 2 ? nx - 1 : 0", "hide": ["bottom", "front", "back"], "material": "brass", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.0006, "0.004"], "at": [0, 0.0999, "-d / 2 + d * (i + 1) / nz"], "count": "!brass_ && finish < 2 ? nz - 1 : 0", "hide": ["bottom", "left", "right"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.0006, "0.004"], "at": [0, 0.0999, "-d / 2 + d * (i + 1) / nz"], "count": "brass_ && finish < 2 ? nz - 1 : 0", "hide": ["bottom", "left", "right"], "material": "brass", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "joints", "name": {"pt": "Juntas", "en": "Joints"}, "is": "(nx - 1) * d + (nz - 1) * w", "unit": "m"}
+ ]
+}

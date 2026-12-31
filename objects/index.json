@@ -2213,9 +2213,9 @@
    "path": "objects/objects/build/gallery_iron.json",
    "picture": "objects/pictures/gallery_iron.png",
    "most": [
-    56000,
-    14000,
-    1500
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -2368,7 +2368,7 @@
    "most": [
     24000,
     6000,
-    2400
+    900
    ],
    "aloft": true
   },
@@ -2400,9 +2400,9 @@
    "path": "objects/objects/build/niche_statue.json",
    "picture": "objects/pictures/niche_statue.png",
    "most": [
-    66000,
-    12500,
-    2300
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -2418,8 +2418,8 @@
    "picture": "objects/pictures/panel_facade.png",
    "most": [
     24000,
-    8000,
-    2400
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -2519,9 +2519,9 @@
    "path": "objects/objects/build/portico.json",
    "picture": "objects/pictures/portico.png",
    "most": [
-    48000,
-    12000,
-    2000
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -2891,7 +2891,7 @@
    "id": "column_indian",
    "name": {
     "pt": "Coluna de templo indiano",
-    "en": "Indian temple column"
+    "en": "Indian column"
    },
    "group": "build.structure",
    "place": "structure",
@@ -2907,7 +2907,7 @@
    "id": "column_log",
    "name": {
     "pt": "Esteio de madeira roliça",
-    "en": "Round timber post"
+    "en": "Log post"
    },
    "group": "build.structure",
    "place": "structure",
@@ -2923,7 +2923,7 @@
    "id": "column_megalith",
    "name": {
     "pt": "Pilar e verga megalíticos",
-    "en": "Megalithic post and lintel"
+    "en": "Standing stones"
    },
    "group": "build.structure",
    "place": "structure",
@@ -5148,6 +5148,24 @@
    "sheltered": true
   },
   {
+   "id": "ceiling_coffered",
+   "name": {
+    "pt": "Teto em caixotões",
+    "en": "Coffered ceiling"
+   },
+   "group": "build.finishes",
+   "place": "ceiling",
+   "path": "objects/objects/build/ceiling_coffered.json",
+   "picture": "objects/pictures/ceiling_coffered.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
    "id": "ceiling_cove",
    "name": {
     "pt": "Sanca iluminada",
@@ -5182,6 +5200,60 @@
    "sheltered": true
   },
   {
+   "id": "ceiling_open",
+   "name": {
+    "pt": "Teto aberto com instalações",
+    "en": "Exposed ceiling"
+   },
+   "group": "build.finishes",
+   "place": "ceiling",
+   "path": "objects/objects/build/ceiling_open.json",
+   "picture": "objects/pictures/ceiling_open.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "ceiling_painted",
+   "name": {
+    "pt": "Teto pintado ou dourado",
+    "en": "Painted ceiling"
+   },
+   "group": "build.finishes",
+   "place": "ceiling",
+   "path": "objects/objects/build/ceiling_painted.json",
+   "picture": "objects/pictures/ceiling_painted.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "ceiling_plaster",
+   "name": {
+    "pt": "Forro de gesso ornamentado com rosácea",
+    "en": "Ornamental plaster ceiling"
+   },
+   "group": "build.finishes",
+   "place": "ceiling",
+   "path": "objects/objects/build/ceiling_plaster.json",
+   "picture": "objects/pictures/ceiling_plaster.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
    "id": "ceiling_slats",
    "name": {
     "pt": "Forro ripado",
@@ -5197,6 +5269,24 @@
     500
    ],
    "sheltered": true
+  },
+  {
+   "id": "ceiling_stretch",
+   "name": {
+    "pt": "Teto tensionado, espelhado ou luminoso",
+    "en": "Stretched ceiling"
+   },
+   "group": "build.finishes",
+   "place": "ceiling",
+   "path": "objects/objects/build/ceiling_stretch.json",
+   "picture": "objects/pictures/ceiling_stretch.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "ceiling_wood",
@@ -5216,6 +5306,23 @@
    "sheltered": true
   },
   {
+   "id": "floor_brick",
+   "name": {
+    "pt": "Piso de tijolo",
+    "en": "Brick floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_brick.json",
+   "picture": "objects/pictures/floor_brick.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "floor_carpet",
    "name": {
     "pt": "Carpete",
@@ -5229,6 +5336,125 @@
     8000,
     2400,
     500
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "floor_concrete",
+   "name": {
+    "pt": "Piso de concreto polido ou resina",
+    "en": "Polished concrete floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_concrete.json",
+   "picture": "objects/pictures/floor_concrete.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "floor_earth",
+   "name": {
+    "pt": "Piso de terra batida",
+    "en": "Earth floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_earth.json",
+   "picture": "objects/pictures/floor_earth.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "floor_glass",
+   "name": {
+    "pt": "Piso de vidro",
+    "en": "Glass floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_glass.json",
+   "picture": "objects/pictures/floor_glass.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "floor_grate",
+   "name": {
+    "pt": "Piso de grade metálica",
+    "en": "Steel grating floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_grate.json",
+   "picture": "objects/pictures/floor_grate.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "floor_hydraulic",
+   "name": {
+    "pt": "Ladrilho hidráulico",
+    "en": "Cement tile floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_hydraulic.json",
+   "picture": "objects/pictures/floor_hydraulic.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "floor_inlay",
+   "name": {
+    "pt": "Pavimento de mármores embutidos",
+    "en": "Inlaid marble floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_inlay.json",
+   "picture": "objects/pictures/floor_inlay.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "floor_mosaic",
+   "name": {
+    "pt": "Mosaico romano",
+    "en": "Roman mosaic floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_mosaic.json",
+   "picture": "objects/pictures/floor_mosaic.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "sheltered": true
   },
@@ -5301,6 +5527,23 @@
    "sheltered": true
   },
   {
+   "id": "floor_tatami",
+   "name": {
+    "pt": "Piso de tatame",
+    "en": "Tatami floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_tatami.json",
+   "picture": "objects/pictures/floor_tatami.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "floor_terrazzo",
    "name": {
     "pt": "Granilite",
@@ -5369,6 +5612,42 @@
    "sheltered": true
   },
   {
+   "id": "fresco",
+   "name": {
+    "pt": "Afresco",
+    "en": "Wall painting"
+   },
+   "group": "build.finishes",
+   "place": "wall",
+   "path": "objects/objects/build/fresco.json",
+   "picture": "objects/pictures/fresco.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
+   "id": "tapestry",
+   "name": {
+    "pt": "Tapeçaria",
+    "en": "Tapestry"
+   },
+   "group": "build.finishes",
+   "place": "wall",
+   "path": "objects/objects/build/tapestry.json",
+   "picture": "objects/pictures/tapestry.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
+  },
+  {
    "id": "wall_tiles",
    "name": {
     "pt": "Azulejo",
@@ -5384,6 +5663,24 @@
     500
    ],
    "sheltered": true
+  },
+  {
+   "id": "wallpaper",
+   "name": {
+    "pt": "Papel de parede e tecido",
+    "en": "Wallpaper"
+   },
+   "group": "build.finishes",
+   "place": "wall",
+   "path": "objects/objects/build/wallpaper.json",
+   "picture": "objects/pictures/wallpaper.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "ac_cassette",
