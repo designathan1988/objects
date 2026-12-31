@@ -10,7 +10,7 @@ FACT = [area(), fact("rows", "Linhas", "Rows", "rows")]
 
 def standing(picture, m, each, wide, tall, az, levels, seed, wobble=0.12, **k):
     """Whole plants as upright cards, one for each place in the rows; `az` is where they look."""
-    return card_(picture, m, wide, f"({tall}) * (0.88 + 0.12 * rand(i * 7 + {seed}))", f"rows * {each}", along_row(each, wobble), ["x_", 0.028, "z_"], [f"-6 * rand(i * 7 + {seed + 1})", f"{az} + 180 * floor(2 * rand(i * 7 + {seed + 2}))", 0], levels, **k)
+    return card_(picture, m, wide, f"({tall}) * (0.88 + 0.12 * rand(i * 7 + {seed}))", f"rows * {each}", along_row(each, wobble), ["x_", 0.028, "z_"], [f"-6 * rand(i * 7 + {seed + 1})", f"{az} + 180 * floor(2 * rand(i * 7 + {seed + 2}))", 0], levels, thin=(1, 1, 1), **k)
 
 
 def straps(many, places, foot, wide, long, lean0, lean1, m, **k):
@@ -27,7 +27,7 @@ corn = recipe("crop_corn", "Corn", M + "maize 1.80 to 2.80 m high, rows every 45
      cyl(0.025, 0.21, ["x_ + 0.036 * sin(az_)", "h * (0.40 + 0.08 * rand(i * 7 + 31))", "z_ + 0.036 * cos(az_)"], ["fruit", "leaf_straw"], NEAR, top=0.008, let=dict(along_row("stalks"), az_="360 * rand(i * 7 + 32)"), count="rows * stalks", when="rand(i * 7 + 33) < 0.8 && h > 1.2", turn=[18, "az_", 0], pick="stage"),
      rising("panicle", "leaf_straw", "rows * stalks", along_row("stalks"), ["x_", "h * 0.80", "z_"], "3 + 8 * rand(i * 7 + 35)", "360 * rand(i * 7 + 36)", "0.09 * h", "h * (0.17 + 0.04 * rand(i * 7 + 37))", ALL, when="h > 1.2"),
      straps("blades", "(rows * stalks)", dict(x_="((b_ + 0.5 + 0.3 * (rand(k_ * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)", z_="-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(k_ * 7 + 2) - 0.5)", y_="h * (0.14 + 0.6 * rand(i * 13 + 9))"), "h * 0.036", "min(min(h * 0.33, gap * 0.5), w * 0.4)", "24 + 16 * rand(i * 13 + 10)", "l0 + 86", ["leaf", "leaf_straw"], pick="stage")],
-    dict(ROWS, ends="min(0.5, w * 0.45)", bed="gap * 0.32", ridge="0.05", runs="max(1, min(floor(60 / rows), round(w / 0.55)))", stalks="max(1, min(floor(56 / rows), round(min(w, 25 / rows) * (2.2 + 2.2 * dense))))", blades="clamp(floor((560 - rows * (3 * runs + 6 * stalks)) / 3), 0, 100)"),
+    dict(ROWS, ends="min(0.5, w * 0.45)", bed="gap * 0.32", ridge="0.05", runs="max(1, min(floor(56 / rows), round(w / 0.55)))", stalks="max(1, min(floor(52 / rows), round(min(w, 25 / rows) * (2.2 + 2.2 * dense))))", blades="clamp(floor((580 - rows * (3 * runs + 8 * stalks)) / 3), 0, 100)"),
     over="0.44 + 0.06 * h", loose=True, facts=FACT + [fact("plants", "Plantas", "Plants", "round(w / 0.25) * rows")])
 
 STALKS = dict(along_row("stalks", 0.5), az_="360 * rand(i * 7 + 41)", ln="(2 + 8 * rand(i * 7 + 42)) * min(1, 1.2 * w / h)", cr_="0.013 + 0.006 * rand(i * 7 + 43)")

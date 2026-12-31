@@ -1,5 +1,7 @@
 """What stands in the place of a flat card in the small plants: a tuft of leaves with depth, a head of flowers that is round, a flower that opens like a cup, a sheaf of grass that is seen from all sides. Each is one net of many
 faces in the place where the card would stand: foot at 0, one wide (x) and one high (y), its light side towards +z. A long leaf is one net that bends by the recipe's own formulas."""
+import re
+
 import numpy as np
 from lib import *
 from crown_kit import arched, card, sprays
@@ -63,6 +65,19 @@ BODY = {"leaf": "blade", "fig_leaf": "blade", "clovers": "pad", "bush": "pad", "
 fewer = lambda count, share: count if share == 1 else f"ceil(({count}) * {share})"
 
 
+def spread(share, count, thing):
+    """The same places when only this share of the copies stands: every so many of them are left out all over, never the last ones, or a row would end bare."""
+    if share >= 1 or thing is None:
+        return thing
+    if isinstance(thing, str):
+        return re.sub(r"\bi\b", "iq_", re.sub(r"\bn\b", f"({count})", thing))
+    if isinstance(thing, dict):
+        return {k: spread(share, count, v) for k, v in thing.items()}
+    if isinstance(thing, (list, tuple)):
+        return type(thing)(spread(share, count, v) for v in thing)
+    return thing
+
+
 def body(picture, m, wide, long, count, let, at, turn, levels=NEAR, more=None, flat_=None, as_=None, thin=(1, 1, 1), **k):
     """As `card_`, with the net that belongs to the picture where it is seen from near (`as_`: another one of NETS); `flat_`: the picture that serves from afar; `thin`: the share of them that stands near, at the medium level and afar
     (one of these covers more than the card did: where their places are drawn by lot, fewer do)."""
@@ -75,9 +90,12 @@ def body(picture, m, wide, long, count, let, at, turn, levels=NEAR, more=None, f
     say = lambda v, n: f"{n}*{round(float(v) * UNIT)}" if round(float(v) * UNIT) else 0
     for lv, (path, laid, across) in enumerate(NETS[kind]):
         if levels[0] <= lv <= levels[1]:
-            out.append(shell(across, [[say(p[0], "kw"), say(p[1], "kw" if square else "kl"), say(p[2], "kw")] for p in path], 0.0012, at, m, (lv, lv), points=[[round(float(u), 3), round(float(v), 3)] for u, v in laid], picture=picture, steps=1, hide="back left right top bottom", let=own_, count=fewer(count, thin[lv]), turn=turn, **k))
+            q = lambda thing: spread(thin[lv], count, thing)
+            let_ = {**q(own_), **({"iq_": f"floor(i / {thin[lv]})"} if thin[lv] < 1 else {})}
+            out.append(shell(across, [[say(p[0], "kw"), say(p[1], "kw" if square else "kl"), say(p[2], "kw")] for p in path], 0.0012, q(at), m, (lv, lv), points=[[round(float(u), 3), round(float(v), 3)] for u, v in laid], picture=picture, steps=1, hide="back left right top bottom", let=let_, count=fewer(count, thin[lv]), turn=q(turn), **{key: q(v) if key in ("when", "pick") else v for key, v in k.items()}))
     if levels[1] == 2:
-        out.append(card_(flat_ or picture, m, wide, long, fewer(count, thin[2]), let, at, turn, FAR, more=more, plain=True, **k))
+        q = lambda thing: spread(thin[2], count, thing)
+        out.append(card_(flat_ or picture, m, q(wide), q(long), fewer(count, thin[2]), {**q(own), **({"iq_": f"floor(i / {thin[2]})"} if thin[2] < 1 else {})}, q(at), q(turn), FAR, plain=True, **{key: q(v) if key in ("when", "pick") else v for key, v in k.items()}))
     return out
 
 
