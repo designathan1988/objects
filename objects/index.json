@@ -21151,6 +21151,22 @@
    ]
   },
   {
+   "id": "cave_mouth",
+   "name": {
+    "pt": "Boca de caverna",
+    "en": "Cave mouth"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/cave_mouth.json",
+   "picture": "objects/pictures/cave_mouth.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "cliff_piece",
    "name": {
     "pt": "Penhasco",
@@ -21199,6 +21215,22 @@
    ]
   },
   {
+   "id": "garden_zen",
+   "name": {
+    "pt": "Jardim de areia e pedra",
+    "en": "Zen garden"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/garden_zen.json",
+   "picture": "objects/pictures/garden_zen.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "gravel",
    "name": {
     "pt": "Cascalho",
@@ -21212,6 +21244,54 @@
     8000,
     2000,
     300
+   ]
+  },
+  {
+   "id": "ice_sheet",
+   "name": {
+    "pt": "Gelo e pingentes",
+    "en": "Ice"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/ice_sheet.json",
+   "picture": "objects/pictures/ice_sheet.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "lava_rock",
+   "name": {
+    "pt": "Rocha vulcânica",
+    "en": "Lava"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/lava_rock.json",
+   "picture": "objects/pictures/lava_rock.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "oasis_pool",
+   "name": {
+    "pt": "Oásis",
+    "en": "Oasis"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/oasis_pool.json",
+   "picture": "objects/pictures/oasis_pool.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -21295,6 +21375,22 @@
    ]
   },
   {
+   "id": "snow_cover",
+   "name": {
+    "pt": "Camada de neve em chão e telhado",
+    "en": "Snow cover"
+   },
+   "group": "nature.ground",
+   "place": "area",
+   "path": "objects/objects/nature/snow_cover.json",
+   "picture": "objects/pictures/snow_cover.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "stepping_stones",
    "name": {
     "pt": "Pedras de passagem",
@@ -21308,6 +21404,22 @@
     8000,
     2000,
     300
+   ]
+  },
+  {
+   "id": "stone_lantern",
+   "name": {
+    "pt": "Lanterna de pedra",
+    "en": "Stone lantern"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/stone_lantern.json",
+   "picture": "objects/pictures/stone_lantern.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

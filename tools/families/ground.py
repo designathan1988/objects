@@ -324,7 +324,7 @@ TIER = dict(tj="floor(k / 3)", side="k % 3 - 1", yl="h * (0.86 - 0.62 * tj / tie
 WALL = "side == 0 ? 0 : floor(rand(sd + 91) * 3)"
 BASIN = dict(tk_="-8 + 196 * k / 5", sx_="min(w, d) * 0.135 * (0.9 + 0.5 * rand(k + 31))", sz_="sx_ * (0.75 + 0.3 * rand(k + 32))", sy_="min(sx_ * (0.65 + 0.3 * rand(k + 33)), 0.3 * h)", oy="sy_ * 0.42", ox="(w / 2 - sx_ * 0.9) * cos(tk_)", oz="zp + (d / 2 - zp - sz_ * 0.9) * sin(tk_)", yaw_="tk_ + 90", sd="1000 * (k + 20)")
 SIDE = {"kt": "floor(k / 2) * 3 + (k % 2) * 2", **{a: re.sub(r"\bk\b", "kt", b) for a, b in TIER.items()}}
-JET = dict(tj="floor(i / 10)", cj="i % 10", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", yn="tj + 1 < tiers ? h * (0.86 - 0.62 * (tj + 1) / tiers) : wl", hw="fw * (0.007 + 0.022 * pow(rand(i + 45), 2))")
+JET = dict(tj="floor(i / 6)", cj="i % 6", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", yn="tj + 1 < tiers ? h * (0.86 - 0.62 * (tj + 1) / tiers) : wl", hw="fw * (0.007 + 0.022 * pow(rand(i + 45), 2))")
 WAVES = [(-1, 0.0), (-0.8, 0.028), (-0.58, 0.012), (-0.36, 0.034), (-0.1, 0.02), (0.14, 0.036), (0.36, 0.014), (0.6, 0.03), (0.82, 0.024), (1, 0.0)]
 VEIL = [[f"{x} * fw / 2", f"{y} * clamp(fw, 0.6, 2.2) * (0.6 + 0.8 * rand(i * 20 + {k}))"] for k, (x, y) in enumerate(WAVES)] + [[f"{x} * fw / 2", f"{y} * 0.4 - 0.012"] for x, y in WAVES[::-1]]
 STRAND = [[f"{x} * hw", f"{1 - x * x:.3f} * 0.4 * hw"] for x in (-1, -0.6, -0.2, 0.2, 0.6, 1)] + [["0", "-0.01"]]
@@ -332,11 +332,11 @@ STREAK = dict(tj="floor(i / (rows_ * 5))", cj="i % 5", rj="floor((i % (rows_ * 5
 BOWL = [[f"0 - (w / 2 - bs) * {cos(pi * k / 10):.4f}", f"0 - (zp + (d / 2 - zp - bs) * {sin(pi * k / 10):.4f})"] for k in range(11)]
 waterfall = recipe("waterfall", "Waterfall", M + "garden cascade of 1 to 4 m and waterfall of 3 to 12 m; sheet of water of 5 to 20 mm, steps of 60 cm to 2 m, basin of 30 to 60 cm at the foot", ["w", "h", "d"],
     [W(3.8, 1.6, 12), H(2.7, 1, 10), D(3.6, 1.8, 10, "Profundidade", "Depth"), count("tiers", "Quedas", "Falls", 2, 1, 3), ratio("flow", "Largura da água", "Width of the water", 0.5), MOSS(0.45), ratio("ferns", "Plantas", "Plants", 0.6), ROCK("rock_dark"), WATER("water_clear")],
-    [true_stones("rock", "3 * tiers", TIER, FORMS[1:4], WALL, (1, 2, 3), moss="moss"), true_stones("rock", "6", BASIN, FORMS[:4], "floor(rand(sd + 91) * 4)", (2, 3, 3), MID, moss="moss"),
+    [true_stones("rock", "3 * tiers", TIER, FORMS[1:4], WALL, (1, 2, 3), moss="moss"), true_stones("rock", "6", BASIN, FORMS[:4], "floor(rand(sd + 91) * 4)", (2, 3, 3), MID, moss="moss - 0.2"),
      upright(BOWL, "wl - 0.01", [0, 0, 0], "rock", ALL), upright(BOWL, 0.006, [0, "wl - 0.004", 0], "water", ALL),
      # over the ledge and down in one bend: a broad sheet and two veils before it; then what breaks white, and the froth where it lands
      *[part("tube", m, lv, at, points=[[f"0 - ({x})", y] for x, y in line][::-1], path=[[0, "yl + 0.016", "0 - d * 0.1"], [0, "yl + 0.012", 0.09], [0, "yn - 0.03", 0.15]], let=let, count=n, bend="min(0.07, 0.2 * (yl - yn))")
-       for m, lv, at, line, let, n in (("water_fall", MID, [0, 0, "zl"], VEIL, {**JET, "tj": "i"}, "tiers"), ("water_foam", NEAR, ["fw * ((cj + 0.5 + 0.7 * (rand(i + 40) - 0.5)) / 10 - 0.5)", 0, "zl + 0.012 + 0.01 * (cj % 2)"], STRAND, JET, "10 * tiers"))],
+       for m, lv, at, line, let, n in (("water_fall", MID, [0, 0, "zl"], VEIL, {**JET, "tj": "i"}, "tiers"), ("water_foam", NEAR, ["fw * ((cj + 0.5 + 0.7 * (rand(i + 40) - 0.5)) / 6 - 0.5)", 0, "zl + 0.012 + 0.01 * (cj % 2)"], STRAND, JET, "6 * tiers"))],
      box("fw", "yl - yn", 0.05, [0, "yn", "zl + 0.1"], "water_white", FAR, let={**JET, "tj": "i"}, count="tiers"),
      # from the middle distance the same white in plain strips, 
      box("2 * hw", "yl - yn", 0.006, ["fw * ((cj + 0.5 + 0.7 * (rand(i + 40) - 0.5)) / 10 - 0.5)", "yn", "zl + 0.165"], "water_white", [1, 1], let=JET, count="10 * tiers", hide="bottom back"),

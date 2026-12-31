@@ -6,6 +6,7 @@ One line of tools/scans.json:  "scan_ashlar": {"asset": "sandstone_blocks_05", "
              each course is moved by itself; where the joints lie is found here), "bond" (the picture is one kind of stone; the shader cuts and sets the stones), "plain" (as it is)
   turn       true: a quarter turn, for grain that must run along u
   even       0 to 1: how much its large light and dark places are taken out
+  clean      share of the mean below which a spot is dirt, and is taken out
   crop       [left, top, side] in shares: only this square of it
   from       "ambientcg": from https://ambientcg.com/a/<asset> instead; `metres` says how much it shows
   birch      true: white paper bark, on which the pores and tears of the scan stay black, with the black scars of old boughs
@@ -41,7 +42,8 @@ def scan(asset, res="1k", metres=None):
         one = lambda end: pack.read(next(n for n in pack.namelist() if n.endswith(f"_{end}.jpg")))
         grey = lambda end: np.asarray(Image.open(io.BytesIO(one(end))).convert("L"))
         open(os.path.join(folder, "colour.jpg"), "wb").write(one("Color")), open(os.path.join(folder, "normal.jpg"), "wb").write(one("NormalGL"))
-        Image.fromarray(np.dstack([grey("AmbientOcclusion"), grey("Roughness"), 0 * grey("Roughness")])).save(os.path.join(folder, "arm.jpg"), quality=95)
+        open_ = grey("AmbientOcclusion") if any(n.endswith("_AmbientOcclusion.jpg") for n in pack.namelist()) else 0 * grey("Roughness") + 255
+        Image.fromarray(np.dstack([open_, grey("Roughness"), 0 * grey("Roughness")])).save(os.path.join(folder, "arm.jpg"), quality=95)
         json.dump(dict(metres=metres, holder="ambientCG.com"), open(note, "w"))
     if not os.path.exists(note):
         info, files = (json.loads(get(f"https://api.polyhaven.com/{k}/{asset}")) for k in ("info", "files"))
@@ -77,6 +79,9 @@ def make(name, line):
     if line.get("crop"):  # a square of it, where the rest shows something else
         x0, y0, side = (round(v * c.shape[0]) for v in line["crop"])
         c, n, arm, metres = c[y0:y0 + side, x0:x0 + side], n[y0:y0 + side, x0:x0 + side], arm[y0:y0 + side, x0:x0 + side], metres * line["crop"][2]
+    if line.get("clean"):  # what lies on it, straw and dirt, is brought near to its own colour
+        light = c.mean(-1, keepdims=True)
+        c = np.where(light < line["clean"] * light.mean(), c.mean((0, 1)) * line["clean"] * np.maximum(light / (line["clean"] * light.mean()), 0.94), c)
     if line.get("even"):
         c = c * np.dstack([(c[..., k].mean() / nd.gaussian_filter(c[..., k], c.shape[0] / 8, mode="wrap")) ** line["even"] for k in range(3)])
     if line.get("birch"):

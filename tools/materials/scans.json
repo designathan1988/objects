@@ -42,5 +42,9 @@
  ["bark_pine", "wood", "#8b6a56", "scan_bark_pine", 0.95, 0, "bark", ["Casca de pinheiro", "Pine bark"], {"tile_m": 2.0, "own": "#685442", "surface": {"kind": "hex"}, "weather": {"how": [0.26, 0.1, 0.14, 0.0, 0.02, 0.16, 0.08, 0.1], "damp_m": 0.2}, "wear": {}, "vary": 0.14}],
  ["bark_beech", "wood", "#9d978b", "scan_bark_beech", 0.95, 0, "bark", ["Casca de faia", "Beech bark"], {"tile_m": 1.8, "own": "#9c8670", "surface": {"kind": "hex"}, "weather": {"how": [0.26, 0.1, 0.14, 0.0, 0.02, 0.16, 0.08, 0.1], "damp_m": 0.2}, "wear": {}, "vary": 0.14}],
  ["bark_oak", "wood", "#85786a", "scan_bark_oak", 0.95, 0, "bark", ["Casca de carvalho", "Oak bark"], {"tile_m": 1.2, "own": "#8c7c55", "surface": {"kind": "hex"}, "weather": {"how": [0.26, 0.1, 0.14, 0.0, 0.02, 0.16, 0.08, 0.1], "damp_m": 0.2}, "wear": {}, "vary": 0.14}],
- ["bark_plane", "wood", "#ceccae", "scan_bark_plane", 0.85, 0, "bark", ["Casca manchada", "Mottled bark"], {"tile_m": 1.0, "own": "#ceccae", "surface": {"kind": "hex"}, "weather": {"how": [0.26, 0.1, 0.14, 0.0, 0.02, 0.16, 0.08, 0.1], "damp_m": 0.2}, "wear": {}, "vary": 0.14}]
+ ["bark_plane", "wood", "#ceccae", "scan_bark_plane", 0.85, 0, "bark", ["Casca manchada", "Mottled bark"], {"tile_m": 1.0, "own": "#ceccae", "surface": {"kind": "hex"}, "weather": {"how": [0.26, 0.1, 0.14, 0.0, 0.02, 0.16, 0.08, 0.1], "damp_m": 0.2}, "wear": {}, "vary": 0.14}],
+ ["snow_soft", "none", "#eef2f6", "scan_snow", 0.95, 0, null, null, {"tile_m": 2.0, "own": "#a6a6a8", "surface": {"kind": "hex"}, "vary": 0.03}],
+ ["lava_hot", "none", "#b14830", "scan_lava", 0.9, 0, null, null, {"tile_m": 2.4, "own": "#b14830", "surface": {"kind": "hex"}, "glow": 1.7}],
+ ["lava_crust", "none", "#5a3b3c", "scan_lava_crust", 0.9, 0, null, null, {"tile_m": 2.4, "own": "#5a3b3c", "surface": {"kind": "hex"}, "glow": 1.1}],
+ ["ice_lake", "none", "#b9d3dc", "scan_ice", 0.12, 0, null, null, {"tile_m": 3.0, "own": "#899795", "surface": {"kind": "hex"}, "vary": 0.05}]
 ]}
