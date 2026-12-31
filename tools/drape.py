@@ -1,5 +1,5 @@
 """Cloth that hangs as cloth does: old clothes are cut from their pattern, sewn, laid over a cross of poles and straw, and left to fall until they rest. What comes out is a body like a scan (sheets/work/sculpt/<name>/model.glb, which git does not keep), and tools/sculpt.py measures it like one.
-Usage: python3 tools/drape.py [steps]        needs numpy, scipy and trimesh, only to measure"""
+Usage: python3 tools/drape.py [steps | washing]        needs numpy, scipy and trimesh, only to measure"""
 import json, math, os, sys
 import numpy as np
 
@@ -98,7 +98,98 @@ def scarecrow(steps):
     return [(x, f), (y, g), (z, m)]
 
 
+def hang(inside, box, sewn, pegs, wide, steps=300, rounds=30, wind=0.0, seed=2):
+    """A garment on a line: the two sheets of `inside`, sewn where `sewn`(u, v) says, held at the `pegs` [(u, v)] and drawn together from their own distance to `wide`; it falls into its own folds."""
+    p, f, e = garment(inside, lambda u, v: ~sewn(u, v), box, 0.012)
+    rng = np.random.default_rng(seed); n = len(p)
+    front = p[:, 2] >= 0; key = np.round(p[:, :2] / FINE).astype(int)
+    where = {tuple(k): i for i, k in enumerate(key) if front[i]}
+    round_ = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
+    rim = {k: [q for a, b in round_ if (q := (k[0] + a, k[1] + b)) in where] for k in where}  # the edge came out in steps, as the net runs: it is cut along a smooth line
+    rim = {k: q for k, q in rim.items() if len(q) < 8}
+    place = {k: np.array(k, float) * FINE for k in where}
+    for _ in range(6):
+        place.update({k: 0.4 * place[k] + 0.6 * np.mean([place[q] for q in around if q in rim] or [place[k]], 0) for k, around in rim.items()})
+    for _ in range(3):
+        place.update({k: 0.5 * place[k] + 0.5 * np.mean([place[q] for q in ((k[0] + a, k[1] + b) for a, b in round_) if q in place], 0) for k in where if k not in rim and any((k[0] + a, k[1] + b) in rim for a, b in round_)})
+    p[:, :2] = [place[tuple(k)] for k in key]
+    e[:, 2] = np.linalg.norm(p[e[:, 0].astype(int), :2] - p[e[:, 1].astype(int), :2], axis=1).clip(FINE * 0.4)
+    back = np.nonzero(~front)[0]; mate = np.array([where[tuple(key[i])] for i in back])
+    held, goal = [], []
+    for u, v in pegs:
+        near = np.nonzero((np.abs(p[:, 0] - u) < 0.011) & (np.abs(p[:, 1] - v) < 0.03))[0]
+        held.append(near); goal.append(p[near] * [0, 1, 0.3] + [u * wide / (max(q[0] for q in pegs) - min(q[0] for q in pegs)), 0, 0] + (p[near] - [u, 0, 0]) * [1, 0, 0])
+    x = p.copy(); x[:, 2] += 0.006 * np.sin(p[:, 0] * 31 + seed) * (0.4 + np.abs(p[:, 1])) + 0.004 * np.sin(p[:, 0] * 13 + p[:, 1] * 5)
+    old, h = x.copy(), 1 / 90
+    i, j, rest, stiff = e[:, 0].astype(int), e[:, 1].astype(int), e[:, 2], e[:, 3]
+    many = np.bincount(np.r_[i, j], minlength=n).astype(float)
+    for s in range(steps):
+        v = (x - old) * 0.97; old = x.copy(); x = x + v; x[:, 1] -= 1.1 * h * h
+        x[:, 2] += wind * h * h * (0.6 + 0.4 * np.sin(p[:, 0] * 9 + s / 40))
+        if s < 40:
+            x += rng.normal(size=x.shape) * 0.0004
+        pull = min(1, s / 90)
+        for r in range(rounds):
+            d = x[j] - x[i]; l = np.linalg.norm(d, axis=1) + 1e-9
+            c = (0.5 * stiff * (l - rest) / l)[:, None] * d; g = np.zeros_like(x)
+            for k in range(3):
+                g[:, k] = np.bincount(i, c[:, k], n) - np.bincount(j, c[:, k], n)
+            x += g / many[:, None] * 3.2
+            gap = x[mate, 2] - x[back, 2] - 0.009; m = gap < 0  # one sheet never goes through the other
+            x[mate[m], 2] -= gap[m] / 2; x[back[m], 2] += gap[m] / 2
+            for who, to in zip(held, goal):
+                x[who] = p[who] + (to - p[who]) * pull
+    return x, f, p, front, back
+
+
+mix = lambda a, b, t: a + (b - a) * t
+
+
+def washing():
+    """What hangs on a clothes line: a towel over the line, a T-shirt by its shoulders, trousers by their waist. With each, its pieces: f(s, t) -> the place on the pattern, and how many points across and down for near, medium and far."""
+    towel = lambda u, v: (np.abs(u) <= 0.331) & (v <= 0) & (v >= -0.98)
+    yield "washed_towel", hang(towel, ((-0.34, 0.34), (-1.0, 0.0)), lambda u, v: v > -0.012, [(-0.29, 0), (0.29, 0)], 0.535), [(lambda s, t: (mix(-0.326, 0.326, s), mix(-0.002, -0.972, t ** 1.35)), ((13, 11), (7, 6), (3, 3)))]
+    slope = lambda u: -0.055 * np.clip((np.abs(u) - 0.085) / 0.17, 0, 1) - 0.42 * np.clip(np.abs(u) - 0.255, 0, 1)
+    neck = lambda u: np.where(np.abs(u) < 0.085, -0.075 + 0.075 * (np.abs(u) / 0.085) ** 2 * 0.95, 0)
+    shirt = lambda u, v: ((np.abs(u) <= 0.255) & (v <= slope(u) + 1e-6) & (v >= -0.70) | (np.abs(u) > 0.24) & (np.abs(u) + 0.36 * v <= 0.41) & (v <= slope(u) + 1e-6) & (v >= slope(u) - 0.24 + 0.4 * (np.abs(u) - 0.25))) & ~((np.abs(u) < 0.085) & (v > neck(u)))
+    open_ = lambda u, v: (v < -0.688) & (np.abs(u) < 0.25) | (np.abs(u) + 0.36 * v > 0.391) & (np.abs(u) > 0.30) | (np.abs(u) < 0.092) & (v > -0.09)
+    across = lambda s: np.interp(s, [0, 0.2, 0.33, 0.42, 0.5, 0.58, 0.67, 0.8, 1], [-0.25, -0.15, -0.084, -0.045, 0, 0.045, 0.084, 0.15, 0.25])
+    trunk = lambda s, t: (across(s), mix(np.minimum(slope(across(s)), neck(across(s))) - 0.004, -0.694, t ** 1.2))
+    sleeve = lambda k: lambda s, t: (k * mix(mix(0.246, 0.438, s), mix(0.246, 0.494, s), t), mix(mix(-0.058, -0.134, s), mix(-0.285, -0.290, s), t))
+    yield "washed_shirt", hang(shirt, ((-0.50, 0.50), (-0.72, 0.0)), lambda u, v: ~open_(u, v), [(-0.18, -0.03), (0.18, -0.03)], 0.315), [(trunk, ((13, 9), (7, 5), (3, 2))), *[(sleeve(k), ((5, 5), (3, 3), (2, 2))) for k in (1, -1)]]
+    wide, inner = lambda v: 0.215 + 0.06 * np.clip(-v / 0.25, 0, 1), lambda v: (0.150 + 0.02 * np.clip(-v - 0.25, 0, 1), 0.130 - 0.028 * np.clip((-v - 0.27) / 0.7, 0, 1))
+    legs = lambda u, v: (np.abs(u) <= wide(v)) & (v <= 0) & (v >= -0.27) | (np.abs(np.abs(u) - inner(v)[0]) <= inner(v)[1]) & (v < -0.2) & (v >= -1.0)
+    hips = lambda s, t: (mix(-1, 1, s) * (wide(mix(0, -0.265, t)) - 0.004), mix(-0.003, -0.265, t))
+    leg = lambda k: lambda s, t: (k * (inner(mix(-0.262, -0.992, t))[0] + mix(-1, 1, s) * (inner(mix(-0.262, -0.992, t))[1] - 0.004)), mix(-0.262, -0.992, t))
+    yield "washed_trousers", hang(legs, ((-0.33, 0.33), (-1.02, 0.0)), lambda u, v: (v > -0.985) & (v < -0.014), [(-0.185, 0), (0.185, 0)], 0.325), [(hips, ((11, 6), (5, 3), (3, 2))), *[(leg(k), ((7, 9), (4, 4), (2, 2))) for k in (1, -1)]]
+
+
+def nets_of(cloth, pieces):
+    """The garment as nets that run with its pattern, front and back: for each of three levels a list of (points across, the points themselves, one high, feet at nought)."""
+    from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+    x, f, p, front, back = cloth
+    low, tall = x[:, 1].min(), np.ptp(x[:, 1]); seam = np.setdiff1d(np.nonzero(front)[0], [])
+    levels = []
+    for lv in range(3):
+        out = []
+        for side, who in ((1, seam), (-1, np.r_[back, np.nonzero(np.abs(p[:, 2]) < 1e-9)[0]])):
+            feel, near = LinearNDInterpolator(p[who, :2], x[who]), NearestNDInterpolator(p[who, :2], x[who])
+            for f_, sizes in pieces:
+                n, m = sizes[lv]; s, t = np.meshgrid(np.linspace(0, 1, n), np.linspace(1, 0, m))
+                u, v = f_(s, t); g = feel(u, v); lost = np.isnan(g[..., 0]); g[lost] = near(u, v)[lost]
+                turned = (u[0, -1] - u[0, 0]) * side < 0
+                out.append((n, ((g[:, ::-1] if turned else g) - [0, low, 0]) / tall))
+        levels.append(out)
+    return levels, tall
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["washing"]:
+        for name, cloth, pieces in washing():
+            levels, tall = nets_of(cloth, pieces)
+            json.dump(dict(source="cloth cut from its pattern, sewn, pegged to a line and left to fall by tools/drape.py: this project's own, CC0", unit=10000, painted=False, patches=[[dict(across=n, points=np.round(g * 10000).astype(int).reshape(-1, 3).tolist()) for n, g in l] for l in levels]), open(os.path.join(ROOT, "tools", "families", "measures", name + ".json"), "w"), separators=(",", ":"))
+            print(f"{name}: {tall:.3f} m high, triangles {[sum(2 * (n - 1) * (len(g) - 1) for n, g in l) for l in levels]}")
+        sys.exit()
     import trimesh
     steps = int(sys.argv[1]) if len(sys.argv) > 1 else 420
     folder = os.path.join(ROOT, "sheets", "work", "sculpt", "scarecrow_clothes"); os.makedirs(folder, exist_ok=True)
