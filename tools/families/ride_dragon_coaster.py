@@ -5,6 +5,7 @@ Usage: python tools/families/ride_dragon_coaster.py"""
 import math
 
 from lib import *
+from sculpted import measured, source_of
 from ride_ghost_train import band, co, ngon, painted, plus, rod, si, spun, strip
 
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
@@ -72,10 +73,6 @@ def track():
 # ------------------------------------------------------------------ the dragon: head car first (it is number 0), then the cars, the last with the tail
 RIDE = 0.2  # how high the cars stand over the middle of the rails: enough for their overhang where the track turns up
 PITCH, LEAD = 1.13, 0.98  # from car to car, and from the head car to the first
-SPINE = [(0.34, 0.45, 0.36), (0.56, 0.58, 0.38), (0.68, 0.7, 0.375), (0.71, 0.81, 0.35), (0.6, 0.99, 0.305), (0.47, 1.16, 0.265), (0.4, 1.32, 0.235), (0.41, 1.48, 0.215), (0.48, 1.62, 0.2)]  # chest and neck: ahead, up, radius
-stand = lambda x, y: (round(0.56 + (x - 0.34) * 0.92, 3), round(0.1 + (y - 0.1) * 0.8, 3))  # before the tub, and no taller than the photographs show beside a child
-SPINE = [(*stand(x, y), round(r * 0.93, 3)) for x, y, r in SPINE]
-LOOK = [-40, -28, -8, 18, 30, 22, 2, -22, -40]  # which way their front looks
 
 
 def frustum(a, b, m, lv):
@@ -96,47 +93,30 @@ def tub(front_high=0.62):
             box(0.9, 0.06, 0.5, [0, 0.0, 0], "iron", MID), across(ngon(0.07, 8), 0.07, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.12 - RIDE, "(i < 2 ? -1 : 1) * 0.36"], "iron", NEAR, count=4), box(0.1, 0.21, 0.03, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.05 - RIDE, "(i < 2 ? -1 : 1) * 0.44"], "iron", NEAR, count=4)]
 
 
+BUST, AHEAD = 1.38, 0.84  # how high the dragon's neck and head are, and how far before the middle of its car they stand
+EYE = (0.125, 0.645, 0.295)  # the middle of an eye, in shares of that height
+
+
+def dragon(size, at, turn=0, **k):
+    """The dragon's neck and head, measured: a face, a scaly neck, a crest, eyes with their pupils. It looks along +z before it is turned."""
+    c, s = co(turn), si(turn)
+    pupil = [[(sx * (EYE[0] + 0.0285)), EYE[1] + 0.003, EYE[2] + 0.0270] for sx in (1, -1)]
+    f = (lambda v: round(v * size, 4)) if isinstance(size, (int, float)) else (lambda v: f"({size}) * {v:.4f}")
+    return [measured("dragon_bust", size, at, ("face", "scales", "mane", "bulb_gold"), turn=[0, turn, 0], **k), *[ball(f(0.0285), [plus(at[0], f(x * c + z * s)), plus(at[1], f(y)), plus(at[2], f(z * c - x * s))], "eye", NEAR, **k) for x, y, z in pupil]]
+
+
 def head():
-    """The head car: the same tub, a chest and neck of lengths that follow a curve, yellow plates down the front, and the head."""
-    out = tub(0.6)
-    fore = lambda q: (round(SPINE[q][0] + 0.27 * SPINE[q][2] * co(LOOK[q]), 4), round(SPINE[q][1] + 0.27 * SPINE[q][2] * si(LOOK[q]), 4))  # where its yellow plate has its middle
-    out += [frustum(a, b, "scales", MID) for a, b in zip(SPINE, SPINE[1:])] + [ball(r, [x, y, 0], "scales", NEAR) for x, y, r in SPINE]
-    out += [ball(round(r * 0.83, 4), [*fore(q), 0], "belly", MID if q % 3 == 1 else NEAR) for q, (_, _, r) in enumerate(SPINE)]
-    out += [frustum((*fore(q), a[2] * 0.82), (*fore(q + 1), b[2] * 0.82), "belly", NEAR) for q, (a, b) in enumerate(zip(SPINE, SPINE[1:]))]
-    for q in range(len(SPINE) - 1):  # a red groove between two plates
-        (x0, y0), (x1, y1), r = fore(q), fore(q + 1), (SPINE[q][2] + SPINE[q + 1][2]) / 2 * 0.835
-        lean = deg(math.atan2(x1 - x0, y1 - y0))
-        out.append(cyl(round(r, 4), 0.022, [round((x0 + x1) / 2, 4), round((y0 + y1) / 2 - 0.011, 4), 0], "rib", NEAR, turn=[0, 0, round(-lean, 2)]))
-    out += [across([[*stand(x, y)] for x, y in ([-0.2, 0.62], [0.1, 0.5], [0.44, 0.62], [0.4, 0.98], [0.2, 1.3], [0.3, 1.7], [0.95, 1.7], [0.95, 1.45], [0.6, 1.4], [0.9, 0.9], [1.12, 0.5], [1.0, 0.1], [0.3, 0.05])][::-1], 0.6, [0, 0, 0], "scales", FAR)]
-    # spines down the nape
-    nape = [(0.41, 0.95), (0.26, 1.1), (0.17, 1.27), (0.15, 1.46), (0.2, 1.64), (0.29, 1.8), (0.42, 1.92)]
-    for (x, y), lean in zip([stand(x, y) for x, y in nape], (48, 38, 18, -4, -20, -34, -50)):
-        out.append(across([[round(a * co(lean) - b * si(lean), 3), round(a * si(lean) + b * co(lean), 3)] for a, b in ((0.0, -0.09), (0.0, 0.09), (-0.17, 0.1))], 0.05, [x, y, 0], "spine", MID, round=0.012))
-    hx, hy = stand(0.5, 1.71)
-    H = lambda pts, wide, m, lv=NEAR, z=0, **k: across(pts, wide, [hx, hy, z], m, lv, **k)
-    first = len(out)
-    lay = lambda x, y, lean, pts, m, lv=MID: lathe([[r, u] for u, r in pts], [round(hx + x, 3), round(hy + y, 3), 0], m, lv, turn=[0, 0, lean - 90])
-    out += [lay(-0.2, 0.0, 6, [(0, 0), (0.05, 0.13), (0.16, 0.215), (0.3, 0.225), (0.42, 0.18), (0.52, 0.15), (0.68, 0.155), (0.8, 0.15), (0.87, 0.1), (0.9, 0)], "face"), lay(-0.06, -0.13, -8, [(0, 0), (0.05, 0.12), (0.2, 0.15), (0.45, 0.125), (0.62, 0.12), (0.7, 0.07), (0.72, 0)], "face", NEAR), H([[0.1, -0.13], [0.5, -0.155], [0.62, -0.1], [0.5, -0.07], [0.1, -0.03]], 0.24, "rib")]
-    for s in (1, -1):
-        out += [ball(0.075, [hx + 0.16, hy + 0.16, s * 0.135], "white_", MID), ball(0.036, [hx + 0.215, hy + 0.165, s * 0.165], "eye", NEAR), H([[0.0, 0.2], [0.1, 0.27], [0.24, 0.23], [0.3, 0.17], [0.2, 0.2], [0.08, 0.2]][::-1], 0.1, "stalk", z=s * 0.13, round=0.02), ball(0.055, [hx + 0.62, hy + 0.16, s * 0.075], "face"), ball(0.02, [hx + 0.67, hy + 0.175, s * 0.09], "eye"),
-                H([[-0.02, 0.2], [0.07, 0.22], [-0.02, 0.32], [-0.17, 0.42], [-0.1, 0.3]], 0.05, "spine", MID, z=s * 0.12, round=0.015), *[H([[x - 0.03, -0.06], [x, -0.17], [x + 0.03, -0.06]], 0.03, "white_", z=s * 0.135) for x in (0.32, 0.42, 0.56)],
-                # mane: long locks that sweep back from the cheeks, and a beard
-                *[H([[0.06, b], [-0.1, b + 0.06], [-0.28, b + 0.05 - 0.1 * q], [-0.42, b - 0.06 - 0.16 * q], [-0.26, b - 0.07 - 0.08 * q], [-0.08, b - 0.08]], 0.05, "mane", MID if q in (0, 2) else NEAR, z=s * (0.21 - 0.012 * q), round=0.015) for q, b in enumerate((0.16, 0.07, -0.03, -0.12))]]
-    out += [H([[-0.02, 0.18], [0.02, 0.26], [-0.1, 0.32], [-0.3, 0.26], [-0.44, 0.08], [-0.3, 0.1], [-0.2, 0.12]], 0.3, "mane", MID, round=0.03), H([[0.06, -0.2], [0.34, -0.23], [0.42, -0.2], [0.36, -0.33], [0.4, -0.43], [0.28, -0.36], [0.24, -0.45], [0.16, -0.35], [0.1, -0.38]][::-1], 0.12, "mane", MID, round=0.02)]
-    nod, neck = -13, out[:first]
-    for p in out[first:]:  # the whole head bows a little, so that it looks ahead when the train climbs
-        dx, dy = p["at"][0] - hx, p["at"][1] - hy
-        p["at"] = [dx * co(nod) - dy * si(nod), dx * si(nod) + dy * co(nod), p["at"][2]]
-        if p["shape"] != "ball":
-            p["turn"] = [0, 0, p.get("turn", [0, 0, 0])[2] + nod]
-    return neck + spun(out[first:], hx, hy, 0, size=0.86)
+    """The head car: the same tub, a breast before it, and the dragon."""
+    breast = [[0.44, 0.07], [0.92, 0.07], [1.06, 0.16], [1.08, 0.30], [0.96, 0.44], [0.50, 0.56]]
+    return flat_list([tub(0.6), across(breast, 0.62, [0, 0, 0], "belly", MID, round=0.05), across([[0.50, 0.50], [0.94, 0.42], [1.0, 0.9], [1.3, 1.0], [1.66, 0.92], [1.6, 1.1], [1.2, 1.4], [0.6, 1.4], [0.3, 1.1]], 0.42, [0, 0, 0], "scales", FAR), dragon(BUST, [AHEAD, 0.10, 0], 90)])
 
 
 def tail():
     """What the last car carries: a tail that narrows, rises and curls, with a blade at its tip."""
     line_ = [(-0.45, 0.34, 0.36), (-0.75, 0.38, 0.29), (-1.0, 0.48, 0.22), (-1.18, 0.66, 0.165), (-1.26, 0.88, 0.125), (-1.22, 1.08, 0.095), (-1.1, 1.22, 0.07), (-0.95, 1.26, 0.045)]
-    blade = [[-0.98, 1.24], [-0.82, 1.12], [-0.62, 1.26], [-0.8, 1.42], [-0.94, 1.32]]
-    return [*[frustum(a, b, "scales", ALL if q % 2 == 0 else MID) for q, (a, b) in enumerate(zip(line_, line_[1:]))], across(blade, 0.05, [0, 0, 0], "mane", MID, round=0.015), *[across([[x + 0.07, y - 0.02], [x - 0.02, y + 0.12], [x - 0.09, y - 0.01]], 0.04, [0, 0, 0], "spine", NEAR) for x, y in ((-0.68, 0.68), (-0.88, 0.66))]]
+    leaf = [(0.0, -0.05), (0.02, -0.15), (0.10, -0.24), (0.20, -0.25), (0.17, -0.17), (0.22, -0.13), (0.34, -0.09), (0.50, 0.0), (0.34, 0.09), (0.22, 0.13), (0.17, 0.17), (0.20, 0.25), (0.10, 0.24), (0.02, 0.15), (0.0, 0.05)]  # a spade with two barbs, as dragons carry
+    blade = [[round(-0.98 + 0.92 * (a * co(14) - b * si(14)), 3), round(1.25 + 0.92 * (a * si(14) + b * co(14)), 3)] for a, b in leaf]
+    return [*[frustum(a, b, "scales", ALL if q % 2 == 0 else MID) for q, (a, b) in enumerate(zip(line_, line_[1:]))], across(blade, 0.07, [0, 0, 0], "mane", MID, round=0.022), rod(0.03, [[-1.0, 1.25, 0], [-0.62, 1.34, 0]], [0, 0, 0], "mane", NEAR), *[across([[x + 0.07, y - 0.02], [x - 0.02, y + 0.12], [x - 0.09, y - 0.01]], 0.04, [0, 0, 0], "spine", NEAR) for x, y in ((-0.68, 0.68), (-0.88, 0.66))]]
 
 
 def train():
@@ -182,12 +162,10 @@ def castle():
     out += [prism(0.05, [[round(a * k, 3), round(b * k, 3)] for a, b in shield], [X("(i + 0.5 - nh / 2) * 2 * (ow - 1.45) / nh"), "dk + ah + 0.02", f"zc + {0.19 + 0.03 * q}"], m, MID if q == 0 else NEAR, count="nh", pick="i") for q, (k, m) in enumerate(((0.8, ["gold", "stone_"]), (0.58, ["cone_a", "tower", "stalk"])))]
     # lamps: along the string course, up the jambs
     out += [strip("floor(cw / 0.12 - 1) * 0.12", 0.12, [X(0), "dk + wh - 0.51", "zc + 0.21"], "bulbs_warm", MID), strip(0.12, "floor((ah - 0.9) / 0.12) * 0.12", [X(f"{side} * (cw / 2 - 0.12)"), "dk + 0.2", "zc + 0.14"], "bulbs_red", MID, count=2)]
-    # knights at the jambs: turned bodies of gilt armour, a helmet with a slit, a shield before them
-    knight = [box(0.72, 0.12, 0.6, [0, 0, 0], "stone_", MID), lathe([[0.0, 0.9], [0.27, 0.92], [0.25, 1.04], [0.2, 1.16], [0.28, 1.4], [0.29, 1.62], [0.2, 1.76], [0.12, 1.8], [0.12, 1.84]], [0, 0.12, 0], "gold", MID), lathe([[0.12, 1.82], [0.18, 1.88], [0.19, 2.06], [0.13, 2.22], [0.03, 2.32], [0, 2.32]], [0, 0.12, 0], "gold", NEAR), box(0.24, 0.035, 0.04, [0, 2.12, 0.17], "iron", NEAR), prism(0.05, [[-0.03, -0.1], [0.03, -0.1], [0.03, 0.12], [0, 0.2], [-0.03, 0.12]], [0, 2.02, 0.18], "gold", NEAR)]
-    for s in (1, -1):
-        knight += [lathe([[0.0, 0.0], [0.12, 0.0], [0.1, 0.1], [0.085, 0.42], [0.11, 0.5], [0.1, 0.56], [0.14, 0.95], [0, 0.97]], [s * 0.14, 0.12, 0], "gold", NEAR), box(0.16, 0.08, 0.3, [s * 0.14, 0.12, 0.08], "gold", NEAR, round=0.02), prism(0.24, ngon(0.13, 10), [s * 0.31, 1.72, 0], "gold", NEAR, round=0.05), cyl(0.075, 0.42, [s * 0.36, 1.28, 0], "gold", NEAR, top=0.09), cyl(0.06, 0.4, [s * 0.3, 0.98, 0.13], "gold", NEAR, turn=[-38, 0, 0], top=0.075), box(0.14, 0.14, 0.15, [s * 0.27, 0.97, 0.27], "gold", NEAR, round=0.03)]
-    knight += [prism(0.05, [[round(a * k, 3), round(b * k, 3)] for a, b in shield], [0, 0.76, 0.36 + 0.03 * q], m, MID if q == 0 else NEAR) for q, (k, m) in enumerate(((1.35, "gold"), (1.15, "cone_a"), (0.6, "gold")))]
-    out += spun(knight, "kx", "dk", "zc + 0.38", size=0.7, count=2, let=lets(kx=X(f"{side} * (ow + cw / 2) / 2")))
+    # knights at the jambs: gilt armour measured on a real one, a shield before them
+    kx = X(f"{side} * (ow + cw / 2) / 2")
+    before = [box(0.8, 0.14, 0.66, [0, 0, 0], "stone_", MID, round=0.015), *[prism(0.05, [[round(a * k, 3), round(b * k, 3)] for a, b in shield], [0, 0.74, 0.34 + 0.03 * q], m, MID if q == 0 else NEAR) for q, (k, m) in enumerate(((1.45, "gold"), (1.25, "cone_a"), (0.62, "gold")))]]
+    out += [*spun(before, "kx", "dk", "zc + 0.42", size=0.7, count=2, let=lets(kx=kx)), measured("knight", 1.72, [kx, "dk + 0.095", "zc + 0.40"], "gold", count=2)]
     return out
 
 
@@ -195,14 +173,12 @@ DOTS = {"D": (3, [(0, 0, 0, 4), (1, 4, 1, 4), (1, 0, 1, 0), (2, 1, 2, 3)]), "R":
 
 
 def board():
-    """The name: DRAGON on a long dragon with its head up and its tail curled, COASTER on the stones below it, both in bulbs."""
-    body = [[-1.62, 0.12], [-1.2, -0.16], [-0.5, -0.27], [0.4, -0.27], [1.1, -0.18], [1.52, 0.06], [1.64, 0.42], [1.58, 0.78], [1.52, 1.02], [1.66, 1.08], [1.98, 1.1], [2.04, 1.2], [1.96, 1.32], [1.74, 1.38], [1.58, 1.5], [1.4, 1.46], [1.26, 1.24], [1.24, 0.9], [1.2, 0.68], [1.0, 0.56], [-1.2, 0.56], [-1.42, 0.66], [-1.42, 0.92], [-1.62, 1.08], [-1.86, 1.04], [-1.94, 0.86], [-1.78, 0.9], [-1.64, 0.86], [-1.72, 0.6]]
+    """The name: DRAGON on a crested board out of which the dragon rises, COASTER on the stones below it, both in bulbs."""
+    crest = [[-1.62, -0.24], [1.62, -0.24], [1.80, 0.02], [1.70, 0.30], [1.84, 0.54], [1.50, 0.66], [0.90, 0.68], [0.50, 0.86], [-0.50, 0.86], [-0.90, 0.68], [-1.50, 0.66], [-1.84, 0.54], [-1.70, 0.30], [-1.80, 0.02]]
     y, z = "dk + wh - 0.1", "zc + 0.24"
     size = "cw / 8.2"
-    lift = lambda a, b: round(b + 0.38 * max(b - 0.6, 0), 3) if a > 0.9 else b  # the neck of the painted one is long
-    grown = lambda pts: [[f"{a} * {size}", f"{lift(a, b)} * {size}"] for a, b in pts]
-    fin = lambda x, y_, r: [[round(x - 0.11, 3), y_], [round(x + 0.11, 3), y_], [round(x - r, 3), round(y_ + 0.2, 3)]]
-    out = [prism(0.12, grown(body), ["xm", y, z], "scales", ALL), prism(0.05, grown([[-1.55, 0.08], [-1.2, -0.15], [-0.5, -0.255], [0.4, -0.255], [1.1, -0.165], [1.5, 0.07], [1.6, 0.42], [1.55, 0.76], [1.4, 0.44], [1.28, 0.16], [0.95, 0.0], [0.3, -0.08], [-0.5, -0.08], [-1.15, 0.02]]), ["xm", y, f"{z} + 0.075"], "belly", MID), prism(0.05, grown([[1.44, 1.42], [1.24, 1.42], [1.02, 1.24], [1.06, 1.12], [0.98, 0.98], [1.12, 0.9], [1.08, 0.74], [1.3, 0.9], [1.4, 1.16]]), ["xm", y, f"{z} + 0.075"], "mane", MID), *[prism(0.05, grown(fin(x, 0.55, 0.05)), ["xm", y, z], "spine", NEAR) for x in (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0)], prism(0.04, ngon(0.07, 8), [f"xm + 1.62 * {size}", f"{y} + 1.54 * {size}", f"{z} + 0.075"], "white_", NEAR), prism(0.05, ngon(0.035, 6), [f"xm + 1.64 * {size}", f"{y} + 1.54 * {size}", f"{z} + 0.08"], "eye", NEAR)]
+    grown = lambda k: [[f"{round(a * k, 3)} * {size}", f"{round((b - 0.3) * (1 - (1 - k) * 2.4) + 0.3, 3)} * {size}"] for a, b in crest]
+    out = [prism(0.12, grown(1), ["xm", y, z], "gold", ALL, round=0.02), prism(0.05, grown(0.95), ["xm", y, f"{z} + 0.075"], "skirt", MID), dragon(f"min(1.62 * {size}, h - ({y} + 0.62 * {size}) - 0.02)", ["xm", f"{y} + 0.62 * {size}", "zc + 0.02"], 24)]
     for text, up in (("DRAGON", f"{y} - 0.13"), ("COASTER", "dk + ah + 0.21")):
         x = -(sum(DOTS[c][0] for c in text) + 0.55 * (len(text) - 1)) * 0.06 + 0.06
         for c in text:
@@ -274,7 +250,7 @@ def ride():
     way = line()
     start = f"(x0 - (i == 0 ? 0 : {LEAD - PITCH:.2f} + {PITCH} * i) - xm)"  # behind the middle it is below nought: the ring goes round
     path = [["xm", "y0", "zs"], *way[1:], ["xm", "y0", "zs"]]  # it begins in the middle of the train, which so is what climbs and falls
-    return recipe("dragon_coaster", "Dragon coaster", "Market sizes: travelling dragon coasters for children stand on 18 x 7 m to about 24 x 12 m, with 2.4 to 4 m of height, one train of 14 to 18 seats in pairs, an oval with a lift by tyres and low hills", ["w", "h", "d"],
+    return recipe("dragon_coaster", "Dragon coaster", "Market sizes: travelling dragon coasters for children stand on 18 x 7 m to about 24 x 12 m, with 2.4 to 4 m of height, one train of 14 to 18 seats in pairs, an oval with a lift by tyres and low hills. The dragon and the knights are measured on: " + source_of("dragon_bust", "knight"), ["w", "h", "d"],
         [length("w", "Comprimento", "Length", 24, 22, 32, "x"), length("h", "Altura do castelo", "Height of the castle", 7.4, 7, 8.6, "y"), length("d", "Largura", "Width", 12, 11, 15, "z"), length("top_", "Altura dos trilhos", "Height of the track", 2.4, 2.2, 3), count("cars", "Vagões", "Cars", 6, 4, 10), switch("lit", "Luzes", "Lights", True), stuff("scales", "Escamas", "Scales", "dragon_scales", "paint"), PAINT("flank_", "Cara do dragão", "Dragon's face", "dragon_lime"), PAINT("cowl", "Encosto dos vagões", "Backs of the cars", "enamel_purple"), PAINT("metal", "Trilhos", "Track", "enamel_purple"), stuff("castle", "Pedra do castelo", "Stone of the castle", "castle_pink", "paint masonry"), stuff("tower", "Torres", "Towers", "castle_blue", "paint masonry"), PAINT("cone_a", "Cones e letras", "Cones and letters", "enamel_red"), PAINT("skirt", "Saia da plataforma", "Skirt of the deck", "enamel_turquoise")],
         parts, SUMS, over=0.15, clear=dict(front=2), moving=[dict(id="train", name=two("Dar partida", "Start the train"), kind="track", axis=[0, 0, 1], at=[0, 0, 0], each="nt", start=start, span=0.64, path=path, open="whole", seconds="trip", loop=True, fall=True, slow="slow_", brake="3.5"), opening],
         lights=[dict(at=["xm + (i - 0.5) * cw * 0.5", "dk + ah + 0.1", "(zc + zs) / 2"], count=2, lumens=2600, kelvin=3000, when="lit"), dict(at=["xm + (i - 0.5) * cw * 0.6", "dk + wh * 0.8", "zc + 3.4"], count=2, lumens=3600, kelvin=3200, when="lit"), dict(at=["(i - 1) * ls * 0.42", 3.3, "zs - 2 * r + 1.9"], count=3, lumens=1800, kelvin=3000, when="lit")],

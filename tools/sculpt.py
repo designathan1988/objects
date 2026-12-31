@@ -7,7 +7,7 @@ One piece of tools/sculpt.json:
   "axis"     [[share of the height, x, z, tilt] ...]: a line inside the body, from its foot to its crown, and how far the feelers point up (90: straight up) from there
   "front"    how much denser the columns stand in front than behind;  "nets": [[columns, rows] ...] for near, medium and far
   "rings"    [[columns, rows] ...] for a fish: its body in rings, its fins in a picture of its side, card_<name>.png
-  "each"     [share, share, null]: every body by itself (the bones of a skeleton), but for those with less than this share of the surface; null: all as one. "quads" then says how many triangles
+  "each"     [share, share, null]: every body by itself (the bones of a skeleton), but for those with less than this share of the surface; null: all as one. "quads" then says how many triangles;  "skin": bodies with more than this share are covered evenly all the same
   "side"     size of the relief picture
   "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
   "sorts"    [[bodies of the first material], [of the second] ...]: all measured as one, each mesh then of the material of what lies nearest
@@ -240,6 +240,12 @@ def lighter(m, most):
     return w
 
 
+def off_from(m, points):
+    """How far the points lie from a body: a few at a time, for a far one asks for much of it."""
+    import trimesh
+    return np.concatenate([trimesh.proximity.closest_point(m, points[k:k + 100])[1] for k in range(0, len(points), 100)])
+
+
 def stout(w, plan):
     """The same body a little stouter all round and closed, to share out its surface on: so nothing thin (a tail, a brim, a hand) falls apart. The points go back to the true surface afterwards."""
     from scipy import ndimage as nd
@@ -362,22 +368,23 @@ def spare(q, many):
     return np.asarray(v, float), np.array(out, int)
 
 
-def bone_by_bone(m, many, least):
+def bone_by_bone(m, many, least, plan):
     """What is made of many bodies that lie close (the bones of a skeleton): each by itself, so that the gaps between them stay open, in `many` triangles all together, shared out by the root of their area. Bodies of less than `least` of all the surface are left out."""
     import trimesh
     whole = pieces(m)
     area = np.array([m.area_faces[c].sum() for c in whole]); area /= area.sum()
-    whole = [(c, a) for c, a in zip(whole, area) if a > least]
+    whole = [(c, a, k) for k, (c, a) in enumerate(zip(whole, area)) if a > least]
     lo, hi = 0.0, 4.0 * many  # none has fewer than eight
-    share = lambda k: [max(8, k * a ** 0.6) for _, a in whole]
+    share = lambda k: [max(8, k * a ** 0.6 * (2.5 if a > plan.get("skin", 1) else 1)) for _, a, _ in whole]
     for _ in range(40):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if sum(share(mid)) < many else (lo, mid)
-    v, f, n = [], [], 0
-    for (c, a), t in zip(whole, share(lo)):
+    v, f, n, bone_by_bone.which = [], [], 0, []
+    for (c, a, k), t in zip(whole, share(lo)):
         q = trimesh.Trimesh(m.vertices, m.faces[c], process=False); q.remove_unreferenced_vertices(); q.merge_vertices(merge_tex=True, merge_norm=True)
-        p, g = spare(q, round(t))
+        p, g = spare(q, round(t)) if a < plan.get("skin", 1) else quads_of(q, t / 2, plan, stout(q, plan))  # a broad skin shows every edge: even meshes there
         v.append(p), f.append(g + n); n += len(p)
+        bone_by_bone.which += [k] * len(g)  # the body each mesh is of
     return np.concatenate(v), np.concatenate(f)
 
 
@@ -596,12 +603,15 @@ def nets_of(m, uv, own_pic, plan, name):
         for q in [q for l in levels for q in l]:
             q["sort"] = 0
     for k, many in enumerate(plan.get("quads", [])):
-        v, f = quads_of(w, many, plan, on) if not plan.get("each", [None] * 3)[k] else bone_by_bone(m, many, plan["each"][k])
+        v, f = quads_of(w, many, plan, on) if not plan.get("each", [None] * 3)[k] else bone_by_bone(m, many, plan["each"][k], plan)
         together = plan.get("together", [8, 8, 40])[k]  # fields of fewer meshes than this go as single strips into one chain
         out = []
         kind = np.zeros(len(f), int)
-        if "_sorts" in plan:
-            kind = np.argmin([trimesh.proximity.closest_point(q, v[f].mean(1))[1] - 0.007 * n for n, q in enumerate(plan["_sorts"])], axis=0)  # what is worn over wins where both lie alike
+        if "_sorts" in plan and plan.get("each", [None] * 3)[k]:
+            sort_of = {b: n for n, group in enumerate(plan["sorts"]) for b in group}
+            kind = np.array([sort_of.get(b, 0) for b in bone_by_bone.which])
+        elif "_sorts" in plan:
+            kind = np.argmin([off_from(q, v[f].mean(1)) - 0.007 * n for n, q in enumerate(plan["_sorts"])], axis=0)  # what is worn over wins where both lie alike
             from scipy.sparse import coo_matrix
             corner = coo_matrix((np.ones(f.size), (np.repeat(np.arange(len(f)), 4), f.ravel())), shape=(len(f), len(v))).tocsr()
             beside = corner @ corner.T
@@ -779,7 +789,7 @@ def measure(name):
         uv = own = None
     if "sorts" in plan:  # what each material covers
         all_ = pieces(m)
-        plan["_sorts"] = [within(m, {**{k: v for k, v in plan.items() if k in ("alone", "cut", "without")}, "only": group}) for group in plan["sorts"]]
+        plan["_sorts"] = [lighter(within(m, {**{k: v for k, v in plan.items() if k in ("alone", "cut", "without")}, "only": group}), 24000) for group in plan["sorts"]]
         plan["only"] = sum(plan["sorts"], [])
     m = within(m, plan)
     if "quads" in plan or "rings" in plan:
