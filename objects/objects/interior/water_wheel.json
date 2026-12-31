@@ -1,0 +1,73 @@
+{
+ "id": "water_wheel",
+ "name": {"pt": "Roda-d'água", "en": "Water wheel"},
+ "group": "interior.crafts",
+ "place": "ground",
+ "source": "Usual sizes: overshot wheel of 3 to 8 m across and 60 cm to 2 m wide, 24 to 64 buckets, 4 to 10 turns a minute; undershot wheel of 4 to 6 m with 12 to 40 paddles; oak or cast iron, wooden or masonry trough",
+ "box": ["h + 2.6", "h + 0.95", "d + 1.5"],
+ "fixed": "x",
+ "over": "0.15",
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Diâmetro da roda", "en": "Diameter of the wheel"}, "type": "length", "unit": "m", "min": 1.8, "max": 10, "step": 0.001, "default": 4.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura da roda", "en": "Width of the wheel"}, "type": "length", "unit": "m", "min": 0.4, "max": 3, "step": 0.001, "default": 1.1, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Água", "en": "Water"}, "type": "choice", "default": "over", "options": [{"id": "over", "name": {"pt": "Por cima, com cubas", "en": "Overshot, with buckets"}}, {"id": "under", "name": {"pt": "Por baixo, com pás", "en": "Undershot, with paddles"}}]},
+  {"id": "arms", "name": {"pt": "Raios", "en": "Arms"}, "type": "count", "unit": "count", "min": 4, "max": 12, "step": 1, "default": 8},
+  {"id": "bearer", "name": {"pt": "Apoio", "en": "Held by"}, "type": "choice", "default": "stone", "options": [{"id": "stone", "name": {"pt": "Pilares de pedra", "en": "Stone piers"}}, {"id": "timber", "name": {"pt": "Cavaletes de madeira", "en": "Timber trestles"}}]},
+  {"id": "flow", "name": {"pt": "Água", "en": "Water"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.6},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "weathered"},
+  {"id": "stone", "name": {"pt": "Pedra", "en": "Stone"}, "type": "material", "kinds": ["stone", "masonry"], "default": "stone_rubble"}
+ ],
+ "let": [
+  {"id": "rr_", "is": "h / 2"},
+  {"id": "wy_", "is": "h / 2 + 0.24"},
+  {"id": "nb_", "is": "form == 0 ? clamp(round(3.1416 * h / 0.42), 14, 48) : clamp(round(3.1416 * h / 0.72), 10, 32)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["rr_ * (form == 0 ? 0.80 : 0.86)", "0 - (0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 1 : 0.94)", "0 - (0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 1 : 0.94)", "(0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 0.80 : 0.86)", "(0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 0.80 : 0.86)", "0 - (0.06 + 0.004 * h) / 2"]], "at": [0, "wy_", "-1 * (d / 2 - 0.03)"], "steps": 48, "turn": [90, 0, 0], "material": "wood", "levels": [0, 2], "moves": "spin"},
+  {"shape": "lathe", "points": [["rr_ * (form == 0 ? 0.80 : 0.86)", "0 - (0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 1 : 0.94)", "0 - (0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 1 : 0.94)", "(0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 0.80 : 0.86)", "(0.06 + 0.004 * h) / 2"], ["rr_ * (form == 0 ? 0.80 : 0.86)", "0 - (0.06 + 0.004 * h) / 2"]], "at": [0, "wy_", "1 * (d / 2 - 0.03)"], "steps": 48, "turn": [90, 0, 0], "material": "wood", "levels": [0, 2], "moves": "spin"},
+  {"shape": "lathe", "points": [["rr_ * 0.80", "0 - d / 2 + 0.05"], ["rr_ * 0.815", "0 - d / 2 + 0.05"], ["rr_ * 0.815", "d / 2 - 0.05"], ["rr_ * 0.80", "d / 2 - 0.05"], ["rr_ * 0.80", "0 - d / 2 + 0.05"]], "at": [0, "wy_", 0], "turn": [90, 0, 0], "steps": 48, "when": "form == 0", "material": "wood", "levels": [0, 2], "moves": "spin"},
+  {"shape": "box", "let": [{"id": "ta_", "is": "(i % arms) * 360 / arms"}], "size": ["rr_ * 0.94", "0.05 + 0.014 * h", "0.05 + 0.008 * h"], "at": ["rr_ * 0.47 * cos(ta_)", "wy_ + rr_ * 0.47 * sin(ta_) - 0.025 - 0.007 * h", "(floor(i / arms) == 0 ? -1 : 1) * (d / 2 - 0.03 - 0.035 - 0.004 * h)"], "count": "2 * arms", "turn": [0, 0, "ta_"], "round": 0.006, "material": "wood", "levels": [0, 1], "moves": "spin"},
+  {"shape": "lathe", "points": [["0.03", "0 - d / 2 - 0.55"], ["0.05 + 0.008 * h", "0 - d / 2 - 0.55"], ["0.05 + 0.008 * h", "0 - d / 2 - 0.12"], ["0.10 + 0.022 * h", "0 - d / 2 - 0.12"], ["0.10 + 0.022 * h", "d / 2 + 0.12"], ["0.05 + 0.008 * h", "d / 2 + 0.12"], ["0.05 + 0.008 * h", "d / 2 + 0.55"], ["0.03", "d / 2 + 0.55"]], "at": [0, "wy_", 0], "turn": [90, 0, 0], "steps": 12, "material": "wood", "levels": [0, 2], "moves": "spin"},
+  {"shape": "lathe", "points": [["0.10 + 0.022 * h", "0 - (0.06) / 2"], ["0.115 + 0.022 * h", "0 - (0.06) / 2"], ["0.115 + 0.022 * h", "(0.06) / 2"], ["0.10 + 0.022 * h", "(0.06) / 2"], ["0.10 + 0.022 * h", "0 - (0.06) / 2"]], "at": [0, "wy_", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.06)"], "steps": 24, "turn": [90, 0, 0], "count": 2, "material": "iron_black", "levels": [0, 1], "moves": "spin"},
+  {"shape": "cyl", "size": [0.02, 0.02, 0.02], "at": ["rr_ * 0.90 * cos(i * 360 / n)", "wy_ + rr_ * 0.90 * sin(i * 360 / n)", "d / 2 + 0.012 + 0.002 * h"], "count": "min(60, nb_)", "turn": [90, 0, 0], "steps": 8, "material": "iron_black", "levels": [0, 0], "moves": "spin"},
+  {"shape": "box", "let": [{"id": "tb_", "is": "i * 360 / nb_"}], "size": ["rr_ * 0.125", 0.028, "d - 0.09"], "at": ["rr_ * 0.865 * cos(tb_)", "wy_ + rr_ * 0.865 * sin(tb_) - 0.014", 0], "count": "nb_", "turn": [0, 0, "tb_"], "material": "wood", "levels": [0, 1], "when": "form == 0", "moves": "spin"},
+  {"shape": "box", "let": [{"id": "tb_", "is": "i * 360 / nb_"}], "size": ["rr_ * 0.150", 0.028, "d - 0.092"], "at": ["rr_ * 0.945 * cos(tb_ + 360 / nb_ * 0.42)", "wy_ + rr_ * 0.945 * sin(tb_ + 360 / nb_ * 0.42) - 0.014", 0], "count": "nb_", "turn": [0, 0, "tb_ + 48"], "material": "wood", "levels": [0, 1], "when": "form == 0", "moves": "spin"},
+  {"shape": "box", "let": [{"id": "tb_", "is": "i * 360 / nb_"}], "size": ["rr_ * 0.24", 0.035, "d - 0.10"], "at": ["rr_ * 0.88 * cos(tb_)", "wy_ + rr_ * 0.88 * sin(tb_) - 0.0175", 0], "count": "nb_", "turn": [0, 0, "tb_"], "round": 0.004, "material": "wood", "levels": [0, 2], "when": "form == 1", "moves": "spin"},
+  {"shape": "box", "let": [{"id": "tb_", "is": "(i % nb_) * 360 / nb_"}], "size": ["rr_ * 0.30", "0.05 + 0.006 * h", 0.05], "at": ["rr_ * 0.82 * cos(tb_)", "wy_ + rr_ * 0.82 * sin(tb_) - 0.04", "(floor(i / nb_) == 0 ? -1 : 1) * d * 0.28"], "count": "2 * nb_", "turn": [0, 0, "tb_"], "material": "wood", "levels": [0, 1], "when": "form == 1", "moves": "spin"},
+  {"shape": "box", "size": ["h * 0.20 + 0.5", "wy_ - 0.28", 0.42], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.46)"], "count": 2, "joined": true, "round": 0.02, "material": "stone", "levels": [0, 2], "when": "bearer == 0"},
+  {"shape": "box", "size": ["h * 0.20 + 0.6", 0.12, 0.5], "at": [0, "wy_ - 0.28", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.46)"], "count": 2, "round": 0.015, "material": "limestone_grey", "levels": [0, 2], "when": "bearer == 0"},
+  {"shape": "prism", "size": [0.4], "points": [["0 - h * 0.24 - 0.5", 0], ["0 - h * 0.10 - 0.25", 0], ["0 - h * 0.10 - 0.25", "wy_ * 0.62"]], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.46)"], "count": 2, "round": 0.02, "material": "stone", "levels": [0, 2], "when": "bearer == 0"},
+  {"shape": "prism", "size": [0.4], "points": [["h * 0.10 + 0.25", 0], ["h * 0.24 + 0.5", 0], ["h * 0.10 + 0.25", "wy_ * 0.62"]], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.46)"], "count": 2, "round": 0.02, "material": "stone", "levels": [0, 2], "when": "bearer == 0"},
+  {"shape": "tube", "path": [["-1 * h * 0.30", 0, 0], ["-1 * 0.08", "wy_ - 0.16", 0]], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.42)"], "radius": "0.06 + 0.006 * h", "section": "square", "count": 2, "material": "wood", "levels": [0, 2], "when": "bearer == 1"},
+  {"shape": "tube", "path": [["1 * h * 0.30", 0, 0], ["1 * 0.08", "wy_ - 0.16", 0]], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.42)"], "radius": "0.06 + 0.006 * h", "section": "square", "count": 2, "material": "wood", "levels": [0, 2], "when": "bearer == 1"},
+  {"shape": "box", "size": ["h * 0.66 + 0.4", 0.18, 0.22], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.42)"], "count": 2, "round": 0.01, "material": "wood", "levels": [0, 2], "when": "bearer == 1"},
+  {"shape": "box", "size": ["h * 0.34", 0.12, 0.1], "at": [0, "wy_ * 0.46", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.42)"], "count": 2, "round": 0.006, "material": "wood", "levels": [0, 2], "when": "bearer == 1"},
+  {"shape": "box", "size": ["0.5 + 0.05 * h", 0.14, 0.24], "at": [0, "wy_ - 0.28", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.42)"], "count": 2, "round": 0.01, "material": "wood", "levels": [0, 2], "when": "bearer == 1"},
+  {"shape": "box", "size": ["0.22 + 0.03 * h", "0.18 + 0.01 * h", 0.2], "at": [0, "wy_ - 0.16", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.44)"], "count": 2, "round": 0.012, "material": "iron_black", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["0.05 + 0.008 * h", "0 - (0.14) / 2"], ["0.10 + 0.012 * h", "0 - (0.14) / 2"], ["0.10 + 0.012 * h", "(0.14) / 2"], ["0.05 + 0.008 * h", "(0.14) / 2"], ["0.05 + 0.008 * h", "0 - (0.14) / 2"]], "at": [0, "wy_", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.44)"], "steps": 20, "turn": [90, 0, 0], "count": 2, "material": "iron_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["h / 2 + 1.2", 0.05, "d + 0.10"], "at": ["0 - h / 4 - 0.7", "h + 0.44", 0], "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["h / 2 + 1.2", 0.34, 0.05], "at": ["0 - h / 4 - 0.7", "h + 0.44", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.05)"], "count": 2, "round": 0.005, "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.07, 0.42, 0.08], "at": ["0 - h / 2 - 1.25 + (h / 2 + 1.1) * floor(i / 2) / 4", "h + 0.38", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.11)"], "count": 10, "round": 0.004, "material": "wood", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.08, 0.08, "d + 0.34"], "at": ["0 - h / 2 - 1.25 + (h / 2 + 1.1) * i / 4", "h + 0.36", 0], "count": 5, "material": "wood", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.14, "h + 0.36", 0.14], "at": ["0 - h / 2 - 1.05", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.05)"], "count": 2, "round": 0.006, "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["0 - h / 2 - 1.05", "h * 0.12", "d / 2"], ["0 - h / 2 - 1.05", "h * 0.85", "0 - d / 2"]], "at": [0, 0, 0], "radius": 0.04, "section": "square", "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["0 - h / 2 - 1.05", "h * 0.12", "0 - d / 2"], ["0 - h / 2 - 1.05", "h * 0.85", "d / 2"]], "at": [0, 0, 0], "radius": 0.04, "section": "square", "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["0 - h / 2 - 1.05", "h * 0.72", 0], ["0 - h * 0.30 - 0.7", "h + 0.40", 0]], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.05)"], "radius": 0.05, "section": "square", "count": 2, "material": "wood", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["h / 2 + 1.2", 0.01, "d"], "at": ["0 - h / 4 - 0.7", "h + 0.49 + 0.20 * flow", 0], "material": "water_clear", "levels": [0, 2], "when": "(flow > 0.02) && (form == 0)"},
+  {"shape": "shell", "size": [0.02], "path": [["0 - 0.10", "h + 0.49 + 0.20 * flow", "d * 0.46"], ["0 - 0.10", "h + 0.49 + 0.20 * flow", "0 - d * 0.46"], ["0.06", "h + 0.44 + 0.16 * flow", "d * 0.46"], ["0.06", "h + 0.44 + 0.16 * flow", "0 - d * 0.46"], ["rr_ * 0.18", "h + 0.22 + 0.08 * flow", "d * 0.46"], ["rr_ * 0.18", "h + 0.22 + 0.08 * flow", "0 - d * 0.46"], ["rr_ * 0.30", "h - rr_ * 0.02", "d * 0.46"], ["rr_ * 0.30", "h - rr_ * 0.02", "0 - d * 0.46"]], "at": [0, 0, 0], "across": 2, "material": "water_fall", "levels": [0, 2], "when": "(flow > 0.02) && (form == 0)"},
+  {"shape": "shell", "size": [0.012], "path": [["rr_ * 1.02 * 0.9848", "wy_ + rr_ * 1.02 * -0.1736 - 0.012", "d * 0.42"], ["rr_ * 1.02 * 0.9848", "wy_ + rr_ * 1.02 * -0.1736 - 0.012", "0 - d * 0.42"], ["rr_ * 1.02 * 0.8829", "wy_ + rr_ * 1.02 * -0.4695 - 0.012", "d * 0.42"], ["rr_ * 1.02 * 0.8829", "wy_ + rr_ * 1.02 * -0.4695 - 0.012", "0 - d * 0.42"], ["rr_ * 1.02 * 0.6947", "wy_ + rr_ * 1.02 * -0.7193 - 0.012", "d * 0.42"], ["rr_ * 1.02 * 0.6947", "wy_ + rr_ * 1.02 * -0.7193 - 0.012", "0 - d * 0.42"], ["rr_ * 1.02 * 0.4384", "wy_ + rr_ * 1.02 * -0.8988 - 0.012", "d * 0.42"], ["rr_ * 1.02 * 0.4384", "wy_ + rr_ * 1.02 * -0.8988 - 0.012", "0 - d * 0.42"], ["rr_ * 1.02 * 0.1736", "wy_ + rr_ * 1.02 * -0.9848 - 0.012", "d * 0.42"], ["rr_ * 1.02 * 0.1736", "wy_ + rr_ * 1.02 * -0.9848 - 0.012", "0 - d * 0.42"]], "at": [0, 0, 0], "across": 2, "material": "water_fall", "levels": [0, 1], "when": "(flow > 0.02) && (form == 0)"},
+  {"shape": "card", "let": [{"id": "ps_", "is": "min(d * 0.9, rr_ * 0.5)"}], "size": ["ps_", "ps_"], "at": ["rr_ * (0.05 + 0.16 * i)", "0.19 + 0.004 * i", "ps_ / 2 + (rand(i + 4) - 0.5) * d * 0.4"], "count": 5, "turn": [-90, 0, 0], "picture": "foam_patch", "material": "foam_white", "levels": [0, 2], "when": "(flow > 0.02) && (form == 0)"},
+  {"shape": "box", "size": ["h + 2.4", "form == 0 ? 0.34 : h * 0.20 + 0.25", 0.22], "at": [0, 0, "-1 * (d / 2 + 0.17)"], "joined": true, "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["h + 2.4", "form == 0 ? 0.34 : h * 0.20 + 0.25", 0.22], "at": [0, 0, "1 * (d / 2 + 0.17)"], "joined": true, "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["h + 2.4", 0.1, "d + 0.12"], "at": [0, 0, 0], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["h + 2.39", 0.01, "d + 0.12"], "at": [0, "form == 0 ? 0.175 : h * 0.15 + 0.12", 0], "when": "flow > 0.02", "material": "water_clear", "levels": [0, 2]},
+  {"shape": "card", "size": ["d * 0.9", "h * 0.34"], "at": ["rr_ * 0.30", "h * 0.15 + 0.137", 0], "count": 1, "turn": [-90, 90, 0], "picture": "foam_run", "when": "form == 1 && flow > 0.02", "material": "foam_white", "levels": [0, 2]}
+ ],
+ "moving": [
+  {"id": "spin", "name": {"pt": "Girar a roda", "en": "Turn the wheel"}, "kind": "hinge", "axis": [0, 0, 1], "at": [0, "wy_", 0], "open": -360, "seconds": 9, "loop": true, "say": {"pt": ["Girar", "Parar"], "en": ["Turn", "Stop"]}}
+ ],
+ "facts": [
+  {"id": "parts", "name": {"pt": "Cubas ou pás", "en": "Buckets or paddles"}, "is": "nb_", "unit": "count"}
+ ]
+}

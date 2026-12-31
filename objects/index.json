@@ -22475,6 +22475,210 @@
    "sheltered": true
   },
   {
+   "id": "brew_tanks",
+   "name": {
+    "pt": "Tanques de cervejaria",
+    "en": "Brewery tanks"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/brew_tanks.json",
+   "picture": "objects/pictures/brew_tanks.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "forge",
+   "name": {
+    "pt": "Forja e bigorna",
+    "en": "Forge and anvil"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/forge.json",
+   "picture": "objects/pictures/forge.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "loom",
+   "name": {
+    "pt": "Tear",
+    "en": "Loom"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/loom.json",
+   "picture": "objects/pictures/loom.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "millstone",
+   "name": {
+    "pt": "Moinho de pedra",
+    "en": "Millstones"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/millstone.json",
+   "picture": "objects/pictures/millstone.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "potter_kiln",
+   "name": {
+    "pt": "Forno e torno de oleiro",
+    "en": "Potter's kiln and wheel"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/potter_kiln.json",
+   "picture": "objects/pictures/potter_kiln.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "printing_press",
+   "name": {
+    "pt": "Prensa tipográfica",
+    "en": "Printing press"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/printing_press.json",
+   "picture": "objects/pictures/printing_press.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "spinning_wheel",
+   "name": {
+    "pt": "Roca",
+    "en": "Spinning wheel"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/spinning_wheel.json",
+   "picture": "objects/pictures/spinning_wheel.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "steam_engine",
+   "name": {
+    "pt": "Máquina a vapor",
+    "en": "Steam engine"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/steam_engine.json",
+   "picture": "objects/pictures/steam_engine.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "sugar_mill",
+   "name": {
+    "pt": "Moenda e tachos de engenho",
+    "en": "Sugar mill and kettles"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/sugar_mill.json",
+   "picture": "objects/pictures/sugar_mill.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "water_wheel",
+   "name": {
+    "pt": "Roda-d'água",
+    "en": "Water wheel"
+   },
+   "group": "interior.crafts",
+   "place": "ground",
+   "path": "objects/objects/interior/water_wheel.json",
+   "picture": "objects/pictures/water_wheel.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "wine_barrels",
+   "name": {
+    "pt": "Adega de barris",
+    "en": "Casks"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/wine_barrels.json",
+   "picture": "objects/pictures/wine_barrels.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "wine_press",
+   "name": {
+    "pt": "Prensa de vinho ou azeite",
+    "en": "Wine or oil press"
+   },
+   "group": "interior.crafts",
+   "place": "floor",
+   "path": "objects/objects/interior/wine_press.json",
+   "picture": "objects/pictures/wine_press.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "blast_furnace",
    "name": {
     "pt": "Alto-forno",

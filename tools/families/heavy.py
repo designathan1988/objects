@@ -126,8 +126,8 @@ headframe = recipe("mine_headframe", "Mine headframe", M + "steel headframe 15 t
     moving=[dict(id="turn", name=two("Girar as polias", "Turn the sheaves"), kind="hinge", axis=[0, 0, 1], at=["tx_ + ts_ * 0.10", "hs_ + 0.5 + rw_", 0], open=360, seconds=6, loop=True, say=dict(pt=["Girar", "Parar"], en=["Turn", "Stop"]))], facts=[fact("wheel", "Diâmetro das polias", "Diameter of the sheaves", "2 * rw_", "m")])
 
 # ------------------------------------------------------------------ a pumpjack
-BEAM = lambda parts: [{**p, "moves": "beam"} for p in flat_list(parts)]
-CRANK = lambda parts: [{**p, "moves": "crank"} for p in flat_list(parts)]
+# beam, pitman and crank are linked: one cannot turn without the others, and no single motion of the recipe says how, so the pump stands
+BEAM = CRANK = flat_list
 pumpjack = recipe("oil_pumpjack", "Pumpjack", M + "beam pump 4 to 12 m high, walking beam of 6 to 14 m, stroke of 1 to 5 m at 6 to 12 strokes a minute, counterweights on the cranks, horse head that keeps the rod plumb over the well, wellhead with its stuffing box", ["w", "h", "d"],
     [W(9, 4, 18, "Comprimento", "Length"), H(6.4, 3, 13), D(2.4, 1.4, 5), switch("well", "Cabeça do poço", "Wellhead", True), switch("fence_", "Grade de proteção", "Guard fence", False), METAL("frame", "Estrutura", "Frame", "bridge_green"), METAL("head_", "Cabeça e contrapesos", "Head and counterweights", "safety_yellow")],
     [box("w * 0.86", 0.35, "d", ["w * 0.06", 0, 0], "concrete_fair", ALL, round=0.03), *[box("w * 0.84", 0.28, 0.14, ["w * 0.06", 0.35, f"{s} * d * 0.30"], "frame", ALL, round=0.006) for s in (-1, 1)], box(0.12, 0.24, "d * 0.60", ["0 - w * 0.34 + w * 0.80 * i / (n - 1)", 0.36, 0], "frame", MID, count=6),
@@ -146,7 +146,7 @@ pumpjack = recipe("oil_pumpjack", "Pumpjack", M + "beam pump 4 to 12 m high, wal
      on("well", [cyl(0.32, 0.3, ["px_ + bf_ + hr_ * 0.45", 0, 0], "concrete_fair", ALL), lathe([[0.16, 0], [0.16, 0.18], [0.24, 0.18], [0.24, 0.24], [0.16, 0.24], [0.13, 0.55], [0.20, 0.56], [0.20, 0.62], [0.11, 0.62], [0.08, 0.85], [0.03, 0.88]], ["px_ + bf_ + hr_ * 0.45", 0.3, 0], "head_", ALL), tube(0.05, [["px_ + bf_ + hr_ * 0.45", 0.85, 0], ["px_ + bf_ + hr_ * 0.45", 0.85, "0 - 0.9"], ["px_ + bf_ + hr_ * 0.45", 0.10, "0 - 0.9"]], [0, 0, 0], "galvanised", ALL, bend=0.15), part("tube", "safety_red", MID, ["px_ + bf_ + hr_ * 0.45", 0.85, "-0.45"], points=ring8(0.012, 6), path=[[f"{0.14 * cos(q * pi / 8):.4f}", f"0.16 + {0.0:.1f}", f"{0.14 * sin(q * pi / 8):.4f}"] for q in range(17)])]),
      on("fence_", [box(0.05, 1.8, 0.05, ["(q_ < 2 ? (2 * u_ - 1) * (w / 2 + 0.6) : (q_ == 2 ? -1 : 1) * (w / 2 + 0.6))", 0, "(q_ < 2 ? (q_ == 0 ? -1 : 1) * (d / 2 + 0.8) : (2 * u_ - 1) * (d / 2 + 0.8))"], "galvanised", ALL, let=dict(q_="i % 4", u_="floor(i / 4) / 5"), count=24), *[box("w + 1.2", 1.7, 0.012, [0, 0.05, f"{sg} * (d / 2 + 0.8)"], "screen_mesh", ALL, count=2), box(0.012, 1.7, "d + 1.6", [f"{sg} * (w / 2 + 0.6)", 0.05, 0], "screen_mesh", ALL, count=2)]])],
     dict(px_="w * 0.02", yb_="h * 0.80", hr_="h * 0.30", bf_="w * 0.40 - hr_ * 0.40", bb_="w * 0.33", bl_="bf_ + bb_", cx_="0 - w * 0.27", cy_="0.63 + h * 0.20", cr_="min(h * 0.13, w * 0.095)"), over="(fence_ ? 1.5 : 0.3) + 0.12 * h", loose=True,
-    moving=[dict(id="crank", name=two("Girar as manivelas", "Turn the cranks"), kind="hinge", axis=[0, 0, 1], at=["cx_", "cy_", 0], open=360, seconds=7, loop=True, say=dict(pt=["Girar", "Parar"], en=["Turn", "Stop"])), dict(id="beam", name=two("Inclinar a viga", "Tip the beam"), kind="hinge", axis=[0, 0, 1], at=["px_", "yb_", 0], open=14, seconds=3, say=dict(pt=["Descer a cabeça", "Voltar"], en=["Lower the head", "Return"]))], facts=[fact("stroke", "Curso", "Stroke", "2 * cr_", "m")])
+    facts=[fact("stroke", "Curso", "Stroke", "2 * cr_", "m")])
 
 # ------------------------------------------------------------------ an offshore platform module
 LEG = dict(lx_=f"{sx} * (w / 2 - 1.4)", lz_=f"{sz} * (d / 2 - 1.4)")
