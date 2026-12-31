@@ -7,7 +7,7 @@
  "box": ["w", "rail == 0 ? (risers || structure == 1 ? h : h - e) : rail == 3 ? h + hr + 0.02 : max(h, yd + 0.02)", "total"],
  "clear": {"front": 1.2, "back": 1.2},
  "params": [
-  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 3, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 12, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 0.5, "max": 6, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor", "at": [0, "h", "s * (run + o)"]}},
   {"id": "l", "name": {"pt": "Comprimento desejado", "en": "Wanted length"}, "type": "length", "unit": "m", "min": 0.6, "max": 12, "step": 0.001, "default": 4.6, "handle": {"axis": "z", "still": "middle"}},
   {"id": "structure", "name": {"pt": "Estrutura", "en": "Structure"}, "type": "choice", "default": "solid", "options": [{"id": "solid", "name": {"pt": "Maciça", "en": "Solid"}}, {"id": "beams", "name": {"pt": "Duas vigas", "en": "Two beams"}}, {"id": "spine", "name": {"pt": "Viga central", "en": "Central beam"}}]},

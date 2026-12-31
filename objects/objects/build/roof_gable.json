@@ -8,9 +8,9 @@
  "below": 0.1,
  "over": 0.16,
  "params": [
-  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 8, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "z", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 0.3, "max": 8, "step": 0.001, "default": 1.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 60, "step": 0.001, "default": 8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 60, "step": 0.001, "default": 6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 0.3, "max": 16, "step": 0.001, "default": 1.7, "handle": {"axis": "y", "still": "floor"}},
   {"id": "eave", "name": {"pt": "Beiral", "en": "Eaves"}, "type": "length", "unit": "m", "min": 0, "max": 1.5, "step": 0.05, "default": 0.6},
   {"id": "cover", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "choice", "default": "tiles", "options": [{"id": "tiles", "name": {"pt": "Telhas com canal", "en": "Barrel tiles"}}, {"id": "flat", "name": {"pt": "Placas ou chapa lisa", "en": "Flat covering"}}, {"id": "sheet", "name": {"pt": "Telha ondulada", "en": "Corrugated sheet"}}]},
   {"id": "gutter", "name": {"pt": "Calha e condutor", "en": "Gutter"}, "type": "switch", "default": true},

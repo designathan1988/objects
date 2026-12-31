@@ -14,6 +14,9 @@ import recipe as R
 import check_objects as C
 
 
+PLUMP = 0.035  # as in studio/js/mesh.js
+
+
 def off(a, b, c):
     """How far b lies from the line a to c."""
     u, w = [q - p for p, q in zip(a, c)], [q - p for p, q in zip(a, b)]
@@ -99,6 +102,13 @@ def choices(built, level):
             for k in range(len(q) if len(q) > 5 else 0):
                 if not any(len(line[a]) > 3 and line[a][3] for a in (k, k - 1)):
                     yield off(q[k - 1], q[k], q[(k + 1) % len(q)]), without("points", k) if name is None else lambda p, k=k, name=name: {**p, "holes": [[v for a, v in enumerate(h) if a != k] if b == name else h for b, h in enumerate(p["holes"])]}
+    if shape == "puff" and level == 0:
+        least = min(built["size"]) / 2
+        ease = min(built["round"] if built.get("round", 0) > 0 else least * 0.6, least * 0.98)
+        if ease > PLUMP:  # a cushion eased by no more than this needs half the sides at its corners
+            yield 0.3 * (ease - PLUMP), lambda p: {**p, "round": PLUMP if "part" in p or not p.get("round") else f"min({p['round']}, {PLUMP})"}
+        if built.get("seam", 0) > 0:
+            yield 1.5 * built["seam"], lambda p: {a: b for a, b in p.items() if a != "seam"}
     if shape in ("box", "prism", "cyl") and level == 0 and built.get("round"):
         yield built["round"] * 0.35, lambda p: {a: 0.0 if a == "round" and isinstance(b, float) and "part" in p else b for a, b in p.items() if a != "round" or "part" in p}
     if level > 0:  # seen from afar it may stay away altogether

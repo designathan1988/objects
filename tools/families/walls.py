@@ -43,7 +43,7 @@ base, base_c = foot("t", "base", "trim")
 top, top_c = cap("t", "h", "coping", when="cap")
 solid = recipe("wall_solid", "Straight wall", "Market sizes: inner wall of 10 to 15 cm and outer wall of 15 to 25 cm finished, floor-to-ceiling height of 2.50 to 2.80 m, movement joint every 6 m at most (here, visible joints of up to 3 m)",
     ["len", "h + (cap ? 0.03 : 0)", "t + (cap ? 0.05 : base > 0 ? 0.028 : 0)"],
-    [H(), T(), length("base", "Altura do rodapé (0 = sem)", "Skirting height (0 = none)", 0.08, 0, 0.3), switch("cap", "Pingadeira no topo", "Coping", False), JOINT, FRONT(), BACK(), stuff("trim", "Rodapé", "Skirting", "painted_white", "wood stone paint", "base > 0"), stuff("coping", "Pingadeira", "Coping", "granite_grey", "stone clay", "cap")],
+    [H(hi=12), T(hi=2), length("base", "Altura do rodapé (0 = sem)", "Skirting height (0 = none)", 0.08, 0, 0.3), switch("cap", "Pingadeira no topo", "Coping", False), JOINT, FRONT(), BACK(), stuff("trim", "Rodapé", "Skirting", "painted_white", "wood stone paint", "base > 0"), stuff("coping", "Pingadeira", "Coping", "granite_grey", "stone clay", "cap")],
     [halves("t", 0, "h"), JOINTS("t", "h"), base, top], dict(joints_n="max(1, round(len / max(joint, 0.1)))"),
     corner=[turn_corner("t", 0, "h"), base_c, top_c], facts=[fact("area", "Área de cada face", "Area of each face", "len * h", "m2")])
 

@@ -6,9 +6,9 @@ from limits import held
 
 M = "Market sizes: "
 TILE = "ABNT NBR 15310-1 (ceramic) and NBR 14513 (metal); usual slopes: pan and cover tile with a 25 to 40% slope, slate and shingle with 35% or more, metal from 5% up; eaves of 50 cm to 1.00 m"
-W = lambda d=8, lo=2, hi=24: length("w", "Largura (sem o beiral)", "Width (without eaves)", d, lo, hi, "x")
-D = lambda d=6, lo=2, hi=24: length("d", "Profundidade (sem o beiral)", "Depth (without eaves)", d, lo, hi, "z")
-H = lambda d, lo=0.3, hi=8, pt="Altura do telhado", en="Roof height": length("h", pt, en, d, lo, hi, "y")
+W = lambda d=8, lo=2, hi=60: length("w", "Largura (sem o beiral)", "Width (without eaves)", d, lo, hi, "x")
+D = lambda d=6, lo=2, hi=60: length("d", "Profundidade (sem o beiral)", "Depth (without eaves)", d, lo, hi, "z")
+H = lambda d, lo=0.3, hi=16, pt="Altura do telhado", en="Roof height": length("h", pt, en, d, lo, hi, "y")
 EAVE = lambda d=0.6, hi=1.5: length("eave", "Beiral", "Eaves", d, 0, hi, step=0.05)
 COVER = lambda d="tiles": choice("cover", "Cobertura", "Covering", d, ("tiles", "Telhas com canal", "Barrel tiles"), ("flat", "Placas ou chapa lisa", "Flat covering"), ("sheet", "Telha ondulada", "Corrugated sheet"))
 TILES = lambda d="roof_clay": stuff("tile", "Telha", "Covering material", d, "roofing sheet metal")

@@ -9,7 +9,7 @@
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 3, "max": 40, "step": 0.001, "default": 9, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 60, "step": 0.001, "default": 6, "handle": {"axis": "z", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.6, "handle": {"axis": "y", "still": "floor"}},
   {"id": "tooth", "name": {"pt": "Largura do dente", "en": "Tooth width"}, "type": "length", "unit": "m", "min": 1.5, "max": 8, "step": 0.1, "default": 3},
   {"id": "lean_g", "name": {"pt": "Inclinação do vidro", "en": "Glass lean"}, "type": "angle", "unit": "deg", "min": 0, "max": 30, "step": 1, "default": 10},

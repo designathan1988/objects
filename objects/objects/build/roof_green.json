@@ -8,8 +8,8 @@
  "over": 0.75,
  "loose": true,
  "params": [
-  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 60, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 60, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.4, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
   {"id": "soil_t", "name": {"pt": "Altura da terra", "en": "Soil depth"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.6, "step": 0.005, "default": 0.12},
   {"id": "plants", "name": {"pt": "Plantas", "en": "Planting"}, "type": "choice", "default": "mixed", "options": [{"id": "grass", "name": {"pt": "Grama", "en": "Lawn"}}, {"id": "mixed", "name": {"pt": "Forração e capim", "en": "Ground cover and grasses"}}, {"id": "shrubs", "name": {"pt": "Com arbustos", "en": "With shrubs"}}]},
