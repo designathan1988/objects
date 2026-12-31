@@ -8,7 +8,7 @@ MEASURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "measures")
 
 
 def measured(name, size, at=(0, 0, 0), m="stone", levels=(0, 1, 2), **k):
-    """The body measured under `name`, `size` high (a formula), at `at`; one surface a level, each with the same relief."""
+    """The body measured under `name`, `size` high (a formula), at `at`; one surface a level, each with the same relief. `m`: a material, or a tuple of them for a body of several."""
     book = json.load(open(os.path.join(MEASURES, name + ".json")))
     let = dict(k.pop("let", None) or {})
     n_ = "v"
@@ -18,7 +18,7 @@ def measured(name, size, at=(0, 0, 0), m="stone", levels=(0, 1, 2), **k):
         for lv in levels:
             for q in book["patches"][lv]:
                 skin_ = dict(points=[[u / 1e4, v / 1e4] for u, v in q["laid"]], **({} if book.get("painted") else dict(picture="carved_" + name))) if "laid" in q else {}
-                out.append(shell(q["across"], [[f"{n_}*{v}" if v else 0 for v in p] for p in q["points"]], 0.002, list(at), m, (lv, lv), steps=1, hide="back left right top bottom", let=let, **skin_, **k))
+                out.append(shell(q["across"], [[f"{n_}*{v}" if v else 0 for v in p] for p in q["points"]], 0.002, list(at), m[q.get("sort", 0)] if isinstance(m, tuple) else m, (lv, lv), steps=1, hide="back left right top bottom", let=let, **skin_, **k))
         return out
     for lv in levels:
         net = book["nets"][lv]

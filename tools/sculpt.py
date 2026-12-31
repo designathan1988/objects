@@ -8,6 +8,9 @@ One piece of tools/sculpt.json:
   "front"    how much denser the columns stand in front than behind;  "nets": [[columns, rows] ...] for near, medium and far
   "side"     size of the relief picture
   "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
+  "sorts"    [[bodies of the first material], [of the second] ...]: all measured as one, each mesh then of the material of what lies nearest
+  "shade"    how much of the darkness in the hollows is kept (1: all)
+  "grow"     what is worn over the body: the same body so much stouter (shares of the height)
   "paint"    true: its own colours too, as <name>_colour, _normal and _orm; "tones" and "looks" paint it anew
   "quads"    [near, medium, far]: how many four-sided meshes. Then the body is covered with even nets that fit together, whatever its limbs, wings and folds, and needs no axis"""
 import json, math, os, sys
@@ -50,7 +53,7 @@ def pieces(m):
 
 
 def within(m, plan):
-    """Only what is to be measured: between two heights, not what the boxes in "without" hold (a base, a pole, a second figure), and not the bodies in "drop", counted from the largest. "alone": true measures what is left by itself, one high and standing in the middle."""
+    """Only what is to be measured: between two heights, not what the boxes in "without" hold (a base, a pole, a second figure), and not the bodies in "drop", or none but those in "only", counted from the largest. "alone": true measures what is left by itself, one high and standing in the middle."""
     low, high = plan.get("cut", [-9, 9])
     c = m.triangles_center
     keep = (c[:, 1] > low) & (c[:, 1] < high)
@@ -60,6 +63,9 @@ def within(m, plan):
         all_ = pieces(m)
         for k in plan["drop"]:
             keep[all_[k]] = False
+    if "only" in plan:
+        all_ = pieces(m)
+        keep &= np.isin(np.arange(len(m.faces)), np.concatenate([all_[k] for k in plan["only"]]))
     import trimesh
     if not keep.all():
         m = trimesh.Trimesh(m.vertices, m.faces[keep], process=False)
@@ -255,7 +261,7 @@ def stout(w, plan):
             body = nd.binary_fill_holes(body | board) & ~(board & ~body)
         body = nd.binary_opening(body, iterations=1) | (far <= more)
         ball = plan.get("ball", 0.016)  # what a ball of this size cannot reach from outside lies within: a hollow cast with holes for a pole or a bolt
-        clear = far > more + ball
+        clear = far > more + ball if ball else np.ones_like(body)
         named, _ = nd.label(clear)
         rim = np.unique(np.concatenate([named[k].ravel() for k in (0, -1)] + [named[:, k].ravel() for k in (0, -1)] + [named[:, :, k].ravel() for k in (0, -1)]))
         outside = np.isin(named, rim[rim > 0])
@@ -275,20 +281,58 @@ def stout(w, plan):
     return out
 
 
+def one_side(v, f, w):
+    """In open cloth the tool turns some meshes over: neighbours are made to look the same way, and every piece that hangs together the way the body looks there."""
+    import trimesh
+    beside, shown = {}, np.zeros(len(f), int)
+    for q, c in enumerate(f):
+        for k in range(4):
+            a, b = int(c[k]), int(c[(k + 1) % 4])
+            if a != b:
+                beside.setdefault((min(a, b), max(a, b)), []).append((q, a < b))
+    near = [[] for _ in f]
+    for both in beside.values():
+        if len(both) == 2:
+            (p, a), (q, b) = both
+            near[p].append((q, a != b)), near[q].append((p, a != b))  # alike when they run the shared edge opposite ways
+    n = np.cross(v[f[:, 2]] - v[f[:, 0]], v[f[:, 3]] - v[f[:, 1]])
+    says = (n * w.face_normals[trimesh.proximity.closest_point(w, v[f].mean(1))[2]]).sum(1)
+    for start in range(len(f)):
+        if shown[start]:
+            continue
+        shown[start], group, k = 1, [start], 0
+        while k < len(group):
+            for q, alike in near[group[k]]:
+                if not shown[q]:
+                    shown[q] = shown[group[k]] * (1 if alike else -1)
+                    group.append(q)
+            k += 1
+        if (says[group] * shown[group]).sum() < 0:
+            shown[group] *= -1
+    f = f.copy()
+    f[shown < 0] = f[shown < 0][:, ::-1]
+    return f
+
+
 def quads_of(w, many, plan, on=None):
     """The body covered with even four-sided meshes that follow its form (Instant Meshes, a tool of a free licence), laid on its true surface. Corners go round leftwards, seen from outside."""
     import pynanoinstantmeshes as nim
     import trimesh
-    sys.stdout.flush()
-    out, quiet = os.dup(1), os.open(os.devnull, os.O_WRONLY)  # it tells all it does
-    os.dup2(quiet, 1)
-    v, f = nim.remesh(np.asarray((on or w).vertices, np.float32), np.asarray((on or w).faces, np.uint32), -1, face_count=int(many) // 4, creaseAngle=float(plan.get("crease", 0)), smooth_iter=int(plan.get("even", 2)), deterministic=True, align_to_boundaries=bool(plan.get("open", False)))
-    os.dup2(out, 1), os.close(out), os.close(quiet)
+    f, ask = [], int(many)
+    while len(f) == 0 and ask < 40 * many:  # so few that it gives none at all: a few more
+        sys.stdout.flush()
+        out, quiet = os.dup(1), os.open(os.devnull, os.O_WRONLY)  # it tells all it does
+        os.dup2(quiet, 1)
+        v, f = nim.remesh(np.asarray((on or w).vertices, np.float32), np.asarray((on or w).faces, np.uint32), -1, face_count=max(ask // 4, 6), creaseAngle=float(plan.get("crease", 0)), smooth_iter=int(plan.get("even", 2)), deterministic=True, align_to_boundaries=bool(plan.get("open", False)))
+        os.dup2(out, 1), os.close(out), os.close(quiet)
+        ask = int(ask * 1.7)
     v, f = np.array(v, float), np.array(f, int)
     near = trimesh.proximity.closest_point(w, v)[0]
     v = np.where((np.linalg.norm(near - v, axis=1) < 0.02 + plan.get("stout", 0.006))[:, None], near, v)
     if f.shape[1] == 3:
         f = np.c_[f, f[:, 2]]
+    if plan.get("open"):
+        f = one_side(v, f, w)
     return v, f
 
 
@@ -390,13 +434,34 @@ def nets_of(m, uv, own_pic, plan, name):
         v, f = quads_of(w, many, plan, on)
         together = plan.get("together", [8, 8, 40])[k]  # fields of fewer meshes than this go as single strips into one chain
         out = []
-        for p in patches_of(f):
+        kind = np.zeros(len(f), int)
+        if "_sorts" in plan:
+            kind = np.argmin([trimesh.proximity.closest_point(q, v[f].mean(1))[1] - 0.007 * n for n, q in enumerate(plan["_sorts"])], axis=0)  # what is worn over wins where both lie alike
+            from scipy.sparse import coo_matrix
+            corner = coo_matrix((np.ones(f.size), (np.repeat(np.arange(len(f)), 4), f.ravel())), shape=(len(f), len(v))).tocsr()
+            beside = corner @ corner.T
+            for _ in range(3):  # and no mesh stands alone among others
+                kind = np.argmax([beside @ (kind == n) for n in range(len(plan["_sorts"]))], axis=0)
+            edge = {}
+            for q, c in enumerate(f):
+                for a, b in zip(c, np.roll(c, -1)):
+                    edge.setdefault((min(a, b), max(a, b)), set()).add(int(kind[q]))
+            hem = np.array([e for e, k_ in edge.items() if len(k_) > 1 and e[0] != e[1]])
+            if len(hem):  # where two materials meet, the zigzag of the meshes is drawn into a line
+                many_ = np.bincount(hem.ravel(), minlength=len(v))
+                at_ = np.nonzero(many_)[0]
+                for _ in range(10):
+                    sum_ = np.zeros_like(v)
+                    np.add.at(sum_, hem[:, 0], v[hem[:, 1]]), np.add.at(sum_, hem[:, 1], v[hem[:, 0]])
+                    v[at_] = 0.4 * v[at_] + 0.6 * sum_[at_] / many_[at_, None]
+                v[at_] = trimesh.proximity.closest_point(w, v[at_])[0]
+        for n, p in [(n, p) for n in range(kind.max() + 1) if (kind == n).any() for p in patches_of(f[kind == n])]:
             r, c = p.shape[0] - 1, p.shape[1] - 1
             if r * c >= together:
-                out.append(dict(points=v[p], level=k))
+                out.append(dict(points=v[p], level=k, sort=n))
                 continue
             p = p if r >= c else np.rot90(p)
-            out += [dict(points=v[p[:, q:q + 2]], level=k, strip=True) for q in range(p.shape[1] - 1)]
+            out += [dict(points=v[p[:, q:q + 2]], level=k, strip=True, sort=n) for q in range(p.shape[1] - 1)]
         levels.append(out)
     span = lambda g: (np.linalg.norm(np.diff(g, axis=1), axis=2).mean(0).sum(), np.linalg.norm(np.diff(g, axis=0), axis=2).mean(1).sum())
     for q in [q for l in levels for q in l]:  # each field lies down, so that they share a picture well
@@ -471,9 +536,9 @@ def nets_of(m, uv, own_pic, plan, name):
         lit[on] += k[on] * free; sum_[on] += k[on]
     lit = np.clip(lit / np.maximum(sum_, 1e-6), 0, 1) ** 0.8
     from scipy.spatial import cKDTree
-    d, k = cKDTree(w.vertices).query(where, 4)
-    d = 1 / (d + 1e-5)
-    ao = (lit[k] * d).sum(1) / d.sum(1)
+    d, k = cKDTree(w.vertices).query(where, 8)
+    d = (np.clip((wn[k] * look[:, None]).sum(-1), 0, 1) + 1e-4) / (d + 1e-5)  # of what looks the same way
+    ao = 1 - plan.get("shade", 1.0) * (1 - (lit[k] * d).sum(1) / d.sum(1))
     start, seen = 0, np.zeros((side, side, 3), np.float32) + 128
     for q, many in slot:
         pw, ph = q["px"]; x0, y0 = q["at"]
@@ -485,7 +550,7 @@ def nets_of(m, uv, own_pic, plan, name):
         rows, columns = q["points"].shape[:2]
         fu, fv = np.meshgrid(np.linspace(0, 1, columns), np.linspace(0, 1, rows))
         q["laid"] = np.stack([(x0 + fu * pw) / side, (y0 + fv * ph) / side], -1)
-    levels = [chained(l) for l in levels]
+    levels = [[{**q, "sort": n} for n in sorted({q["sort"] for q in l}) for q in chained([q for q in l if q["sort"] == n])] for l in levels]
     byte = lambda a: (np.clip(a[::-1], 0, 1) * 255 + 0.5).astype(np.uint8)
     to = lambda end: os.path.join(ROOT, "objects", "textures", name + end)
     if colour is None:
@@ -539,18 +604,30 @@ def own_relief(m, uv, own, tris, bary, true):
 def measure(name):
     plan = json.load(open(BOOK))[name]
     m, uv, own = model(plan["asset"], plan.get("turn", 0))
+    if plan.get("mirror"):  # the other of a pair
+        import trimesh
+        m = trimesh.Trimesh(m.vertices * [-1, 1, 1], m.faces[:, ::-1], process=False)
+    if plan.get("grow"):  # what is worn over the body: the body itself, so much stouter
+        import trimesh
+        m.merge_vertices(merge_tex=True, merge_norm=True)
+        m = trimesh.Trimesh(m.vertices + m.vertex_normals * plan["grow"], m.faces, process=False)
+        uv = own = None
+    if "sorts" in plan:  # what each material covers
+        all_ = pieces(m)
+        plan["_sorts"] = [within(m, {**{k: v for k, v in plan.items() if k in ("alone", "cut", "without")}, "only": group}) for group in plan["sorts"]]
+        plan["only"] = sum(plan["sorts"], [])
     m = within(m, plan)
     if "quads" in plan:
         levels, dots = nets_of(m, uv, own, plan, name)
         os.makedirs(OUT, exist_ok=True)
         whole = lambda x: np.round(x * 10000).astype(int).reshape(-1, len(x.shape) and x.shape[-1]).tolist()
-        json.dump(dict(source=plan.get("from") or json.load(open(os.path.join(KEPT, plan["asset"], "source.json")))["source"], unit=10000, painted=bool(plan.get("paint")), patches=[[dict(across=q["points"].shape[1], points=whole(q["points"]), **({"laid": whole(q["laid"])} if "laid" in q else {})) for q in l] for l in levels]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
+        json.dump(dict(source=plan.get("from") or json.load(open(os.path.join(KEPT, plan["asset"], "source.json")))["source"], unit=10000, painted=bool(plan.get("paint")), patches=[[dict(across=q["points"].shape[1], points=whole(q["points"]), **({"sort": q["sort"]} if q.get("sort") else {}), **({"laid": whole(q["laid"])} if "laid" in q else {})) for q in l] for l in levels]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
         print(f"{name}: {len(m.faces)} triangles measured; fields {[len(l) for l in levels]}, triangles {[sum(2 * (q['points'].shape[0] - 1) * (q['points'].shape[1] - 1) for q in l) for l in levels]}, {dots:.0f} dots to its height")
         return
     nets = [feel(m, plan, *n) for n in plan["nets"]]
     off, blind = relief(m, uv, own, nets[0], plan.get("side", 1024), name)
     os.makedirs(OUT, exist_ok=True)
-    json.dump(dict(source=plan["from"], unit=10000, nets=[dict(across=g.shape[1], points=np.round(g * 10000).astype(int).reshape(-1, 3).tolist()) for g in nets]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
+    json.dump(dict(source=plan.get("from") or json.load(open(os.path.join(KEPT, plan["asset"], "source.json")))["source"], unit=10000, nets=[dict(across=g.shape[1], points=np.round(g * 10000).astype(int).reshape(-1, 3).tolist()) for g in nets]), open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"))
     print(f"{name}: {len(m.faces)} triangles measured; nets {[g.shape[:2] for g in nets]}; the net lies {off * 1000:.2f} thousandths of the height off, {blind:.1%} of the picture felt nothing")
 
 
