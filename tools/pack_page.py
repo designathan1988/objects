@@ -1,5 +1,5 @@
 """Gathers what the studio page loads into dist/page, with its index at the root, ready for any plain web host.
-Recipes go in some files for each kind and the pictures of the list on one sheet for each group; only the textures some recipe can use go along, in bundles.
+Recipes go in files of about a megabyte and the pictures of the list on one sheet for each group; only the textures some recipe can use go along, in bundles.
 Usage: python tools/pack_page.py"""
 import io, json, os, shutil
 from concurrent.futures import ProcessPoolExecutor
@@ -34,11 +34,13 @@ for group, objects in groups.items():
         cards |= {p["picture"] for part in ("parts", "corner", "end") for p in json.loads(texts[o["id"]]).get(part) or [] if "picture" in p}
         sheet.paste(Image.open(at(o["picture"])).convert("RGBA").resize((SIDE, SIDE), Image.LANCZOS), (k % COLUMNS * SIDE, k // COLUMNS * SIDE))
         o["picture"] = f"objects/sheets/{group}.webp#{k},{COLUMNS},{rows}"
-    kind, weight = group.split(".")[0], sum(map(len, texts.values()))  # small groups of a kind share a file: a host may take 512 files at most
-    bins = bundles.setdefault(kind, []); home = next((b for b in bins if b[0] + weight < 900_000), None)
-    if home is None:
-        bins.append(home := [0, {}])
-    home[0] += weight; home[1].update(texts)
+    bins = bundles.setdefault(group.split(".")[0], [])  # recipes of a kind share files of a megabyte at most, for a host may take 512 files; a big one has a file of its own
+    for i, text in texts.items():
+        home = next((q for q in bins[-3:] if q[0] + len(text) < 1_000_000), None)
+        if home is None:
+            bins.append(home := [0, {}])
+        home[0] += len(text)
+        home[1][i] = text
     sheet.save(out("objects", "sheets", f"{group}.webp"), quality=86, method=4)
 for kind, bins in bundles.items():
     for k, (_, texts) in enumerate(bins):
@@ -81,7 +83,7 @@ with ProcessPoolExecutor(4) as pool:
 close()
 page = open(out("index.html"), encoding="utf8").read()
 assert "<script" in page
-open(out("index.html"), "w", encoding="utf8").write(page.replace("<script", f"<script>globalThis.TEXTURES = {json.dumps(places, separators=(',', ':'))}</script>\n<script", 1))
+open(out("index.html"), "w", encoding="utf8").write(page.replace("<script", f"<script>globalThis.TEXTURES = {json.dumps(places, separators=(',', ':'))}; globalThis.SURFACE = {json.dumps(open(at('addons/objects/shaders/surface.gdshaderinc'), encoding='utf8').read())}</script>\n<script", 1))
 files = [os.path.join(p, f) for p, _, fs in os.walk(OUT) for f in fs]
 print(len(files), "files,", round(sum(os.path.getsize(f) for f in files) / 1e6, 1), "MB in dist/page")
 assert len(files) <= 512, "more files than the host takes in one page"

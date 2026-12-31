@@ -116,7 +116,7 @@ function fetched(path, root) {
   if (!bundles.has(file)) bundles.set(file, whole(new URL(file, root))); return bundles.get(file).then(b => b.slice(first, first + many, kind));
 }
 export class Materials {
-  constructor(book, root) { this.root = root; this.first = surface.code ? null : fetch(new URL('../addons/objects/shaders/surface.gdshaderinc', root)).then(r => r.text()).then(t => { surface.code = t }); this.entries = new Map(book.materials.map(m => [m.name, m])); this.list = book.materials; this.made = new Map(); this.textures = new Map(); this.loading = []; this.changed = () => {} }
+  constructor(book, root) { this.root = root; surface.code ||= globalThis.SURFACE; this.first = surface.code ? null : fetch(new URL('../addons/objects/shaders/surface.gdshaderinc', root)).then(r => r.text()).then(t => { surface.code = t }); this.entries = new Map(book.materials.map(m => [m.name, m])); this.list = book.materials; this.made = new Map(); this.textures = new Map(); this.loading = []; this.changed = () => {} }
   get(name) { const [base] = name.split('#'); return this.entries.get(base) }
   has(name) { return this.entries.has(name.split('#')[0]) }
   rgb(name) { const [base, own] = name.split('#'); return own ? `#${own}` : this.entries.get(base)?.rgb ?? '#ff00ff' }
