@@ -1336,7 +1336,7 @@ class Finisher::Work {
         if (crown) {
           const float* const p = a.position.data() + (low + k) * 3;
           const V3 q = {(p[0] - middle_[0]) / half_[0], (p[1] - middle_[1]) / half_[1], (p[2] - middle_[2]) / half_[2]}, out = {q[0] * q[0] * q[0], q[1] * q[1] * q[1], q[2] * q[2] * q[2]};
-          const double side = from[0] * out[0] + from[1] * out[1] + from[2] * out[2] < 0 ? -0.3 : 0.3;
+          const double side = s.bough ? 0.9 : from[0] * out[0] + from[1] * out[1] + from[2] * out[2] < 0 ? -0.3 : 0.3;
           const V3 to = {out[0] + from[0] * side, out[1] + 0.3 + from[1] * side, out[2] + from[2] * side};
           const double l = std::max(1e-9, std::sqrt(to[0] * to[0] + to[1] * to[1] + to[2] * to[2]));
           for (std::size_t c = 0; c < 3; ++c) n[k * 3 + c] = static_cast<float>(to[c] / l);

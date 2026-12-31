@@ -309,7 +309,7 @@ class Run::Work {
           }
         }
       }
-      if (to.index.size() > start) spans.push_back({s.part, s.copy, s.as_is, s.more && !spans.empty() && spans.back().part == s.part && spans.back().copy == s.copy, number, start, to.index.size()});
+      if (to.index.size() > start) spans.push_back({s.part, s.copy, s.as_is, s.more && !spans.empty() && spans.back().part == s.part && spans.back().copy == s.copy, number, start, to.index.size(), s.bough});
     }
     for (std::size_t w = 0; w < mine.size(); ++w)
       for (std::size_t j = 0; j < mine[w]->outline.size(); ++j) reveal(*mine[w], j, rims[w][j], from);

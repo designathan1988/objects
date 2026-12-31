@@ -271,6 +271,7 @@ func _add(place: ObjectRecipe.Place, from: float, bend: Vector2, buckets: Array[
 					to.index.append_array(PackedInt32Array([first, first + k, first + k + 1]))
 		if to.index.size() > start:
 			spans.append(_span(s.part, s.copy, s.as_is, s.more and not spans.is_empty() and spans[-1].part == s.part and spans[-1].copy == s.copy, into[s.bucket], start, to.index.size()))
+			spans[-1].bough = s.bough
 	var row: int = 0
 	for b: Bite in bites:
 		for k: int in b.outline.size():

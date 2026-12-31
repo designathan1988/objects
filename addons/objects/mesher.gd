@@ -67,11 +67,18 @@ class Span extends RefCounted:
 	var copy: int
 	## Leaves and cushions: the finish leaves them alone.
 	var as_is: bool
+	## A net of leaves: it has a light side and a dark one of its own.
+	var bough: bool
 	## It goes on from the span before: one part of several materials.
 	var more: bool
 	var bucket: int
 	var from: int
 	var to: int
+
+
+## A net of leaves: many faces of one cut-out picture, whose backs the recipe leaves out. Like a card it is seen from both sides, and is not worn.
+static func is_leafy(c: ObjectRecipe.Common) -> bool:
+	return c.shape == &"shell" and not c.picture.is_empty() and not String(c.picture).begins_with("carved_") and c.hide.has("back")
 
 
 ## A form's triangles about its own origin, for one of its materials. `role`: nothing for the part's own, else a side or "label".
@@ -133,7 +140,8 @@ func fill(parts: Array[ObjectRecipe.Part], level: int, each: Dictionary[StringNa
 		if c.moves:
 			var many: int = each.get(c.moves, 1)
 			which = floori(p.copy * many / float(c.of))
-		var double: bool = c.shape == &"card" or (c.shape == &"sheet" and level == 2)
+		var leafy: bool = is_leafy(c)
+		var double: bool = leafy or c.shape == &"card" or (c.shape == &"sheet" and level == 2)
 		if c != last or which != last_which:
 			var tail: String = "%s|%d|%s|%d" % [c.picture, int(double), c.moves, which]
 			if not groups.has(tail):
@@ -172,7 +180,8 @@ func fill(parts: Array[ObjectRecipe.Part], level: int, each: Dictionary[StringNa
 				var next: Span = Span.new()
 				next.part = c.part
 				next.copy = p.copy
-				next.as_is = c.shape == &"card" or c.shape == &"puff"
+				next.as_is = leafy or c.shape == &"card" or c.shape == &"puff"
+				next.bough = leafy
 				next.more = span != null
 				next.bucket = number[b]
 				next.from = from

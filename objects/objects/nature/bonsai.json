@@ -63,7 +63,7 @@
   {"shape": "box", "size": ["tw * 0.93", 0.004, "td * 0.90"], "at": [0, "th - 0.0012", 0], "when": "!(tray == 1)", "material": "soil", "levels": [0, 2]},
   {"shape": "lathe", "points": [[0.001, 0], ["td * 0.40", 0], ["td * 0.56", "th - 0.012"], ["td * 0.60", "th - 0.010"], ["td * 0.60", "th - 0.001"], ["td * 0.55", "th - 0.001"], ["td * 0.54", "th - 0.006"], [0.001, "th - 0.006"]], "at": [0, 0, 0], "when": "tray == 1", "material": "vase", "levels": [0, 2]},
   {"shape": "cyl", "size": ["td * 0.54", 0.008, "td * 0.54"], "at": [0, "th - 0.0055", 0], "when": "tray == 1", "material": "soil", "levels": [0, 2]},
-  {"shape": "puff", "size": ["tw * (0.16 + 0.14 * rand(i + 81))", "0.012 + 0.008 * rand(i + 82)", "td * (0.22 + 0.16 * rand(i + 83))"], "at": ["tw * 0.27 * (i % 2 ? 1 : -1) * (0.5 + 0.5 * rand(i + 84)) * (tray == 1 ? 0.7 : 1)", "th - 0.003", "td * 0.22 * (i % 4 < 2 ? 1 : -1)"], "count": 5, "round": 0.005, "crown": 0.003, "material": "moss", "levels": [0, 1]}
+  {"shape": "lathe", "let": [{"id": "rm", "is": "td * (0.10 + 0.12 * rand(i + 81))"}, {"id": "hm", "is": "0.008 + 0.35 * rm"}], "points": [["rm", 0], ["rm * 0.92", "0.45 * hm"], ["rm * 0.66", "0.85 * hm"], ["rm * 0.3", "hm"], [0.001, "hm"]], "at": ["tw * 0.27 * (i % 2 ? 1 : -1) * (0.5 + 0.6 * rand(i + 84)) * (tray == 1 ? 0.7 : 1)", "th - 0.006", "td * 0.24 * (i % 4 < 2 ? 1 : -1) * (0.7 + 0.5 * rand(i + 85))"], "count": 6, "turn": [0, "360 * rand(i + 82)", 0], "oval": 1.3, "material": "moss", "levels": [0, 1]}
  ],
  "facts": [
   {"id": "trunk", "name": {"pt": "Diâmetro do tronco", "en": "Trunk diameter"}, "is": "2 * r0", "unit": "m"}

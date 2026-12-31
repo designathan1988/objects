@@ -59,6 +59,7 @@ struct Span {
   bool more = false;   // it goes on from the span before: one part of several materials
   std::uint32_t bucket = 0;
   std::size_t from = 0, to = 0;
+  bool bough = false;  // a net of leaves: it has a light side and a dark one of its own
 };
 
 /// The triangles of one object. Keep it and make it again: its memory is used again. It holds nothing of the Built it was made from.

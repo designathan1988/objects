@@ -226,10 +226,11 @@ class Mesh::Maker {
       key_.which = p.moves.empty() ? 0 : static_cast<int>(static_cast<std::int64_t>(p.copy) * many / std::max(p.of, 1));
       key_.picture = p.picture;
       key_.moving = p.moves;
-      key_.both_sides = p.shape == Shape::card || (p.shape == Shape::sheet && level == 2);
+      const bool leafy = is_leafy(p);
+      key_.both_sides = p.shape == Shape::card || leafy || (p.shape == Shape::sheet && level == 2);
       stand(p);
       leave();
-      now_ = {p.part, p.copy, p.shape == Shape::card || p.shape == Shape::puff, false, 0, 0, 0};
+      now_ = {p.part, p.copy, p.shape == Shape::card || p.shape == Shape::puff || leafy, false, 0, 0, 0, leafy};
       if (recorded_ && alike(p, *recorded_)) {
         replay(p);
         continue;
@@ -508,6 +509,10 @@ class Mesh::Maker {
   }
 
   // ---------------------------------------------------------------- box
+  /// A net of leaves: many faces of one cut-out picture, whose backs the recipe leaves out. Like a card it is seen from both sides, and is not worn.
+  static bool is_leafy(const Part& p) {
+    return p.shape == Shape::shell && !p.picture.empty() && !p.picture.starts_with("carved_") && hides(p, static_cast<std::size_t>(Side::back));
+  }
   static bool hides(const Part& p, std::size_t side) {
     for (const Side s : p.hide)
       if (static_cast<std::size_t>(s) == side) return true;

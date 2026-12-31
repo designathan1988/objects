@@ -1232,7 +1232,7 @@ static func _copied(a: ObjectMesher.Bucket, b: ObjectMesher.Bucket, s: ObjectMes
 			if wear.crown:
 				var q: Vector3 = (a.position[v] - middle) / half
 				var out: Vector3 = q * q * q
-				n = (out + Vector3(0.0, 0.3, 0.0) + n * (-0.3 if n.dot(out) < 0.0 else 0.3)).normalized()
+				n = (out + Vector3(0.0, 0.3, 0.0) + n * (0.9 if s.bough else -0.3 if n.dot(out) < 0.0 else 0.3)).normalized() # a bough shows its light and its dark side; a card looks out of the crown whichever way it stands
 				var t: float = clampf((maxf(absf(q.x), maxf(q.y if q.y > 0.0 else -0.35 * q.y, absf(q.z))) - 0.3) / 0.65, 0.0, 1.0)
 				shade.r = t * t * (3.0 - 2.0 * t) * (0.8 + 0.1 * (q.y + 1.0))
 			elif wear.soft:
