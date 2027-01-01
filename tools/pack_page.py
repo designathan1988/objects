@@ -1,7 +1,7 @@
 """Gathers what the studio page loads into dist/page, with its index at the root, ready for any plain web host.
 Recipes go in files of about a megabyte and the pictures of the list on one sheet for each group; only the textures some recipe can use go along, in bundles.
 Usage: python tools/pack_page.py"""
-import io, json, os, shutil
+import base64, io, json, os, shutil
 from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image
@@ -51,7 +51,7 @@ for kind, bins in bundles.items():
 json.dump(index, open(out("objects/index.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
 
 # the pictures: lighter ones than the game's, for a network, and many to a bundle; what belongs together (the colour, the relief and the shade of one material) lies side by side
-book, carved, places, bundle, room = open(at("objects/materials.json"), encoding="utf8").read(), {c.replace("~", "") for c in cards if c.startswith("carved_")}, {}, bytearray(), 1_600_000
+book, carved, places, bundle, room = open(at("objects/materials.json"), encoding="utf8").read(), {c.replace("~", "") for c in cards if c.startswith("carved_")}, {}, {}, 2_100_000
 
 
 def light(name):
@@ -71,8 +71,8 @@ def light(name):
 def close():
     global bundle
     if bundle:
-        open(out("objects", "textures", f"{number:03d}.bin"), "wb").write(bundle)
-        bundle = bytearray()
+        json.dump(bundle, open(out("objects", "textures", f"{number:03d}.json"), "w"), separators=(",", ":"))
+        bundle = {}
 
 
 used = [n for n in sorted(os.listdir(at("objects/textures"))) if (n[5:-4] in cards if n.startswith("card_") else n[:-4] in carved if n.startswith("carved_") else n == "chance.png" or f"textures/{n}" in book)]
@@ -80,19 +80,19 @@ number = 0
 os.makedirs(at("dist", "light"), exist_ok=True)
 with ProcessPoolExecutor(4) as pool:
     for name, data in pool.map(light, used, chunksize=8):
-        if len(bundle) + len(data) > room and not name.endswith(("_normal.jpg", "_orm.jpg")):
+        if sum(map(len, bundle.values())) + len(data) * 4 // 3 > room and not name.endswith(("_normal.jpg", "_orm.jpg")):
             close()
             number += 1
-        places[f"textures/{name}"] = [f"textures/{number:03d}.bin", len(bundle), len(data), "image/webp"]
-        bundle += data
+        places[f"textures/{name}"] = f"textures/{number:03d}.json"
+        bundle[f"textures/{name}"] = base64.b64encode(data).decode()
 close()
 number += 1
 for name in used:  # what the swatches of the panel show
     if name.endswith("_colour.jpg"):
         small = io.BytesIO()
         Image.open(at("objects/textures", name)).convert("RGB").resize((96, 96), Image.LANCZOS).save(small, "WEBP", quality=80, method=4)
-        places[f"small/textures/{name}"] = [f"textures/{number:03d}.bin", len(bundle), small.tell(), "image/webp"]
-        bundle += small.getvalue()
+        places[f"small/textures/{name}"] = f"textures/{number:03d}.json"
+        bundle[f"small/textures/{name}"] = base64.b64encode(small.getvalue()).decode()
 close()
 page = open(out("index.html"), encoding="utf8").read()
 assert "<script" in page

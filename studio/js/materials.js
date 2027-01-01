@@ -109,11 +109,12 @@ gl_FragColor = vec4( ( totalDiffuse * opacity + totalSpecular ) / glassSolid, gl
 
 /** What a texture is until its picture comes: the middle of its kind, so that nothing is ever black. */
 const blanks = new Map(), plain = c => { const key = c.join(); if (!blanks.has(key)) { const x = document.createElement('canvas'); x.width = x.height = 4; const g = x.getContext('2d'); g.fillStyle = `rgb(${key})`; g.fillRect(0, 0, 4, 4); blanks.set(key, x) } return blanks.get(key) };
-/** The bytes of a picture: a file of its own, or, in the packed page (tools/pack_page.py), a slice of a bundle: TEXTURES[path] = [bundle, first byte, how many, kind]. */
-const bundles = new Map(), whole = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob() });
+/** The bytes of a picture: a file of its own, or, in the packed page (tools/pack_page.py), one of many in a bundle: TEXTURES[path] names the bundle, which holds each as base64. */
+const bundles = new Map(), whole = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r });
 function fetched(path, root) {
-  const place = globalThis.TEXTURES?.[path]; if (!place) return whole(new URL(path, root)); const [file, first, many, kind] = place;
-  if (!bundles.has(file)) bundles.set(file, whole(new URL(file, root)).catch(e => { bundles.delete(file); throw e })); /* lost on the way: asked for again next time */ return bundles.get(file).then(b => b.slice(first, first + many, kind));
+  const file = globalThis.TEXTURES?.[path]; if (!file) return whole(new URL(path, root)).then(r => r.blob());
+  if (!bundles.has(file)) bundles.set(file, whole(new URL(file, root)).then(r => r.json()).catch(e => { bundles.delete(file); throw e })); // lost on the way: asked for again next time
+  return bundles.get(file).then(all => { const text = atob(all[path]), bytes = new Uint8Array(text.length); for (let k = 0; k < text.length; k++) bytes[k] = text.charCodeAt(k); return new Blob([bytes], { type: 'image/webp' }) });
 }
 /** Where a swatch finds its picture: the material's own, or, in the packed page, a small one. */
 const swatches = new Map();
