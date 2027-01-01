@@ -55,12 +55,16 @@ book, carved, places, bundle, room = open(at("objects/materials.json"), encoding
 
 
 def light(name):
-    """One picture as WebP."""
+    """One picture as WebP; what has not changed since the last time is taken from dist/light."""
+    kept = at("dist", "light", name + ".webp")
+    if os.path.exists(kept) and os.path.getmtime(kept) > max(os.path.getmtime(at("objects/textures", name)), os.path.getmtime(os.path.abspath(__file__))):
+        return name, open(kept, "rb").read()
     im, out_ = Image.open(at("objects/textures", name)), io.BytesIO()
     relief = name.endswith("_normal.jpg") or name.startswith("carved_")
     if name.endswith("_orm.jpg") and im.width > 512:
         im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
     im.save(out_, "WEBP", quality=90 if relief else 82, method=4, alpha_quality=100, exact=True)
+    open(kept, "wb").write(out_.getvalue())
     return name, out_.getvalue()
 
 
@@ -73,6 +77,7 @@ def close():
 
 used = [n for n in sorted(os.listdir(at("objects/textures"))) if (n[5:-4] in cards if n.startswith("card_") else n[:-4] in carved if n.startswith("carved_") else n == "chance.png" or f"textures/{n}" in book)]
 number = 0
+os.makedirs(at("dist", "light"), exist_ok=True)
 with ProcessPoolExecutor(4) as pool:
     for name, data in pool.map(light, used, chunksize=8):
         if len(bundle) + len(data) > room and not name.endswith(("_normal.jpg", "_orm.jpg")):
@@ -80,6 +85,14 @@ with ProcessPoolExecutor(4) as pool:
             number += 1
         places[f"textures/{name}"] = [f"textures/{number:03d}.bin", len(bundle), len(data), "image/webp"]
         bundle += data
+close()
+number += 1
+for name in used:  # what the swatches of the panel show
+    if name.endswith("_colour.jpg"):
+        small = io.BytesIO()
+        Image.open(at("objects/textures", name)).convert("RGB").resize((96, 96), Image.LANCZOS).save(small, "WEBP", quality=80, method=4)
+        places[f"small/textures/{name}"] = [f"textures/{number:03d}.bin", len(bundle), small.tell(), "image/webp"]
+        bundle += small.getvalue()
 close()
 page = open(out("index.html"), encoding="utf8").read()
 assert "<script" in page

@@ -43,7 +43,7 @@ main{display:grid;grid-template-columns:236px minmax(0,1fr) 332px;min-height:0;p
 
 #recipe{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden}#recipe .head{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px}#recipe h2{font-size:17px;margin:0}#recipe textarea{width:100%;height:100%;resize:none;border:0;border-block:1px solid var(--line);background:var(--sunk);font:13px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace;padding:12px 14px;white-space:pre;overflow:auto;tab-size:2;font-variant-ligatures:none;outline-offset:-2px}#recipe .state{margin:0;padding:9px 14px;font-size:14px;min-height:40px}#recipe .state.bad{color:var(--bad)}#recipe .acts{margin:0;padding:0 14px 14px}
 #tabs{display:none}
-@media(max-width:1180px){main,main.editing{grid-template-columns:200px minmax(0,1fr) 300px}main.editing #panel{display:none}main.editing{grid-template-columns:200px minmax(0,1fr) minmax(320px,38vw)}.card img{width:76px;height:76px}h1{display:none}}
+@media(max-width:1180px){main,main.editing{grid-template-columns:200px minmax(0,1fr) 300px}main.editing #panel{display:none}main.editing{grid-template-columns:200px minmax(0,1fr) minmax(320px,38vw)}.card img{width:76px;height:76px}h1{display:none}#count{display:none}}
 @media(max-width:860px){body{overflow:hidden}header{gap:8px;padding:0 10px;flex-wrap:wrap}nav{order:2;flex-basis:100%}nav button{height:42px;padding:0 11px}.tools{flex:1;justify-content:space-between;padding-top:8px}
 main,main.editing{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,54fr) minmax(0,46fr)}#stage{order:-1}#shelf,#panel,#recipe{border:0;border-top:1px solid var(--line)}main:not([data-tab=shelf]) #shelf,main:not([data-tab=panel]) #panel,main:not([data-tab=recipe]) #recipe{display:none}#list .cards{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}#show-recipe{display:none}
 #tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}#tabs button{height:48px;font-weight:600;color:var(--soft)}#tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px var(--main)}#bar{gap:5px;bottom:8px}#bar .label{display:none}#bar .group button{height:36px;padding:0 8px;font-size:13px}#count{display:none}}
@@ -61,3 +61,4 @@ main,main.editing{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(
 #tool button:last-child{margin-top:8px}
 #count{padding:2px 9px;border-radius:7px;background:color-mix(in srgb,var(--bg) 82%,transparent)!important;color:var(--ink)!important}
 #slow{position:absolute;right:12px;top:12px;max-width:30ch;padding:10px 14px;border-radius:10px;background:#7a4b00;color:#fff;font-size:13px;line-height:1.35;text-align:left}
+@media(pointer:coarse){#count{display:none}}

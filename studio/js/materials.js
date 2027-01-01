@@ -113,8 +113,11 @@ const blanks = new Map(), plain = c => { const key = c.join(); if (!blanks.has(k
 const bundles = new Map(), whole = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob() });
 function fetched(path, root) {
   const place = globalThis.TEXTURES?.[path]; if (!place) return whole(new URL(path, root)); const [file, first, many, kind] = place;
-  if (!bundles.has(file)) bundles.set(file, whole(new URL(file, root))); return bundles.get(file).then(b => b.slice(first, first + many, kind));
+  if (!bundles.has(file)) bundles.set(file, whole(new URL(file, root)).catch(e => { bundles.delete(file); throw e })); /* lost on the way: asked for again next time */ return bundles.get(file).then(b => b.slice(first, first + many, kind));
 }
+/** Where a swatch finds its picture: the material's own, or, in the packed page, a small one. */
+const swatches = new Map();
+export function swatch(path, root) { if (!swatches.has(path)) swatches.set(path, globalThis.TEXTURES ? fetched(`small/${path}`, root).then(b => URL.createObjectURL(b)) : Promise.resolve(new URL(path, root).href)); return swatches.get(path) }
 export class Materials {
   constructor(book, root) { this.root = root; surface.code ||= globalThis.SURFACE; this.first = surface.code ? null : fetch(new URL('../addons/objects/shaders/surface.gdshaderinc', root)).then(r => r.text()).then(t => { surface.code = t }); this.entries = new Map(book.materials.map(m => [m.name, m])); this.list = book.materials; this.made = new Map(); this.textures = new Map(); this.loading = []; this.changed = () => {} }
   get(name) { const [base] = name.split('#'); return this.entries.get(base) }
